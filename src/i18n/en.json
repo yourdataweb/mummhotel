@@ -120,27 +120,30 @@
     "menuToggle": "Open navigation menu"
   },
   "offer": {
-    "kicker": "This site is not yours yet",
-    "title": "It's already built. It just isn't yours yet.",
-    "lead": "This site is live and working. We built it for your business without you having to do anything, and we keep it online for three months so you can look at it properly.",
+    "kicker": "We built it for your business",
+    "title": "You only have to decide whether you want it.",
+    "lead": "It is online and working. You are not paying for the build: you are paying to keep it.",
+    "priceWasLabel": "Built from scratch",
+    "priceWas": "€800 – 1,800 + maintenance",
+    "priceNowLabel": "With us",
+    "priceNow": "€120",
+    "priceNowNote": "a year + VAT",
+    "priceEquiv": "That's €10 a month, everything included.",
     "features": [
-      "Three languages",
-      "Built for mobile",
-      "Set up for Google and AI assistants",
-      "Real reviews"
+      "Three languages: Catalan, Spanish and English",
+      "Set up for Google and for AI assistants",
+      "Your real Google reviews, already on it",
+      "Built for mobile, tablet and desktop"
     ],
-    "priceYear": "€120 a year + VAT",
-    "priceMonth": "€10 a month",
-    "priceNote": "Paying is the only thing you have to do. The rest is done.",
     "until": "Online until",
     "days": "{n} days left",
-    "cta": "I want the site",
-    "buy": "I want the site",
-    "buyPhone": "Call and claim it",
-    "contact": "Talk to us",
+    "cta": "I'll keep it",
+    "ctaPhone": "Call and claim it",
+    "ctaMail": "Write and claim it",
+    "contact": "Talk to someone on the team",
     "call": "Call us",
     "close": "Close",
-    "pill": "This site is not yours yet",
-    "foot": "If you don't want it, we take it down when the period ends. No commitment."
+    "pill": "What happens to this site?",
+    "foot": "Secure payment. If you don't want it, we take it down when the period ends at no cost."
   }
 }
