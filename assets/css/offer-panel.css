@@ -406,6 +406,26 @@ html.sm-offer-open #cookie-banner {
    different height on different sites. */
 .sm-offer .sm-offer__features { margin: 0 0 20px; }
 .sm-offer .sm-offer__foot { margin: 14.4px 0 0; }
+
+/* Terms link inside the footer: same size as the footer text, underlined so it reads as
+   a link without competing with the CTA. Explicit colours in every state, because a site
+   stylesheet's `a { color }` would otherwise repaint it. */
+.sm-offer .sm-offer__terms,
+.sm-offer .sm-offer__terms:link,
+.sm-offer .sm-offer__terms:visited {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: currentColor;
+}
+.sm-offer .sm-offer__terms:hover,
+.sm-offer .sm-offer__terms:focus {
+  color: var(--offer-ink-soft);
+}
+.sm-offer .sm-offer__terms:focus-visible {
+  outline: 3px solid #0b3d2d;
+  outline-offset: 2px;
+}
 .sm-offer .sm-offer__when { margin: 16px 0 0; }
 .sm-offer .sm-offer__actions { margin: 22.4px 0 0; }
 .sm-offer .sm-offer__prices { margin: 4px 0 16.8px; }

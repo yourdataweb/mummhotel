@@ -348,6 +348,8 @@ function buildLocale(lang) {
         close: OF.close,
         pill: OF.pill,
         foot: OF.foot,
+        termsLabel: OF.termsLabel,
+        termsHref: OF.termsHref,
       },
       json: "",
     },

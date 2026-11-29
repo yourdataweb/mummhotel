@@ -122,7 +122,7 @@
   "offer": {
     "kicker": "L'hem feta per al teu negoci",
     "title": "Només has de decidir si la vols.",
-    "lead": "Ja és en línia i funcionant. No pagues la construcció: pagues mantenir-la.",
+    "lead": "",
     "priceWasLabel": "Fer-la des de zero",
     "priceWas": "800 – 1.800 € + manteniment",
     "priceNowLabel": "Amb nosaltres",
@@ -144,6 +144,8 @@
     "call": "Truca'ns",
     "close": "Tanca",
     "pill": "Què passa amb aquesta web?",
-    "foot": "Pagament segur. Si no la vols, la retirem quan acabi el període sense cap cost."
+    "foot": "Pagament segur. {terms}. Si no la vols, la retirem quan acabi el període sense cap cost.",
+    "termsLabel": "Condicions",
+    "termsHref": "https://static-websites.datarellie.com/conditions.html"
   }
 }

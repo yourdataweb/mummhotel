@@ -122,7 +122,7 @@
   "offer": {
     "kicker": "La hemos hecho para tu negocio",
     "title": "Solo tienes que decidir si la quieres.",
-    "lead": "Ya está en línea y funcionando. No pagas la construcción: pagas mantenerla.",
+    "lead": "",
     "priceWasLabel": "Hacerla desde cero",
     "priceWas": "800 – 1.800 € + mantenimiento",
     "priceNowLabel": "Con nosotros",
@@ -144,6 +144,8 @@
     "call": "Llámanos",
     "close": "Cerrar",
     "pill": "¿Qué pasa con esta web?",
-    "foot": "Pago seguro. Si no la quieres, la retiramos al terminar el periodo sin ningún coste."
+    "foot": "Pago seguro. {terms}. Si no la quieres, la retiramos al terminar el periodo sin ningún coste.",
+    "termsLabel": "Condiciones",
+    "termsHref": "https://static-websites.datarellie.com/conditions.html"
   }
 }

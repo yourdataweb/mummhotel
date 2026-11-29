@@ -62,6 +62,22 @@
     return !!(cfg.phoneE164 && String(cfg.phoneE164).replace(/[^0-9]/g, "").length >= 6);
   }
 
+  /* The footer is plain text plus one optional link. Keeping the link here, rather than
+     trusting HTML out of the dictionary, means the copy stays translatable and no locale
+     file can inject markup. */
+  function footHtml(t) {
+    if (!t.foot) return "";
+    var label = t.termsLabel || "Condicions";
+    var href = t.termsHref || "https://static-websites.datarellie.com/conditions.html";
+    var marker = "{terms}";
+    var text = String(t.foot);
+    if (text.indexOf(marker) === -1) return text;
+    var parts = text.split(marker);
+    return parts[0] +
+      '<a class="sm-offer__terms" href="' + href + '" target="_blank" rel="noopener">' + label + "</a>" +
+      parts.slice(1).join(marker);
+  }
+
   function build(cfg, t) {
     var days = daysLeft(cfg.offerEnds);
     /* The red state is an escalation, not a separate message: same sentence, warmer
@@ -112,7 +128,7 @@
         "</button>" +
         '<p class="sm-offer__kicker">' + t.kicker + "</p>" +
         '<h2 class="sm-offer__title" id="sm-offer-title">' + t.title + "</h2>" +
-        '<p class="sm-offer__lead" id="sm-offer-lead">' + t.lead + "</p>" +
+        (t.lead ? '<p class="sm-offer__lead" id="sm-offer-lead">' + t.lead + "</p>" : "") +
 
         /* Price: two labelled rows, not a side-by-side. The reader must be able to say
            "800–1800 to build it, 120 a year with them" without reading twice. */
@@ -138,7 +154,7 @@
             ? '<a class="sm-offer__secondary" href="' + secondaryHref + '"' + secondaryAttrs + ">" + secondaryLabel + "</a>"
             : "") +
         "</div>" +
-        '<p class="sm-offer__foot">' + t.foot + "</p>" +
+        '<p class="sm-offer__foot">' + footHtml(t) + "</p>" +
       "</div>";
 
     return overlay;
