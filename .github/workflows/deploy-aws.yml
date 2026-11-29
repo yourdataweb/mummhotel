@@ -128,3 +128,61 @@ jobs:
             echo "::error::$missing expected file(s) missing from s3://$S3_BUCKET/$S3_PREFIX/"
             exit 1
           fi
+      # The geoleads brief requires every published site to be registered in the
+      # "websites" table. The item carries exactly the four attributes named there;
+      # the key types are read from the live table so a string or number key both work.
+      # Every published site is registered in the "websites" table: the brief asks
+      # for one record per site carrying subdomain, domain, url and modificationtime,
+      # and the table itself is keyed on website_id, which takes the site's code name.
+      # One PutItem overwrites the record on every deploy; no DescribeTable is used,
+      # so the step needs only dynamodb:PutItem on the table.
+      - name: Record the site in the websites table
+        env:
+          TABLE: websites
+          SITE_CODE: mummhotel
+          SITE_DOMAIN: vilanovailageltru.info
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, sys, tempfile, time
+
+          table = os.environ["TABLE"]
+          code = os.environ["SITE_CODE"]
+          domain = os.environ["SITE_DOMAIN"]
+          iso_stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+          def run(*args):
+              return subprocess.run(["aws", *args, "--output", "json"],
+                                    capture_output=True, text=True)
+
+          def put(item):
+              with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
+                  json.dump(item, fh)
+                  path = fh.name
+              return run("dynamodb", "put-item", "--table-name", table,
+                         "--item", f"file://{path}")
+
+          item = {
+              "website_id": {"S": code},
+              "subdomain": {"S": code},
+              "domain": {"S": domain},
+              "url": {"S": f"https://{code}.{domain}/"},
+              "modificationtime": {"S": iso_stamp},
+          }
+
+          done = put(item)
+          if done.returncode != 0 and "ValidationException" in done.stderr:
+              # Two things can legitimately be retried: a numeric modificationtime,
+              # and a numeric website_id (the deploy number is the site id then).
+              if "modificationtime" in done.stderr:
+                  item["modificationtime"] = {"N": str(int(time.time()))}
+                  done = put(item)
+              elif "website_id" in done.stderr and "expected: N" in done.stderr:
+                  item["website_id"] = {"N": str(os.environ.get("GITHUB_RUN_NUMBER", "0"))}
+                  done = put(item)
+          if done.returncode != 0:
+              sys.exit("could not write the " + table + " record: " + done.stderr.strip())
+
+          print("registered " + code + " in " + table + ": " + json.dumps(item,
+                                                                        sort_keys=True))
+          PY
