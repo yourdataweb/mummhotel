@@ -1,5 +1,5 @@
 {
-  "version": "3.4.0",
+  "version": "3.5.0",
   "files": {
     "assets/css/components.css": {
       "sha256": "c1c0eacb040d3ba9479bd45176d4df214c1f0e4526e3896302eea8fa1d2db37a",
@@ -22,8 +22,8 @@
       "bytes": 6096
     },
     "assets/css/offer-panel.css": {
-      "sha256": "9e054bea81e232d700814a7f9681f71fca4152d5b171d4c2dfb70a63469da3bb",
-      "bytes": 14577
+      "sha256": "003748da9e665578019da49cc87f0d2d26db83a355d07ab620beea383e47d6cf",
+      "bytes": 16039
     },
     "assets/js/offer-panel.js": {
       "sha256": "607023a1a0c8ba610f05c1967710fc7573c41f56c4bf75568aefe5903fd26d8b",

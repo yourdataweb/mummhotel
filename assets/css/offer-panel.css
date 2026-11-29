@@ -376,23 +376,46 @@ html.sm-offer-open #cookie-banner {
    Full-height sheet on a phone: the desktop dialog wastes the space it has and
    pushes the CTA below the fold once the feature list wraps. */
 @media (max-width: 560px) {
-  .sm-offer { padding: 0; align-items: flex-end; }
+  /* A full-bleed sheet reads as *the page*, not as a modal — on a phone the visitor has
+     no cue that there is a website underneath, which is the thing being sold. At 90vw
+     with a real gutter the card is visibly a card, floating over the site.
+     Width is set in vw, not %: the flex parent has padding, so a percentage would be of
+     the padded box and land at 83%. */
+  .sm-offer {
+    padding: 16px;
+    align-items: flex-end;
+  }
   .sm-offer .sm-offer__panel {
-    width: 100%;
-    max-height: 92vh;
-    border-radius: 18px 18px 0 0;
-    padding: 25.6px 20px 20px;
+    width: 90vw;
+    max-width: 90vw;
+    max-height: calc(100vh - 32px);
+    border-radius: 18px;
+    padding: 20px 18px 16px;
     animation: sm-offer-up .3s cubic-bezier(.22, 1, .36, 1);
   }
   @keyframes sm-offer-up {
     from { opacity: 0; transform: translateY(24px); }
     to   { opacity: 1; transform: none; }
   }
-  .sm-offer__title { font-size: 21.6px; }
-  .sm-offer__price-row { flex-direction: column; align-items: flex-start; gap: 4px; }
-  .sm-offer__price-row--was .sm-offer__price-value { font-size: 15.2px; text-align: left; }
-  .sm-offer__price-row--now .sm-offer__price-value { font-size: 25.6px; text-align: left; }
-  .sm-offer__price-label { max-width: none; }
+
+  /* Fewer things on a small screen. The four feature bullets are the first thing to go:
+     the price comparison above already carries the argument, and on a 640px-tall screen
+     they were pushing the CTA below the fold. */
+  .sm-offer .sm-offer__features { display: none; }
+
+  /* Compact scale so the whole card — including the terms line — fits without scrolling
+     on a 360x640 phone, which is close to the smallest device still in real use. */
+  .sm-offer .sm-offer__kicker { margin-bottom: 6px; font-size: 10.4px; line-height: 13.52px; }
+  .sm-offer .sm-offer__title { font-size: 22px; line-height: 25px; margin-bottom: 8px; padding-right: 28px; }
+  .sm-offer .sm-offer__prices { margin: 6px 0 12px; }
+  .sm-offer .sm-offer__price-row { flex-direction: column; align-items: flex-start; gap: 4px; padding: 9px 12px; }
+  .sm-offer .sm-offer__price-row--was .sm-offer__price-value { font-size: 15.2px; text-align: left; }
+  .sm-offer .sm-offer__price-row--now .sm-offer__price-value { font-size: 25.6px; text-align: left; }
+  .sm-offer .sm-offer__price-label { max-width: none; }
+  .sm-offer .sm-offer__when { margin-top: 12px; padding: 9px 11px; font-size: 13.6px; line-height: 19px; }
+  .sm-offer .sm-offer__actions { margin-top: 16px; gap: 8px; }
+  .sm-offer .sm-offer__cta { min-height: 48px; }
+  .sm-offer .sm-offer__foot { margin-top: 10px; font-size: 12px; line-height: 16.8px; }
 }
 
 /* ---------------------------------------------------------------- pill
