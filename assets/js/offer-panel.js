@@ -32,6 +32,11 @@
 
   var KEY = "sm-offer-dismissed-v1";
 
+  /* Both actions are ours, not the business's: the visitor is buying from us. The
+     mailbox is fixed so no per-site data can redirect a purchase to the shop's own
+     phone. A real checkout URL overrides the first action once it exists. */
+  var SALES_MAIL = "mailto:static-websites@datarellie.com";
+
   function readConfig() {
     var el = document.getElementById("sm-offer-config");
     if (!el) return null;
@@ -65,22 +70,17 @@
 
     /* Nothing to act on means nothing to show. A panel with no working action is a
        dead end dressed as an offer. */
-    var primaryHref = cfg.buyUrl || (hasPhone(cfg) ? "tel:" + cfg.phoneE164 : (cfg.offerEmail ? "mailto:" + cfg.offerEmail : ""));
-    if (!primaryHref) return null;
-
-    var primaryLabel = cfg.buyUrl ? t.cta : (hasPhone(cfg) ? t.ctaPhone : t.ctaMail);
+    /* Both actions belong to us, so the panel renders for every site whatever contact
+       data the business happens to have. A missing phone number is not a reason to
+       withhold the offer. */
+    var primaryHref = cfg.buyUrl || SALES_MAIL;
+    var primaryLabel = t.cta;
     var primaryAttrs = cfg.buyUrl ? ' target="_blank" rel="noopener"' : "";
 
-    /* The secondary must go somewhere different from the primary, or it is a dead end
-       dressed as a choice. */
-    var secondaryHref = "", secondaryLabel = "", secondaryAttrs = "";
-    if (cfg.buyUrl) {
-      if (cfg.offerEmail) { secondaryHref = "mailto:" + cfg.offerEmail; secondaryLabel = t.contact; }
-      else if (hasPhone(cfg)) { secondaryHref = "tel:" + cfg.phoneE164; secondaryLabel = t.call; }
-    } else if (cfg.offerEmail && hasPhone(cfg)) {
-      secondaryHref = "tel:" + cfg.phoneE164;
-      secondaryLabel = t.call;
-    }
+    /* Same mailbox, different intent: one is the decision, the other a conversation. */
+    var secondaryHref = cfg.offerEmail ? "mailto:" + cfg.offerEmail : SALES_MAIL;
+    var secondaryLabel = t.contact;
+    var secondaryAttrs = "";
 
     var overlay = document.createElement("div");
     overlay.className = "sm-offer";

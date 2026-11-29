@@ -23,6 +23,21 @@ html.sm-offer-open body {
   overflow: hidden;
 }
 
+/* Sites style bare elements (h2 line-height, p margins, a colour, text-wrap). The panel
+   resets the properties it depends on so its rendering is the same everywhere. */
+.sm-offer h2,
+.sm-offer p,
+.sm-offer ul,
+.sm-offer li,
+.sm-offer a,
+.sm-offer button,
+.sm-offer small,
+.sm-offer strong,
+.sm-offer span {
+  text-wrap: wrap;
+  -webkit-text-size-adjust: 100%;
+}
+
 /* The cookie notice is a legal surface and must stay reachable while the panel is
    open: a visitor cannot be asked to accept or decline tracking behind a modal. It
    is raised above the backdrop and the panel never covers its bottom edge. */
@@ -48,8 +63,13 @@ html.sm-offer-open #cookie-banner {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: 16px;
+  /* Declared, not inherited. Sites set body font-size to 16 or 17px, which changed
+     every line height inside the panel and made the same component render at two
+     different sizes. A fixed base plus absolute line-heights keeps it identical. */
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -60,15 +80,15 @@ html.sm-offer-open #cookie-banner {
   backdrop-filter: blur(3px);
 }
 
-.sm-offer__panel {
+.sm-offer .sm-offer__panel {
   position: relative;
-  width: min(100%, 30rem);
-  max-height: calc(100vh - 2rem);
+  width: min(100%, 480px);
+  max-height: calc(100vh - 32px);
   overflow-y: auto;
   background: var(--offer-paper);
   color: var(--offer-ink);
   border-radius: 16px;
-  padding: 2rem 2rem 1.5rem;
+  padding: 32px 32px 24px;
   box-shadow: 0 30px 80px -32px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .10);
   animation: sm-offer-in .28s cubic-bezier(.22, 1, .36, 1);
 }
@@ -82,10 +102,10 @@ html.sm-offer-open #cookie-banner {
 }
 
 /* Close: top-right, 44px hit area, muted but not hidden. */
-.sm-offer__close {
+.sm-offer .sm-offer__close {
   position: absolute;
-  top: .6rem;
-  right: .6rem;
+  top: 9.6px;
+  right: 9.6px;
   width: 44px;
   height: 44px;
   display: inline-flex;
@@ -95,69 +115,76 @@ html.sm-offer-open #cookie-banner {
   border-radius: 10px;
   background: transparent;
   color: var(--offer-muted);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 24px;
   cursor: pointer;
 }
-.sm-offer__close:hover { background: #f3f1ed; color: var(--offer-ink); }
-.sm-offer__close:focus-visible { outline: 3px solid var(--offer-action); outline-offset: 2px; }
+.sm-offer .sm-offer__close:hover { background: #f3f1ed; color: var(--offer-ink); }
+.sm-offer .sm-offer__close:focus-visible { outline: 3px solid var(--offer-action); outline-offset: 2px; }
 
-.sm-offer__kicker {
-  margin: 0 0 .55rem;
-  font-size: .7rem;
+.sm-offer .sm-offer__kicker {
+  margin: 0 0 8.8px;
+  font-size: 11.2px;
   font-weight: 700;
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--offer-action);
+  line-height: 14.56px;
 }
 
-.sm-offer__title {
-  margin: 0 0 .6rem;
-  font-family: Fraunces, Georgia, serif;
-  font-size: 1.6rem;
-  line-height: 1.15;
+.sm-offer .sm-offer__title {
+  margin: 0 0 9.6px;
+  /* A site sets `text-wrap: balance` on headings, which reflows the line box and
+     changes the computed line-height. The component decides its own wrapping. */
+  text-wrap: wrap;
+  font-family: Fraunces, Georgia, "Times New Roman", serif;
+  font-size: 25.6px;
+  line-height: 29.44px;
   letter-spacing: -.015em;
   color: var(--offer-ink);
-  padding-right: 2rem;
+  padding-right: 32px;
 }
 
-.sm-offer__lead {
-  margin: 0 0 1.1rem;
-  font-size: .95rem;
-  line-height: 1.55;
+.sm-offer .sm-offer__lead {
+  margin: 0 0 17.6px;
+  font-size: 15.2px;
+  line-height: 23.56px;
   color: var(--offer-ink-soft);
 }
 
 /* Feature list: scannable, checkmarks, no icons fighting for attention. */
 .sm-offer__features {
-  margin: 0 0 1.25rem;
+  margin: 0 0 20px;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: .45rem;
+  gap: 7.2px;
 }
 .sm-offer__feature {
   position: relative;
-  padding-left: 1.55rem;
-  font-size: .9rem;
-  line-height: 1.45;
+  padding-left: 24.8px;
+  font-size: 14.4px;
+  line-height: 20.88px;
   color: var(--offer-ink-soft);
 }
 .sm-offer__feature::before {
   content: "";
   position: absolute;
   left: 0;
-  top: .28rem;
-  width: 1rem;
-  height: 1rem;
+  top: 4.48px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: #e7f2ed;
 }
 .sm-offer__feature::after {
   content: "";
   position: absolute;
-  left: .29rem;
-  top: .47rem;
-  width: .42rem;
-  height: .24rem;
+  left: 4.64px;
+  top: 7.52px;
+  width: 6.72px;
+  height: 3.84px;
   border-left: 2px solid var(--offer-action);
   border-bottom: 2px solid var(--offer-action);
   transform: rotate(-45deg);
@@ -170,22 +197,25 @@ html.sm-offer-open #cookie-banner {
   border: 1px solid var(--offer-line);
   border-radius: 12px;
   overflow: hidden;
-  margin: .25rem 0 1.05rem;
+  margin: 4px 0 16.8px;
   background: var(--offer-paper);
 }
 .sm-offer__price-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
-  padding: .72rem .95rem;
+  gap: 16px;
+  padding: 11.52px 15.2px;
 }
 .sm-offer__price-row + .sm-offer__price-row { border-top: 1px solid var(--offer-line); }
 
 .sm-offer__price-row--was { background: #fbfaf7; }
 .sm-offer__price-row--was .sm-offer__price-label { color: var(--offer-muted); }
 .sm-offer__price-row--was .sm-offer__price-value {
-  font-size: 1.02rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 16.32px;
   font-weight: 600;
   color: #9aa0a8;
   text-align: right;
@@ -197,34 +227,35 @@ html.sm-offer-open #cookie-banner {
 .sm-offer__price-row--now { background: #eef7f2; }
 .sm-offer__price-row--now .sm-offer__price-label { color: var(--offer-action); }
 .sm-offer__price-row--now .sm-offer__price-value {
-  font-size: 1.5rem;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: -.02em;
-  line-height: 1.05;
+  line-height: 25.2px;
   text-align: right;
   color: var(--offer-action);
 }
 .sm-offer__price-value small {
   display: block;
-  margin-top: .15rem;
-  font-size: .75rem;
+  margin-top: 2.4px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0;
   color: var(--offer-ink-soft);
 }
 .sm-offer__price-label {
-  max-width: 9.5rem;
-  font-size: .74rem;
+  flex: 0 0 auto;
+  max-width: 152px;
+  font-size: 11.84px;
   font-weight: 700;
   letter-spacing: .08em;
-  line-height: 1.35;
+  line-height: 15.98px;
   text-transform: uppercase;
 }
 .sm-offer__price-equiv {
-  padding: .55rem .95rem;
+  padding: 8.8px 15.2px;
   border-top: 1px dashed #cfe3d7;
   background: #eef7f2;
-  font-size: .82rem;
+  font-size: 13.12px;
   color: #2f6b52;
 }
 
@@ -233,82 +264,110 @@ html.sm-offer-open #cookie-banner {
 .sm-offer__when {
   display: flex;
   align-items: flex-start;
-  gap: .5rem;
-  margin-top: 1rem;
-  padding: .7rem .85rem;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 11.2px 13.6px;
   background: #f7f5f2;
   border-radius: 9px;
-  font-size: .88rem;
-  line-height: 1.4;
+  font-size: 14.08px;
+  line-height: 19.71px;
   color: var(--offer-ink-soft);
 }
-.sm-offer__when svg { flex: none; margin-top: .1rem; color: var(--offer-muted); }
+.sm-offer__when svg { flex: none; margin-top: 1.6px; color: var(--offer-muted); }
 .sm-offer__when.is-urgent { background: #fdf1ee; color: #6d2318; }
 .sm-offer__when.is-urgent svg { color: var(--offer-urgent); }
-.sm-offer__days { display: block; margin-top: .15rem; font-weight: 600; color: var(--offer-urgent); }
+.sm-offer__days { display: block; margin-top: 2.4px; font-weight: 600; color: var(--offer-urgent); }
 .sm-offer__when:not(.is-urgent) .sm-offer__days { color: var(--offer-ink-soft); }
 
 .sm-offer__meta {
   display: flex;
   align-items: flex-start;
-  gap: .5rem;
-  margin: 1rem 0 0;
-  padding: .7rem .85rem;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 11.2px 13.6px;
   background: #f7f5f2;
   border-radius: 9px;
-  font-size: .88rem;
-  line-height: 1.4;
+  font-size: 14.08px;
+  line-height: 19.71px;
   color: var(--offer-ink-soft);
 }
-.sm-offer__meta svg { flex: none; margin-top: .1rem; color: var(--offer-muted); }
+.sm-offer__meta svg { flex: none; margin-top: 1.6px; color: var(--offer-muted); }
 .sm-offer__meta.is-urgent { background: #fdf1ee; color: #6d2318; }
 .sm-offer__meta.is-urgent svg { color: var(--offer-urgent); }
 .sm-offer__meta strong { color: inherit; }
-.sm-offer__days { display: block; font-weight: 600; color: var(--offer-urgent); margin-top: .15rem; }
+.sm-offer__days { display: block; font-weight: 600; color: var(--offer-urgent); margin-top: 2.4px; }
 
 /* Actions: one filled, one outline. */
 .sm-offer__actions {
   display: grid;
-  gap: .6rem;
-  margin-top: 1.4rem;
+  gap: 9.6px;
+  margin-top: 22.4px;
 }
-.sm-offer__cta {
+/* The component owns its surfaces: a site stylesheet with a bare `a { color: … }`
+   was overriding the CTA text and produced 1.25:1 contrast on a green button. Every
+   interactive rule is scoped under .sm-offer with explicit colour for base, hover,
+   focus and visited, so no site can reach it. */
+.sm-offer .sm-offer__cta,
+.sm-offer .sm-offer__cta:link,
+.sm-offer .sm-offer__cta:visited {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   min-height: 52px;
-  padding: .9rem 1.25rem;
+  padding: 14.4px 20px;
+  border: 1px solid var(--offer-action);
   border-radius: 10px;
   background: var(--offer-action);
-  color: #fff;
-  font-size: 1rem;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
   font-weight: 700;
+  line-height: 19.2px;
   text-decoration: none;
-  transition: background-color .15s ease;
+  transition: background-color .15s ease, border-color .15s ease;
 }
-.sm-offer__cta:hover { background: var(--offer-action-hover); }
-.sm-offer__cta:focus-visible { outline: 3px solid var(--offer-action); outline-offset: 3px; }
+.sm-offer .sm-offer__cta:hover,
+.sm-offer .sm-offer__cta:focus {
+  background: var(--offer-action-hover);
+  border-color: var(--offer-action-hover);
+  color: #ffffff;
+}
+.sm-offer .sm-offer__cta:active { color: #ffffff; }
+.sm-offer .sm-offer__cta:focus-visible { outline: 3px solid #0b3d2d; outline-offset: 3px; }
+.sm-offer .sm-offer__cta svg { flex: none; }
 
-.sm-offer__secondary {
+.sm-offer .sm-offer__secondary,
+.sm-offer .sm-offer__secondary:link,
+.sm-offer .sm-offer__secondary:visited {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 46px;
-  padding: .7rem 1.25rem;
+  padding: 11.2px 20px;
   border: 1px solid var(--offer-line);
   border-radius: 10px;
+  background: var(--offer-paper);
   color: var(--offer-ink);
-  font-size: .93rem;
+  font-family: inherit;
+  font-size: 14.88px;
   font-weight: 600;
+  line-height: 17.86px;
   text-decoration: none;
 }
-.sm-offer__secondary:hover { background: #f7f5f2; }
-.sm-offer__secondary:focus-visible { outline: 3px solid var(--offer-action); outline-offset: 3px; }
+.sm-offer .sm-offer__secondary:hover,
+.sm-offer .sm-offer__secondary:focus {
+  background: #f1efe9;
+  border-color: #cfc9be;
+  color: var(--offer-ink);
+}
+.sm-offer .sm-offer__secondary:active { color: var(--offer-ink); }
+.sm-offer .sm-offer__secondary:focus-visible { outline: 3px solid #0b3d2d; outline-offset: 3px; }
 
 .sm-offer__foot {
-  margin: .9rem 0 0;
-  font-size: .78rem;
-  line-height: 1.45;
+  margin: 14.4px 0 0;
+  font-size: 12.48px;
+  line-height: 18.1px;
   color: var(--offer-muted);
   text-align: center;
 }
@@ -318,21 +377,21 @@ html.sm-offer-open #cookie-banner {
    pushes the CTA below the fold once the feature list wraps. */
 @media (max-width: 560px) {
   .sm-offer { padding: 0; align-items: flex-end; }
-  .sm-offer__panel {
+  .sm-offer .sm-offer__panel {
     width: 100%;
     max-height: 92vh;
     border-radius: 18px 18px 0 0;
-    padding: 1.6rem 1.25rem 1.25rem;
+    padding: 25.6px 20px 20px;
     animation: sm-offer-up .3s cubic-bezier(.22, 1, .36, 1);
   }
   @keyframes sm-offer-up {
     from { opacity: 0; transform: translateY(24px); }
     to   { opacity: 1; transform: none; }
   }
-  .sm-offer__title { font-size: 1.35rem; }
-  .sm-offer__price-row { flex-direction: column; align-items: flex-start; gap: .25rem; }
-  .sm-offer__price-row--was .sm-offer__price-value { font-size: .95rem; text-align: left; }
-  .sm-offer__price-row--now .sm-offer__price-value { font-size: 1.6rem; text-align: left; }
+  .sm-offer__title { font-size: 21.6px; }
+  .sm-offer__price-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .sm-offer__price-row--was .sm-offer__price-value { font-size: 15.2px; text-align: left; }
+  .sm-offer__price-row--now .sm-offer__price-value { font-size: 25.6px; text-align: left; }
   .sm-offer__price-label { max-width: none; }
 }
 
@@ -342,24 +401,36 @@ html.sm-offer-open #cookie-banner {
    or reset `position` on buttons, and the last-loaded rule wins. Anchoring the
    selector keeps the pill fixed to the viewport instead of landing in normal flow
    at the bottom of the document, where it is unclickable. */
+/* Spacing is declared per block. A site reset (`p:last-child { margin-bottom: 0 }`,
+   `ul { margin: 0 }`) otherwise collapsed the gaps and made the same panel a
+   different height on different sites. */
+.sm-offer .sm-offer__features { margin: 0 0 20px; }
+.sm-offer .sm-offer__foot { margin: 14.4px 0 0; }
+.sm-offer .sm-offer__when { margin: 16px 0 0; }
+.sm-offer .sm-offer__actions { margin: 22.4px 0 0; }
+.sm-offer .sm-offer__prices { margin: 4px 0 16.8px; }
+.sm-offer .sm-offer__kicker { margin: 0 0 8.8px; }
+.sm-offer .sm-offer__title { margin: 0 0 9.6px; }
+.sm-offer .sm-offer__lead { margin: 0 0 17.6px; }
+
 body > .sm-offer-pill {
   position: fixed !important;
-  left: 1rem;
-  bottom: 1rem;
+  left: 16px;
+  bottom: 16px;
   z-index: 190;
   display: inline-flex;
   align-items: center;
-  gap: .45rem;
-  max-width: calc(100vw - 2rem);
-  padding: .6rem .9rem;
+  gap: 7.2px;
+  max-width: calc(100vw - 32px);
+  padding: 9.6px 14.4px;
   border: 1px solid #ddd8cf;
   border-radius: 999px;
   background: rgba(255, 255, 255, .96);
   color: #16181d;
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: .82rem;
+  font-size: 13.12px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 15.74px;
   cursor: pointer;
   box-shadow: 0 6px 20px -10px rgba(0, 0, 0, .35);
 }

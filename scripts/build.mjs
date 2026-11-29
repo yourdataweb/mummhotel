@@ -315,7 +315,7 @@ function buildLocale(lang) {
        the site and no extra request is needed to render the panel. */
     /* A locale without offer copy falls back to the default locale's, so adding a
        language cannot silently drop the panel. */
-    offer: (biz.offerEnds || biz.buyUrl) ? {
+    offer: {
       offerEnds: biz.offerEnds || "",
       offerEndsLabel: biz.offerEnds
         ? new Date(biz.offerEnds + "T12:00:00").toLocaleDateString(
@@ -350,7 +350,7 @@ function buildLocale(lang) {
         foot: OF.foot,
       },
       json: "",
-    } : null,
+    },
     business: {
       ...biz,
       cityShort: biz.city,
