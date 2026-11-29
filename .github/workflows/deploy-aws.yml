@@ -131,12 +131,12 @@ jobs:
       # The geoleads brief requires every published site to be registered in the
       # "websites" table. The item carries exactly the four attributes named there;
       # the key types are read from the live table so a string or number key both work.
-      # Every published site is registered in the "websites" table: the brief asks
-      # for one record per site carrying subdomain, domain, url and modificationtime,
-      # and the table is keyed on domain + subdomain, which this item provides
-      # (a table still keyed on website_id gets that attribute added on retry).
-      # One PutItem overwrites the record on every deploy; no DescribeTable is used,
-      # so the step needs only dynamodb:PutItem on the table.
+      # Every published site is registered in the "websites" table: one record per
+      # site carrying domain, subdomain, website_id, url and creationtime. The table
+      # is keyed on domain + subdomain. website_id mirrors url for now. A record that
+      # already exists keeps its original creationtime (the URL fields are updated);
+      # only a first insert stamps creationtime. No DescribeTable: the step needs
+      # dynamodb:PutItem and, for an existing record, dynamodb:UpdateItem.
       - name: Record the site in the websites table
         env:
           TABLE: websites
@@ -150,40 +150,66 @@ jobs:
           table = os.environ["TABLE"]
           code = os.environ["SITE_CODE"]
           domain = os.environ["SITE_DOMAIN"]
-          iso_stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+          url = f"https://{code}.{domain}/"
 
           def run(*args):
               return subprocess.run(["aws", *args, "--output", "json"],
                                     capture_output=True, text=True)
 
-          def put(item):
+          def put(item, condition=False):
               with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
                   json.dump(item, fh)
                   path = fh.name
-              return run("dynamodb", "put-item", "--table-name", table,
-                         "--item", f"file://{path}")
+              args = ["dynamodb", "put-item", "--table-name", table,
+                      "--item", f"file://{path}"]
+              if condition:
+                  args += ["--condition-expression", "attribute_not_exists(#d)",
+                           "--expression-attribute-names", '{"#d":"domain"}']
+              return run(*args)
+
+          def stamp(kind):
+              if kind == "N":
+                  return {"N": str(int(time.time()))}
+              return {"S": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
           item = {
-              "subdomain": {"S": code},
               "domain": {"S": domain},
-              "url": {"S": f"https://{code}.{domain}/"},
-              "modificationtime": {"S": iso_stamp},
+              "subdomain": {"S": code},
+              "website_id": {"S": url},
+              "url": {"S": url},
+              "creationtime": stamp("S"),
           }
 
-          done = put(item)
-          if done.returncode != 0 and "ValidationException" in done.stderr:
-              # Two retries cover the only mismatches this record can hit: a table
-              # that declares modificationtime as a number, and a table whose
-              # partition key is still website_id rather than domain + subdomain.
-              if "modificationtime" in done.stderr:
-                  item["modificationtime"] = {"N": str(int(time.time()))}
-                  done = put(item)
-              elif "website_id" in done.stderr:
-                  item["website_id"] = {"S": code}
-                  done = put(item)
+          def upsert(item):
+              # Insert, or update the URL fields of an existing record.
+              done = put(item, condition=True)
+              if done.returncode == 0:
+                  return done, "created"
+              if "ConditionalCheckFailed" in done.stderr:
+                  key = json.dumps({"domain": item["domain"],
+                                     "subdomain": item["subdomain"]})
+                  again = run("dynamodb", "update-item", "--table-name", table,
+                              "--key", key,
+                              "--update-expression", "SET #u = :u, #w = :w",
+                              "--expression-attribute-names",
+                              '{"#u":"url","#w":"website_id"}',
+                              "--expression-attribute-values",
+                              json.dumps({":u": item["url"],
+                                           ":w": item["website_id"]}))
+                  return again, "updated (creationtime kept)"
+              return done, "failed"
+
+          done, outcome = upsert(item)
+          if done.returncode != 0 and "ValidationException" in done.stderr                   and "creationtime" in done.stderr:
+              # The table declares creationtime as a number: retry as epoch seconds.
+              item["creationtime"] = stamp("N")
+              done, outcome = upsert(item)
+
           if done.returncode != 0:
               sys.exit("could not write the " + table + " record: " + done.stderr.strip())
 
-          print("registered " + code + " in " + table + ": " + json.dumps(item,
-                                                                        sort_keys=True))
+          shown = {k: v for k, v in item.items()
+                    if k != "creationtime" or outcome == "created"}
+          print("registered " + code + " in " + table + " [" + outcome + "]: "
+                + json.dumps(shown, sort_keys=True))
           PY
