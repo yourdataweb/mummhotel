@@ -133,7 +133,8 @@ jobs:
       # the key types are read from the live table so a string or number key both work.
       # Every published site is registered in the "websites" table: the brief asks
       # for one record per site carrying subdomain, domain, url and modificationtime,
-      # and the table itself is keyed on website_id, which takes the site's code name.
+      # and the table is keyed on domain + subdomain, which this item provides
+      # (a table still keyed on website_id gets that attribute added on retry).
       # One PutItem overwrites the record on every deploy; no DescribeTable is used,
       # so the step needs only dynamodb:PutItem on the table.
       - name: Record the site in the websites table
@@ -163,7 +164,6 @@ jobs:
                          "--item", f"file://{path}")
 
           item = {
-              "website_id": {"S": code},
               "subdomain": {"S": code},
               "domain": {"S": domain},
               "url": {"S": f"https://{code}.{domain}/"},
@@ -172,13 +172,14 @@ jobs:
 
           done = put(item)
           if done.returncode != 0 and "ValidationException" in done.stderr:
-              # Two things can legitimately be retried: a numeric modificationtime,
-              # and a numeric website_id (the deploy number is the site id then).
+              # Two retries cover the only mismatches this record can hit: a table
+              # that declares modificationtime as a number, and a table whose
+              # partition key is still website_id rather than domain + subdomain.
               if "modificationtime" in done.stderr:
                   item["modificationtime"] = {"N": str(int(time.time()))}
                   done = put(item)
-              elif "website_id" in done.stderr and "expected: N" in done.stderr:
-                  item["website_id"] = {"N": str(os.environ.get("GITHUB_RUN_NUMBER", "0"))}
+              elif "website_id" in done.stderr:
+                  item["website_id"] = {"S": code}
                   done = put(item)
           if done.returncode != 0:
               sys.exit("could not write the " + table + " record: " + done.stderr.strip())
