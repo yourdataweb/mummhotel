@@ -8,6 +8,11 @@
  * The shared source lives in the components repo (../site-components by default,
  * or COMPONENTS_REPO). A site never edits assets/css/components.css or
  * assets/js/components.js directly: this script overwrites them.
+ *
+ * The language router is the exception to "a shared file": it has to run inline in
+ * <head>, before the first paint, so it ships as a snippet the site's build splices
+ * in before </head> instead of a script the page loads. It is still pinned here by
+ * hash, so a site that hand-edits its copy fails verification.
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -34,6 +39,12 @@ const FILES = [
   /* Offer panel: the buy/contact CTA for a site that is live but unbought. */
   { from: "offer-panel.css", to: "assets/css/offer-panel.css" },
   { from: "offer-panel.js", to: "assets/js/offer-panel.js" },
+  /* Language router: the root page opens in the visitor's browser language while
+     Catalan keeps the first slot in the switch. Inline in <head>, so it ships as a
+     template snippet: the site's build reads it and splices it in. */
+  { from: "template-router.html", to: "src/language-router.html" },
+  /* Its assertions live with the rest of the shared verifier snippets. */
+  { from: "verify-router.mjs", to: "scripts/verify-router.mjs" },
 ];
 
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");

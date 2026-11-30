@@ -123,3 +123,29 @@ export function assertFooterCredit({ code, info, ok, buildYear = new Date().getF
   ok(info.copyrightCount === 1,
     `[${code}] the year is stated once in the footer`, `${info.copyrightCount} © marks`);
 }
+
+/**
+ * The offer backdrop must dim the page, not erase it.
+ *
+ * It shipped at blur(3px), which made the site behind the panel unreadable: the
+ * panel is meant to sit over a page the visitor can still recognise as theirs.
+ * 1px keeps the separation and the recognition. Asserted as a value because
+ * "looks fine" is what produced 3px in the first place.
+ */
+export const BACKDROP_PROBE = `(function () {
+  var b = document.querySelector(".sm-offer__backdrop");
+  if (!b) return { missing: true };
+  var cs = getComputedStyle(b);
+  return {
+    blur: (cs.backdropFilter || cs.webkitBackdropFilter || "none").trim(),
+    background: cs.backgroundColor,
+  };
+})()`;
+
+export function assertOfferBackdrop({ code, info, ok }) {
+  ok(!info.missing, `[${code}] offer backdrop present`);
+  if (info.missing) return;
+  ok(info.blur === "blur(1px)", `[${code}] offer backdrop blur is 1px`, info.blur);
+  ok(/^rgba?\(/.test(info.background), `[${code}] offer backdrop still dims the page`,
+    info.background);
+}

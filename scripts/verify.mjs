@@ -9,6 +9,7 @@ import { dirname, extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import puppeteer from "puppeteer";
+import { verifyLanguageRouting, stubBrowserLanguage } from "./verify-router.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "tmp/shots");
@@ -52,6 +53,12 @@ for (const l of LANGS) {
   // load the map on the next locale and fail the pre-consent assertion
   const ctx = await browser.createBrowserContext();
   const page = await ctx.newPage();
+  /* The probes below navigate to each page directly. Give them a browser language
+     that is not the page's own, or the language router — correctly — forwards
+     /es/ and /en/ to the visitor's language and the probe measures the
+     destination instead of the page it asked for. The router itself is verified
+     separately, with the stub switched off. */
+  await page.evaluateOnNewDocument(stubBrowserLanguage, [`${l.code}-XX`, l.code]);
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") errors.push("console: " + m.text()); });
@@ -598,6 +605,10 @@ for (const l of LANGS) {
   }
   ok(body.trim().length > 300, "llms.txt has real content", `${body.trim().length} chars`);
 }
+
+/* Where a visit lands, not what one page renders: the router is the only thing
+   here that a single-locale DOM read cannot prove. */
+await verifyLanguageRouting({ browser, baseUrl: BASE, defaultCode: DEFAULT, langs: LANGS, ok });
 
 await browser.close();
 server.close();

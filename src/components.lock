@@ -1,5 +1,5 @@
 {
-  "version": "3.6.2",
+  "version": "3.7.0",
   "files": {
     "assets/css/components.css": {
       "sha256": "7b0a54313249ff81e6ca38c9ba722174226622a83d6c5bee25eee9c30de09d93",
@@ -14,8 +14,8 @@
       "bytes": 1818
     },
     "scripts/verify-shared.mjs": {
-      "sha256": "4dfd61f14f98f00c16193b80666b2509805ab96f9e5ecf405208ea526777780a",
-      "bytes": 6117
+      "sha256": "bab8e4d7c7dcf19a8f5dd280cc74e5f0fbe170f2e744cda84aff21e266980af9",
+      "bytes": 7123
     },
     "scripts/flags.json": {
       "sha256": "b640e3beaa10617a043e4c08483f5254c2696255ad3d29924a79401d78631382",
@@ -36,6 +36,14 @@
     "assets/js/offer-panel.js": {
       "sha256": "607023a1a0c8ba610f05c1967710fc7573c41f56c4bf75568aefe5903fd26d8b",
       "bytes": 11156
+    },
+    "src/language-router.html": {
+      "sha256": "061cb6d771479919bed3d0c40f15cb5c0c295d0a0f5d0f3d69ccb907297dcee0",
+      "bytes": 4590
+    },
+    "scripts/verify-router.mjs": {
+      "sha256": "0928bae9897e8bd15b481bdfbd305282c1d079da438cf81ce03ede1e6155805b",
+      "bytes": 7618
     }
   }
 }

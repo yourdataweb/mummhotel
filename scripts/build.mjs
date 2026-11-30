@@ -11,6 +11,8 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
+/* Vendored by scripts/sync-shared.mjs and pinned in src/components.lock. */
+const ROUTER = read("src/language-router.html");
 const write = (p, s) => {
   const full = join(ROOT, p);
   mkdirSync(dirname(full), { recursive: true });
@@ -396,7 +398,12 @@ function buildLocale(lang) {
     model.offer.json = JSON.stringify(rest).replace(/</g, "\\u003c");
   }
 
-  const html = render(ast, { root: model, value: model });
+  let html = render(ast, { root: model, value: model });
+  /* The language router ships as a shared snippet, not as a file the page loads:
+     it has to run inline in <head> so the visitor never sees Catalan first and
+     then a swap. Splicing it here keeps one copy of a subtle script. */
+  const headEnd = html.indexOf("</head>");
+  if (headEnd !== -1) html = html.slice(0, headEnd) + ROUTER + "\n" + html.slice(headEnd);
   if (/\{\{[^}]*\}\}/.test(html)) {
     const m = html.match(/.{0,60}\{\{.{0,60}/);
     throw new Error(`[${lang}] unresolved template hole near: ${m && m[0]}`);

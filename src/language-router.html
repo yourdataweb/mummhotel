@@ -1,0 +1,93 @@
+<!-- Language router: opens this page in the visitor's own language. Inline and
+     synchronous on purpose — a deferred external file would paint Catalan first
+     and swap it after, which is worse than not routing at all. It reads the
+     page's own hreflang alternates, so it needs no per-site configuration. The
+     full behaviour and its tests live in the components repo, which is where
+     this text is written; do not edit the copy inside a site. -->
+<script>
+(function () {
+  "use strict";
+  if (document.documentElement.hasAttribute("data-lang-router-off")) return;
+  /* Crawlers, link unfurlers and validators must see the canonical page they
+     asked for: a JS redirect on the default page would let a crawler that sends
+     Accept-Language: en-US decide the root is a redirect to /en/ and drop the
+     Catalan page from the index. Visitors get routed; robots do not. */
+  if (!window.__langRouterTest &&
+      /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|validator|monitor/i
+        .test(navigator.userAgent || "")) return;
+  var KEY = "site-lang";
+  function base(c) { return String(c || "").toLowerCase().split("-")[0]; }
+  function read() { try { return base(localStorage.getItem(KEY)); } catch (e) { return ""; } }
+  function write(c) { try { localStorage.setItem(KEY, c); } catch (e) {} }
+  var hrefs = {}, def = null;
+  Array.prototype.forEach.call(
+    document.querySelectorAll('link[rel="alternate"][hreflang]'),
+    function (l) {
+      var t = base(l.getAttribute("hreflang")), h = l.getAttribute("href");
+      if (!t || !h) return;
+      if (t === "x-default") { def = h; return; }
+      hrefs[t] = h;
+    });
+  var codes = Object.keys(hrefs);
+  if (!codes.length) return;
+  function pathOf(h) { try { return new URL(h, location.href).pathname; } catch (e) { return ""; } }
+  var defPath = def ? pathOf(def) : location.pathname, suffix = {};
+  for (var i = 0; i < codes.length; i++) {
+    var p = pathOf(hrefs[codes[i]]);
+    suffix[codes[i]] = p.indexOf(defPath) === 0 ? p.slice(defPath.length) : p.replace(/^\//, "");
+  }
+  var current = base(document.documentElement.getAttribute("lang"));
+  var defCode = null;
+  for (var k = 0; k < codes.length; k++) if (suffix[codes[k]] === "") { defCode = codes[k]; break; }
+  if (!defCode) defCode = current;
+  window.__langRouter = { defaultLocale: defCode, targets: hrefs };
+  /* A pick in the switch is both a decision to remember and a destination to
+     honour. The flag below tells the page being landed on that this visit came
+     from the switch, so a remembered "es" does not bounce a visitor who just
+     clicked Catalan back to Spanish. */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("details.langs a[hreflang]") : null;
+    if (!a) return;
+    var code = base(a.getAttribute("hreflang"));
+    if (!hrefs[code]) return;
+    write(code);
+    try { sessionStorage.setItem(KEY + "-nav", code); } catch (err) {}
+  }, true);
+  function go(code) {
+    var to = suffix[code];
+    if (typeof to !== "string") return;
+    var root = location.pathname, mine = suffix[current];
+    if (mine && root.slice(-mine.length) === mine) root = root.slice(0, -mine.length);
+    else root = root.replace(/[^/]*$/, "");
+    location.replace(root + to + (location.hash || ""));
+  }
+  /* This visit arrived from the switch: the visitor already chose a language,
+     and it is the one on screen. Never redirect it. */
+  var arrived = "";
+  try {
+    arrived = sessionStorage.getItem(KEY + "-nav") || "";
+    if (arrived) sessionStorage.removeItem(KEY + "-nav");
+  } catch (e) { arrived = ""; }
+  if (arrived && base(arrived) === current) return;
+
+  var want = "";
+  try { want = base(new URLSearchParams(location.search).get("lang")); } catch (e) { want = ""; }
+  if (want && hrefs[want]) { write(want); if (want !== current) go(want); return; }
+
+  /* Below here the visitor landed on a page rather than picked one. A page that
+     is not the default was opened on purpose — a shared link, a search result —
+     and is left alone: only the entry page routes. */
+  if (current !== defCode) return;
+
+  var saved = read();
+  if (saved) { if (hrefs[saved] && saved !== current) go(saved); return; }
+  var asked = (navigator.languages && navigator.languages.length)
+    ? navigator.languages : (navigator.language ? [navigator.language] : []);
+  var pick = null;
+  for (var j = 0; j < asked.length && !pick; j++) {
+    var c = base(asked[j]);
+    if (c && hrefs[c]) pick = c;
+  }
+  if (pick && pick !== current) go(pick);
+})();
+</script>
