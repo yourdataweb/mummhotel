@@ -524,6 +524,27 @@ for (const l of LANGS) {
   });
   ok(mapAfter > 0, `[${l.code}] map loads after accepting cookies`, String(mapAfter));
 
+
+  /* The offer backdrop must dim the page, not erase it. It shipped at blur(3px),
+     which made the site behind the panel unreadable; 1px keeps the separation
+     and still lets the visitor recognise their own page. */
+  {
+    const bd = await page.evaluate(() => {
+      const b = document.querySelector(".sm-offer__backdrop");
+      if (!b) return null;
+      const cs = getComputedStyle(b);
+      return {
+        blur: (cs.backdropFilter || cs.webkitBackdropFilter || "none").trim(),
+        bg: cs.backgroundColor,
+      };
+    });
+    ok(!!bd, `[${l.code}] offer backdrop exists`);
+    if (bd) {
+      ok(bd.blur === "blur(1px)", `[${l.code}] offer backdrop blur is 1px`, bd.blur);
+      ok(/^rgba?\(/.test(bd.bg), `[${l.code}] offer backdrop dims the page`, bd.bg);
+    }
+  }
+
   ok(errors.length === 0, `[${l.code}] no page errors`, errors.join(" | ").slice(0, 300));
 
   // stale locale paths must still land on the site, not 404: assert the built redirect

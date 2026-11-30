@@ -77,7 +77,9 @@ html.sm-offer-open #cookie-banner {
   position: absolute;
   inset: 0;
   background: rgba(16, 18, 22, .58);
-  backdrop-filter: blur(3px);
+  /* 1px, not 3px: at 3px the site behind the panel was unreadable, and the panel
+     is supposed to sit over a page the visitor can still recognise. */
+  backdrop-filter: blur(1px);
 }
 
 .sm-offer .sm-offer__panel {
