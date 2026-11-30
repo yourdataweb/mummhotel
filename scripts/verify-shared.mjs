@@ -99,6 +99,9 @@ export const CREDIT_PROBE = `(function () {
     href: link ? link.getAttribute("href") : "",
     linkText: link ? link.textContent.trim() : "",
     isLast: lastBlock === el || el.contains(lastBlock),
+    /* Every page must state the year once. Before this the footer carried the
+       business's own "© 2026 <Business>" line as well as the shared one. */
+    copyrightCount: (document.body.innerText.match(/©/g) || []).length,
   };
 })()`;
 
@@ -117,4 +120,6 @@ export function assertFooterCredit({ code, info, ok, buildYear = new Date().getF
   ok(info.linkText === "https://www.vilanovailageltru.info/",
     `[${code}] credit shows the URL as text, not "our site"`, info.linkText);
   ok(info.isLast, `[${code}] credit is the last thing in the footer`);
+  ok(info.copyrightCount === 1,
+    `[${code}] the year is stated once in the footer`, `${info.copyrightCount} © marks`);
 }

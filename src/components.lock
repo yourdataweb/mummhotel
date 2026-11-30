@@ -14,8 +14,8 @@
       "bytes": 1818
     },
     "scripts/verify-shared.mjs": {
-      "sha256": "69bb072ff23f3ef162bd6391f666cf90b5f999bdf92dc9c818e5e45409998fdb",
-      "bytes": 5764
+      "sha256": "4dfd61f14f98f00c16193b80666b2509805ab96f9e5ecf405208ea526777780a",
+      "bytes": 6117
     },
     "scripts/flags.json": {
       "sha256": "b640e3beaa10617a043e4c08483f5254c2696255ad3d29924a79401d78631382",
