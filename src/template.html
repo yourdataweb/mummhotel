@@ -32,6 +32,7 @@
 <link rel="preload" href="{{meta.assetBase}}assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{meta.assetBase}}assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{meta.assetBase}}assets/css/components.css">
+<link rel="stylesheet" href="{{meta.assetBase}}assets/css/site-credit.css">
 <link rel="stylesheet" href="{{meta.assetBase}}assets/css/header-tools.css">
 <link rel="stylesheet" href="{{meta.assetBase}}assets/css/styles.css">
 <link rel="stylesheet" href="{{meta.assetBase}}assets/css/offer-panel.css">
@@ -79,15 +80,26 @@
       <a href="#book">{{t.nav.book}}</a>
     </nav>
     <div class="bar__tools">
-      <nav class="langs" aria-label="{{t.a11y.langSwitch}}">
-        {{#each langs}}
-        <a class="langs__link" href="{{this.href}}" hreflang="{{this.code}}" lang="{{this.code}}"{{#if this.current}} aria-current="true"{{/if}}>
-          <span class="langs__flag" aria-hidden="true">{{{this.flag}}}</span>
-          <span class="langs__code">{{this.code}}</span>
-          <span class="sr-only">{{this.name}}</span>
-        </a>
-        {{/each}}
-      </nav>
+      <!-- Language switch: closed it shows the current language's flag;
+           opening it lists the others. Markup owned by the shared
+           component (site-components/components.css). -->
+      <details class="langs" data-langs>
+        <summary class="langs__toggle">
+          <span class="langs__flag" aria-hidden="true">{{{langsCurrent.flag}}}</span>
+          <span class="langs__code">{{langsCurrent.code}}</span>
+          <svg class="langs__chevron" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M.8.9 4 4.1 7.2.9"/></svg>
+          <span class="sr-only">{{t.a11y.langSwitch}}</span>
+        </summary>
+        <nav class="langs__menu" aria-label="{{t.a11y.langSwitch}}">
+          {{#each langs}}
+          <a class="langs__link" href="{{this.href}}" hreflang="{{this.code}}" lang="{{this.code}}"{{#if this.current}} aria-current="true"{{/if}}>
+            <span class="langs__flag" aria-hidden="true">{{{this.flag}}}</span>
+            <span class="langs__code">{{this.code}}</span>
+            <span class="langs__name">{{this.name}}</span>
+          </a>
+          {{/each}}
+        </nav>
+      </details>
       <button class="navbtn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{{t.a11y.menuToggle}}">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -234,6 +246,7 @@
   <div class="wrap foot__legal">
     <p>{{t.foot.legal}}</p>
     <p>© <span id="year">{{year}}</span> {{business.name}}</p>
+    <p class="sm-credit">© <span class="sm-credit__year">{{year}}</span> Data Rellie S.L. <a href="https://www.vilanovailageltru.info/" target="_blank" rel="noopener">https://www.vilanovailageltru.info/</a></p>
   </div>
 </footer>
 

@@ -21,6 +21,11 @@ const CHECK = process.argv.includes("--check");
 const FILES = [
   { from: "components.css", to: "assets/css/components.css" },
   { from: "components.js", to: "assets/js/components.js" },
+  /* Footer credit: the publisher line every site must carry. */
+  { from: "site-credit.css", to: "assets/css/site-credit.css" },
+  /* Shared assertions for the two components above, so sixteen verify suites
+     cannot drift into sixteen opinions about the same markup. */
+  { from: "verify-snippets.mjs", to: "scripts/verify-shared.mjs" },
   /* Language flag artwork lives here so a wrong flag is fixed once, not thirteen times. */
   { from: "flags.json", to: "scripts/flags.json" },
   /* Header toolbar: one row for name + menu button + language switch on every site. */

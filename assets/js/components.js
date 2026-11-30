@@ -73,6 +73,31 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  /* ---------- language menu ----------
+     <details> opens on click and closes on a second click by itself, and it
+     works without this script. Two things it does not do: close when the
+     visitor clicks elsewhere on the page, and close on Escape with focus going
+     back to the summary. Both are here, on the control only, so a page with
+     several disclosures needs no other handling. */
+  var langSwitch = document.querySelector("details.langs");
+  if (langSwitch) {
+    var summary = langSwitch.querySelector(".langs__toggle");
+    var closeLang = function () {
+      langSwitch.removeAttribute("open");
+    };
+    document.addEventListener("click", function (e) {
+      if (langSwitch.hasAttribute("open") && !langSwitch.contains(e.target)) {
+        closeLang();
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && langSwitch.hasAttribute("open")) {
+        closeLang();
+        if (summary) summary.focus();
+      }
+    });
+  }
+
   /* ---------- cookie consent, map gate and analytics ----------
      One stored decision governs all three. Nothing is requested from Google
      before the visitor chooses. */

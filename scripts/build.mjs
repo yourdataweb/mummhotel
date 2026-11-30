@@ -295,6 +295,9 @@ function buildLocale(lang) {
     code: l.code, name: l.name, flag: FLAGS[l.code] || "",
     current: l.code === lang, href: prefix + l.dir,
   }));
+  /* The collapsed switch shows one flag without knowing which
+     item of `langs` it is, so the current one is also passed alone. */
+  const langsCurrent = langs.find((l) => l.current) || langs[0];
   const alternates = LANGS.map((l) => ({ hreflang: l.hreflang || l.code, path: l.dir }));
   alternates.push({ hreflang: "x-default", path: "" });
 
@@ -375,7 +378,7 @@ function buildLocale(lang) {
     },
     links: { ...links, mapEmbed: links.mapEmbed(lang) },
     heroPhoto,
-    t, langs, alternates, year: YEAR, jsonLd: jsonLd(t, lang),
+    t, langs, langsCurrent, alternates, year: YEAR, jsonLd: jsonLd(t, lang),
     rooms: roomKeys.map((k) => ({
       name: t.rooms.items[k].name,
       text: t.rooms.items[k].text,

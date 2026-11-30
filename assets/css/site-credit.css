@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Footer credit — one line on every generated site.
+   Repo: yourdataweb/site-components
+   Vendored into each site at assets/css/site-credit.css and pinned by
+   src/components.lock.
+
+   Every site is published by Data Rellie S.L. Until this line existed only the
+   business was named in the footer, so nothing on the page said who runs it or
+   which company is behind it. This is that line, and it is the same on all of
+   them: © <build year> Data Rellie S.L. https://www.vilanovailageltru.info/
+
+   Contract:
+     - exactly one .sm-credit per page, the last thing inside <footer>
+     - the year comes from the site's own template model ({{year}}), which the
+       build stamps with new Date().getFullYear(), so it cannot drift from the
+       deploy that shipped it
+     - the URL is spelled out rather than hidden behind "our site": it has to be
+       useful in print and to a crawler reading the text
+
+   Colour is inherited on purpose. Each footer already sets a text colour that
+   passes contrast on its own background; a colour fixed here would fail on the
+   half of the fleet that uses a light footer.
+   ========================================================================== */
+
+.sm-credit {
+  margin: 1.1rem 0 0;
+  padding-top: .9rem;
+  border-top: 1px solid;
+  border-top-color: color-mix(in srgb, currentColor 24%, transparent);
+  font-size: .78rem;
+  line-height: 1.6;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.sm-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.sm-credit a:hover { text-decoration-thickness: 2px; }
+
+@media (max-width: 480px) {
+  .sm-credit { margin-top: .9rem; padding-top: .75rem; font-size: .74rem; }
+}

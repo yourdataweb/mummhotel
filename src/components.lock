@@ -1,13 +1,21 @@
 {
-  "version": "3.5.0",
+  "version": "3.6.1",
   "files": {
     "assets/css/components.css": {
-      "sha256": "c1c0eacb040d3ba9479bd45176d4df214c1f0e4526e3896302eea8fa1d2db37a",
-      "bytes": 4350
+      "sha256": "7b0a54313249ff81e6ca38c9ba722174226622a83d6c5bee25eee9c30de09d93",
+      "bytes": 7994
     },
     "assets/js/components.js": {
-      "sha256": "f47a20848b9b1feafa183c0c3c703159d2c63fdcae5463bbfc0e770085095d60",
-      "bytes": 5080
+      "sha256": "991ccf6cfad05ffd0e1a04ff305b8c3a7e3f41e64e9a633f3882594ececb76f6",
+      "bytes": 6080
+    },
+    "assets/css/site-credit.css": {
+      "sha256": "b76b2073488c16f09417fd88244c9003a02885d386a8f322045dc3a9be3efd55",
+      "bytes": 1818
+    },
+    "scripts/verify-shared.mjs": {
+      "sha256": "69bb072ff23f3ef162bd6391f666cf90b5f999bdf92dc9c818e5e45409998fdb",
+      "bytes": 5764
     },
     "scripts/flags.json": {
       "sha256": "b640e3beaa10617a043e4c08483f5254c2696255ad3d29924a79401d78631382",

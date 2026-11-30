@@ -38,6 +38,7 @@
 <link rel="preload" href="../assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/site-credit.css">
 <link rel="stylesheet" href="../assets/css/header-tools.css">
 <link rel="stylesheet" href="../assets/css/styles.css">
 <link rel="stylesheet" href="../assets/css/offer-panel.css">
@@ -115,27 +116,38 @@
       <a href="#book">Reservar</a>
     </nav>
     <div class="bar__tools">
-      <nav class="langs" aria-label="Cambiar de idioma">
-        
-        <a class="langs__link" href="../" hreflang="ca" lang="ca">
-          <span class="langs__flag" aria-hidden="true"><svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#fcdd09"/><g fill="#da121a"><rect y="1.7778" width="24" height="1.7778"/><rect y="5.3334" width="24" height="1.7778"/><rect y="8.889" width="24" height="1.7778"/><rect y="12.4446" width="24" height="1.7778"/></g></svg></span>
-          <span class="langs__code">ca</span>
-          <span class="sr-only">Català</span>
-        </a>
-        
-        <a class="langs__link" href="../es/" hreflang="es" lang="es" aria-current="true">
+      <!-- Language switch: closed it shows the current language's flag;
+           opening it lists the others. Markup owned by the shared
+           component (site-components/components.css). -->
+      <details class="langs" data-langs>
+        <summary class="langs__toggle">
           <span class="langs__flag" aria-hidden="true"><svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#c60b1e"/><rect y="4" width="24" height="8" fill="#ffc400"/></svg></span>
           <span class="langs__code">es</span>
-          <span class="sr-only">Español</span>
-        </a>
-        
-        <a class="langs__link" href="../en/" hreflang="en" lang="en">
-          <span class="langs__flag" aria-hidden="true"><svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#00247d"/><path d="M0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="3.2"/><path d="M0 0 24 16M24 0 0 16" stroke="#cf142b" stroke-width="1.6"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5.2"/><path d="M12 0v16M0 8h24" stroke="#cf142b" stroke-width="3"/></svg></span>
-          <span class="langs__code">en</span>
-          <span class="sr-only">English</span>
-        </a>
-        
-      </nav>
+          <svg class="langs__chevron" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M.8.9 4 4.1 7.2.9"/></svg>
+          <span class="sr-only">Cambiar de idioma</span>
+        </summary>
+        <nav class="langs__menu" aria-label="Cambiar de idioma">
+          
+          <a class="langs__link" href="../" hreflang="ca" lang="ca">
+            <span class="langs__flag" aria-hidden="true"><svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#fcdd09"/><g fill="#da121a"><rect y="1.7778" width="24" height="1.7778"/><rect y="5.3334" width="24" height="1.7778"/><rect y="8.889" width="24" height="1.7778"/><rect y="12.4446" width="24" height="1.7778"/></g></svg></span>
+            <span class="langs__code">ca</span>
+            <span class="langs__name">Català</span>
+          </a>
+          
+          <a class="langs__link" href="../es/" hreflang="es" lang="es" aria-current="true">
+            <span class="langs__flag" aria-hidden="true"><svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#c60b1e"/><rect y="4" width="24" height="8" fill="#ffc400"/></svg></span>
+            <span class="langs__code">es</span>
+            <span class="langs__name">Español</span>
+          </a>
+          
+          <a class="langs__link" href="../en/" hreflang="en" lang="en">
+            <span class="langs__flag" aria-hidden="true"><svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#00247d"/><path d="M0 0 24 16M24 0 0 16" stroke="#fff" stroke-width="3.2"/><path d="M0 0 24 16M24 0 0 16" stroke="#cf142b" stroke-width="1.6"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5.2"/><path d="M12 0v16M0 8h24" stroke="#cf142b" stroke-width="3"/></svg></span>
+            <span class="langs__code">en</span>
+            <span class="langs__name">English</span>
+          </a>
+          
+        </nav>
+      </details>
       <button class="navbtn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú de navegación">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -312,6 +324,7 @@ I stayed in a big bedroom, with great balcony and comfortable bathroom.</p></blo
   <div class="wrap foot__legal">
     <p>Esta página es una ficha informativa del hotel. Para reservas, disponibilidad y condiciones, contacta directamente con el establecimiento. Las opiniones mostradas son extractos de reseñas públicas de Google.</p>
     <p>© <span id="year">2026</span> Mumm | Hotel davant la platja de Vilanova i la Geltrú</p>
+    <p class="sm-credit">© <span class="sm-credit__year">2026</span> Data Rellie S.L. <a href="https://www.vilanovailageltru.info/" target="_blank" rel="noopener">https://www.vilanovailageltru.info/</a></p>
   </div>
 </footer>
 
