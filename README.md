@@ -70,6 +70,13 @@ deploy is live within a few minutes.
 
 ## Technical notes
 
+- **Languages** — Catalan, Spanish and English, one page per locale at its own
+  address. Catalan keeps the first slot in the switch, but the root page opens in
+  the language the browser asks for, inline in \`<head>\` so nothing is painted and
+  then swapped. A choice made in the switch, or \`?lang=es\` / \`?lang=en\`, is
+  remembered and wins from then on. A shared link or search result straight to
+  \`/es/\` or \`/en/\` is never bounced, and crawlers are never redirected, so the
+  Catalan root stays indexable.
 - **SEO** — per-locale `<title>`, description, canonical, reciprocal `hreflang` including
   `x-default`, Open Graph and Twitter cards, `sitemap.xml` with alternates, `robots.txt`, and
   `Hotel` structured data. Every absolute URL derives from the site's own domain.
