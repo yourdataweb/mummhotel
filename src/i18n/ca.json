@@ -147,6 +147,7 @@
   "pill": "Què passa amb aquesta web?",
   "foot": "{terms}",
   "termsLabel": "Condicions",
-  "termsHref": "https://websites.datarellie.com/conditions.html"
+  "termsHref": "https://websites.datarellie.com/conditions.html",
+  "barLead": "La teva web per"
  }
 }

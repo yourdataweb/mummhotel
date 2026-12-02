@@ -1,5 +1,5 @@
 {
-  "version": "3.8.0",
+  "version": "3.8.1",
   "files": {
     "assets/css/components.css": {
       "sha256": "7b0a54313249ff81e6ca38c9ba722174226622a83d6c5bee25eee9c30de09d93",
@@ -30,12 +30,12 @@
       "bytes": 6096
     },
     "assets/css/offer-panel.css": {
-      "sha256": "9315d31390bcd82307635a784d6bd2a88f6cc0d4361b169cec3cfc67d3d2f2e8",
-      "bytes": 14910
+      "sha256": "316a0ce32c1d1af01f66aa61762ffe8dae9028d31ab6431a4059a1f5365a974c",
+      "bytes": 14957
     },
     "assets/js/offer-panel.js": {
-      "sha256": "7734c6e8ed3bf74f15dc115e8bc1639413fd4f3c93220c67b1a1e14b231a90ab",
-      "bytes": 14518
+      "sha256": "f75d1254826baa3c96310dff925d15a65f259d44b0d818ae1fc6bf83b1c486d1",
+      "bytes": 14871
     },
     "src/language-router.html": {
       "sha256": "061cb6d771479919bed3d0c40f15cb5c0c295d0a0f5d0f3d69ccb907297dcee0",

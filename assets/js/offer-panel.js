@@ -179,7 +179,12 @@
     el.innerHTML =
       '<div class="obar__bar">' +
         '<div class="obar__text">' +
-          '<p class="obar__line"><strong>' + t.priceNow + "</strong>" +
+          /* The bar states a price with no noun unless this label is present. With
+             the card opening on scroll rather than on load, a visitor can meet the
+             bar having never seen the card, so the number needs what it buys. */
+          '<p class="obar__line">' +
+            (t.barLead ? '<span class="obar__lead">' + t.barLead + " </span>" : "") +
+            '<strong>' + t.priceNow + "</strong>" +
             (t.priceNowNote ? " " + t.priceNowNote : "") +
             (cfg.offerEnds
               ? ' <span class="obar__when">· ' + t.until + " " + cfg.offerEndsLabel +

@@ -147,6 +147,7 @@
   "pill": "What happens to this site?",
   "foot": "{terms}",
   "termsLabel": "Terms",
-  "termsHref": "https://websites.datarellie.com/conditions.html"
+  "termsHref": "https://websites.datarellie.com/conditions.html",
+  "barLead": "Your website for"
  }
 }

@@ -285,6 +285,7 @@
   color: #f3f8fa;
 }
 .obar__line strong { color: #fff; font-weight: 700; }
+.obar__lead { color: #fff; font-weight: 600; }
 .obar__when { display: block; margin-top: .1rem; font-size: .8rem; color: #dceef4; }
 .obar__when b { color: #fff; font-weight: 700; }
 .obar__days { color: #ffd6c6; font-weight: 700; }

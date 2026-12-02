@@ -359,6 +359,9 @@ function buildLocale(lang) {
         termsLabel: OF.termsLabel,
         /* Base only: the panel appends "#<lang>" so the terms open at the
            visitor's own language. */
+        /* Prefix for the bar's price line: the bar states a number, and with the
+           card opening on scroll a visitor can reach the bar never having seen it. */
+        barLead: OF.barLead,
         termsHrefBase: (OF.termsHref || "").split("#")[0] ||
           "https://websites.datarellie.com/conditions.html",
       },
