@@ -31,13 +31,11 @@ src/locales.json           locale list, which one is default, hreflang codes
 src/i18n/{ca,es,en}.json   all copy, per locale
 scripts/build.mjs          renders the locale pages + sitemap, robots, llms.txt, manifest
 scripts/assets.mjs         app icons and the Open Graph image
-scripts/card.mjs           handover card, 10.5 x 14.5 cm @ 300 dpi
 scripts/verify.mjs         headless checks against the built output
 assets/css/styles.css      all styles, responsive from 320 px up
 assets/js/main.js          navigation, reveal, cookie consent, lazy map
 assets/fonts/              self-hosted Fraunces and Inter (woff2 subsets)
 assets/img/                mark, icons, hero photo, OG image
-assets/photos/handover.png handover card with a QR to the live site
 .github/workflows/         deploy to S3 on push to main
 ```
 
@@ -48,7 +46,6 @@ Requires Node 20+ and `puppeteer` for the asset scripts.
 ```bash
 node scripts/build.mjs     # render the locale pages
 node scripts/assets.mjs    # regenerate icons and og-image.jpg
-node scripts/card.mjs      # regenerate the handover card
 node scripts/verify.mjs    # headless verification of the built output
 ```
 
