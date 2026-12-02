@@ -1,5 +1,5 @@
 {
-  "version": "3.7.0",
+  "version": "3.8.0",
   "files": {
     "assets/css/components.css": {
       "sha256": "7b0a54313249ff81e6ca38c9ba722174226622a83d6c5bee25eee9c30de09d93",
@@ -14,8 +14,8 @@
       "bytes": 1818
     },
     "scripts/verify-shared.mjs": {
-      "sha256": "bab8e4d7c7dcf19a8f5dd280cc74e5f0fbe170f2e744cda84aff21e266980af9",
-      "bytes": 7123
+      "sha256": "fc3d4e6f5acd4d11213ec28cc9134c9224e1595992ab423f261c39764408b6ad",
+      "bytes": 8386
     },
     "scripts/flags.json": {
       "sha256": "b640e3beaa10617a043e4c08483f5254c2696255ad3d29924a79401d78631382",
@@ -30,12 +30,12 @@
       "bytes": 6096
     },
     "assets/css/offer-panel.css": {
-      "sha256": "7935ca22d1252b0f7b34d17f0442b34d9f438e663cf11bb83e600dd029aeaa5c",
-      "bytes": 16193
+      "sha256": "9315d31390bcd82307635a784d6bd2a88f6cc0d4361b169cec3cfc67d3d2f2e8",
+      "bytes": 14910
     },
     "assets/js/offer-panel.js": {
-      "sha256": "607023a1a0c8ba610f05c1967710fc7573c41f56c4bf75568aefe5903fd26d8b",
-      "bytes": 11156
+      "sha256": "7734c6e8ed3bf74f15dc115e8bc1639413fd4f3c93220c67b1a1e14b231a90ab",
+      "bytes": 14518
     },
     "src/language-router.html": {
       "sha256": "061cb6d771479919bed3d0c40f15cb5c0c295d0a0f5d0f3d69ccb907297dcee0",

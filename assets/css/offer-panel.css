@@ -4,481 +4,401 @@
    Vendored into each site at assets/css/offer-panel.css and pinned by
    src/components.lock.
 
-   Colour strategy, and why:
-   - The site's own accent stays on the site. The panel uses a single high-contrast
-     action colour for the primary CTA and nothing else, so the eye has exactly one
-     place to go. Two competing accents is the most common reason a dialog gets read
-     and not acted on.
-   - The primary CTA is the only element on the panel with a filled background. The
-     secondary is a quiet outline: it must be findable, not tempting.
-   - Urgency is carried by a warm red *only* on the deadline line, never on the CTA.
-     A red button reads as error; a red date reads as a deadline.
+   Two surfaces, one component:
+   1. A floating card with NO backdrop. The site stays clickable and scrollable
+      behind it, so the offer never reads as a paywall.
+   2. A sticky top bar, shown once the card is closed. Same facts, no cover.
 
-   The panel is an overlay, never the page: it can be closed and the site content is
-   untouched underneath.
+   Colour strategy:
+   - The card uses the site's own ink tokens; only the CTA is filled.
+   - The bar is a lighter teal than the dark hero it sits over, with a gold rule
+     underneath, so it reads as its own surface. On afys that band measured
+     8.11:1 for white text.
+   - Every interactive rule is scoped under .om / .obar with explicit colours in
+     every state. A site's bare `a { color }` otherwise repaints button text and
+     drops the CTA to ~3:1.
    ========================================================================== */
 
-html.sm-offer-open,
-html.sm-offer-open body {
-  overflow: hidden;
-}
+:root { --offer-bar-h: 0px; }
 
-/* Sites style bare elements (h2 line-height, p margins, a colour, text-wrap). The panel
-   resets the properties it depends on so its rendering is the same everywhere. */
-.sm-offer h2,
-.sm-offer p,
-.sm-offer ul,
-.sm-offer li,
-.sm-offer a,
-.sm-offer button,
-.sm-offer small,
-.sm-offer strong,
-.sm-offer span {
+/* ------------------------------------------------------------------ modal
+   The container ignores pointer events, so scroll and clicks reach the page.
+   Only the card itself takes input. No backdrop by design. */
+.om {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  pointer-events: none;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.om__card {
+  pointer-events: auto;
+  position: relative;
+  width: min(100%, 27rem);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background: #fff;
+  color: var(--ink, #12242c);
+  border-radius: 14px;
+  padding: 1.4rem 1.5rem 1.15rem;
+  box-shadow: 0 24px 60px -28px rgba(8, 32, 43, .55), 0 2px 10px rgba(8, 32, 43, .12);
+  animation: om-in .26s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes om-in { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .om__card { animation: none; } }
+
+/* Sites style bare elements; the component resets what it depends on so the
+   same card renders identically everywhere. */
+.om h2, .om p, .om ul, .om li, .om a, .om button, .om small, .om strong, .om span,
+.obar h2, .obar p, .obar ul, .obar li, .obar a, .obar button, .obar small, .obar strong, .obar span {
   text-wrap: wrap;
   -webkit-text-size-adjust: 100%;
 }
 
-/* The cookie notice is a legal surface and must stay reachable while the panel is
-   open: a visitor cannot be asked to accept or decline tracking behind a modal. It
-   is raised above the backdrop and the panel never covers its bottom edge. */
-html.sm-offer-open #cookiebar,
-html.sm-offer-open .cookiebar,
-html.sm-offer-open #cookie-banner {
-  z-index: 300;
+.om__kicker {
+  margin: 0 1.75rem .3rem 0;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--sea-700, #1f5668);
+}
+.om__title {
+  margin: 0 1.75rem .5rem 0;
+  font-family: var(--font-display, Fraunces, Georgia, serif);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  font-weight: 600;
+  color: var(--ink, #12242c);
 }
 
-.sm-offer {
-  --offer-ink: #16181d;
-  --offer-ink-soft: #4a5058;
-  --offer-muted: #6b7280;
-  --offer-paper: #ffffff;
-  --offer-line: #e6e3dd;
-  --offer-action: #0f6b4f;      /* one action colour, WCAG AA on white at 5.9:1 */
-  --offer-action-hover: #0b5440;
-  --offer-urgent: #b4321f;      /* deadline only */
-
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  /* Declared, not inherited. Sites set body font-size to 16 or 17px, which changed
-     every line height inside the panel and made the same component render at two
-     different sizes. A fixed base plus absolute line-heights keeps it identical. */
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 24px;
-  -webkit-font-smoothing: antialiased;
-}
-
-.sm-offer__backdrop {
+.om__close {
   position: absolute;
-  inset: 0;
-  background: rgba(16, 18, 22, .58);
-  /* 1px, not 3px: at 3px the site behind the panel was unreadable, and the panel
-     is supposed to sit over a page the visitor can still recognise. */
-  backdrop-filter: blur(1px);
-}
-
-.sm-offer .sm-offer__panel {
-  position: relative;
-  width: min(100%, 480px);
-  max-height: calc(100vh - 32px);
-  overflow-y: auto;
-  background: var(--offer-paper);
-  color: var(--offer-ink);
-  border-radius: 16px;
-  padding: 32px 32px 24px;
-  box-shadow: 0 30px 80px -32px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .10);
-  animation: sm-offer-in .28s cubic-bezier(.22, 1, .36, 1);
-}
-
-@keyframes sm-offer-in {
-  from { opacity: 0; transform: translateY(12px) scale(.985); }
-  to   { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sm-offer__panel { animation: none; }
-}
-
-/* Close: top-right, 44px hit area, muted but not hidden. */
-.sm-offer .sm-offer__close {
-  position: absolute;
-  top: 9.6px;
-  right: 9.6px;
-  width: 44px;
-  height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: 10px;
+  top: .5rem; right: .5rem;
+  width: 2.75rem; height: 2.75rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 10px;
   background: transparent;
-  color: var(--offer-muted);
-  font-family: inherit;
-  font-size: 16px;
-  line-height: 24px;
+  color: var(--ink-mute, #54707c);
   cursor: pointer;
 }
-.sm-offer .sm-offer__close:hover { background: #f3f1ed; color: var(--offer-ink); }
-.sm-offer .sm-offer__close:focus-visible { outline: 3px solid var(--offer-action); outline-offset: 2px; }
+.om__close:hover { background: var(--sand-100, #f2f5f7); color: var(--ink, #12242c); }
+.om__close:focus-visible { outline: 3px solid var(--sea-700, #1f5668); outline-offset: 2px; }
 
-.sm-offer .sm-offer__kicker {
-  margin: 0 0 8.8px;
-  font-size: 11.2px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--offer-action);
-  line-height: 14.56px;
-}
-
-.sm-offer .sm-offer__title {
-  margin: 0 0 9.6px;
-  /* A site sets `text-wrap: balance` on headings, which reflows the line box and
-     changes the computed line-height. The component decides its own wrapping. */
-  text-wrap: wrap;
-  font-family: Fraunces, Georgia, "Times New Roman", serif;
-  font-size: 25.6px;
-  line-height: 29.44px;
-  letter-spacing: -.015em;
-  color: var(--offer-ink);
-  padding-right: 32px;
-}
-
-.sm-offer .sm-offer__lead {
-  margin: 0 0 17.6px;
-  font-size: 15.2px;
-  line-height: 23.56px;
-  color: var(--offer-ink-soft);
-}
-
-/* Feature list: scannable, checkmarks, no icons fighting for attention. */
-.sm-offer__features {
-  margin: 0 0 20px;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 7.2px;
-}
-.sm-offer__feature {
-  position: relative;
-  padding-left: 24.8px;
-  font-size: 14.4px;
-  line-height: 20.88px;
-  color: var(--offer-ink-soft);
-}
-.sm-offer__feature::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 4.48px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #e7f2ed;
-}
-.sm-offer__feature::after {
-  content: "";
-  position: absolute;
-  left: 4.64px;
-  top: 7.52px;
-  width: 6.72px;
-  height: 3.84px;
-  border-left: 2px solid var(--offer-action);
-  border-bottom: 2px solid var(--offer-action);
-  transform: rotate(-45deg);
-}
-
-/* Price: two labelled rows, not a side-by-side. The reader must be able to say
-   "800-1800 to build it, 120 a year with them" without reading twice. The struck row
-   is the market price of building; the green row is what it costs here. */
-.sm-offer__prices {
-  border: 1px solid var(--offer-line);
-  border-radius: 12px;
+/* Price comparison: two labelled rows, read once, in this order. */
+.om__prices {
+  border: 1px solid var(--sand-200, #e2e8ec);
+  border-radius: 10px;
   overflow: hidden;
-  margin: 4px 0 16.8px;
-  background: var(--offer-paper);
+  margin: 0 0 .75rem;
 }
-.sm-offer__price-row {
+.om__row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
-  padding: 11.52px 15.2px;
+  gap: .5rem 1rem;
+  padding: .55rem .8rem;
+  flex-wrap: wrap;
 }
-.sm-offer__price-row + .sm-offer__price-row { border-top: 1px solid var(--offer-line); }
-
-.sm-offer__price-row--was { background: #fbfaf7; }
-.sm-offer__price-row--was .sm-offer__price-label { color: var(--offer-muted); }
-.sm-offer__price-row--was .sm-offer__price-value {
-  flex: 1 1 auto;
-  min-width: 0;
-  white-space: nowrap;
-  font-size: 16.32px;
-  font-weight: 600;
-  color: #9aa0a8;
-  text-align: right;
+.om__row + .om__row { border-top: 1px solid var(--sand-200, #e2e8ec); }
+.om__row span:first-child {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-mute, #54707c);
+}
+.om__row--was span:last-child {
+  color: #8b959b;
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
   text-decoration-color: #c0392b;
 }
+.om__row--now { background: #eef5f7; }
+.om__row--now span:first-child { color: var(--sea-700, #1f5668); }
+.om__row--now span:last-child { font-size: 1.06rem; font-weight: 700; color: var(--sea-900, #0e2f3d); }
+.om__row--now small { display: block; font-size: .72rem; font-weight: 600; color: var(--ink-mute, #54707c); }
 
-.sm-offer__price-row--now { background: #eef7f2; }
-.sm-offer__price-row--now .sm-offer__price-label { color: var(--offer-action); }
-.sm-offer__price-row--now .sm-offer__price-value {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -.02em;
-  line-height: 25.2px;
-  text-align: right;
-  color: var(--offer-action);
-}
-.sm-offer__price-value small {
-  display: block;
-  margin-top: 2.4px;
-  font-size: 12px;
+/* The monthly restatement duplicates the yearly figure on a phone, where it
+   costs a line of the first screen. */
+.om__equiv { margin: 0 0 .2rem; font-size: .78rem; color: var(--ink-mute, #54707c); }
+@media (max-width: 640px) { .om__equiv { display: none; } }
+
+/* "Saber més" replaces the visible feature list: fewer words on the first
+   screen, one tap for the detail. */
+.om__more {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  margin: 0 0 .1rem;
+  padding: .35rem 0;
+  border: 0;
+  background: none;
+  color: var(--sea-700, #1f5668);
+  font-family: inherit;
+  font-size: .86rem;
   font-weight: 600;
-  letter-spacing: 0;
-  color: var(--offer-ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
-.sm-offer__price-label {
-  flex: 0 0 auto;
-  max-width: 152px;
-  font-size: 11.84px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  line-height: 15.98px;
-  text-transform: uppercase;
+.om__more:hover { color: var(--sea-900, #0e2f3d); }
+.om__more:focus-visible { outline: 2px solid var(--sea-700, #1f5668); outline-offset: 2px; }
+.om__more svg { transition: transform .2s ease; }
+.om__more[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.om__features {
+  margin: .35rem 0 .5rem;
+  padding: 0;
+  list-style: none;
+  display: none;
+  font-size: .87rem;
+  line-height: 1.45;
+  color: var(--ink-soft, #3c525c);
 }
-.sm-offer__price-equiv {
-  padding: 8.8px 15.2px;
-  border-top: 1px dashed #cfe3d7;
-  background: #eef7f2;
-  font-size: 13.12px;
-  color: #2f6b52;
+.om__features.is-open { display: grid; gap: .3rem; }
+.om__features li { position: relative; padding-left: 1.35rem; }
+.om__features li::before {
+  content: "";
+  position: absolute; left: 0; top: .45em;
+  width: .5rem; height: .28rem;
+  border-left: 2px solid var(--sea-500, #3d8296);
+  border-bottom: 2px solid var(--sea-500, #3d8296);
+  transform: rotate(-45deg);
 }
 
-/* Deadline: the date and the day count together, always. They read as a fact with
-   its arithmetic, not as a nag; only the colour escalates. */
-.sm-offer__when {
+.om__when {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  margin-top: 16px;
-  padding: 11.2px 13.6px;
-  background: #f7f5f2;
-  border-radius: 9px;
-  font-size: 14.08px;
-  line-height: 19.71px;
-  color: var(--offer-ink-soft);
+  gap: .45rem;
+  margin: .75rem 0 0;
+  padding: .55rem .7rem;
+  border-radius: 8px;
+  background: var(--sand-100, #f2f5f7);
+  font-size: .84rem;
+  line-height: 1.4;
+  color: var(--ink-soft, #3c525c);
 }
-.sm-offer__when svg { flex: none; margin-top: 1.6px; color: var(--offer-muted); }
-.sm-offer__when.is-urgent { background: #fdf1ee; color: #6d2318; }
-.sm-offer__when.is-urgent svg { color: var(--offer-urgent); }
-.sm-offer__days { display: block; margin-top: 2.4px; font-weight: 600; color: var(--offer-urgent); }
-.sm-offer__when:not(.is-urgent) .sm-offer__days { color: var(--offer-ink-soft); }
+.om__when svg { flex: none; margin-top: .15rem; color: var(--ink-mute, #54707c); }
+.om__when strong { color: var(--ink, #12242c); }
+.om__days { display: block; margin-top: .1rem; font-weight: 700; color: #9d3a28; }
 
-.sm-offer__meta {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 16px 0 0;
-  padding: 11.2px 13.6px;
-  background: #f7f5f2;
-  border-radius: 9px;
-  font-size: 14.08px;
-  line-height: 19.71px;
-  color: var(--offer-ink-soft);
-}
-.sm-offer__meta svg { flex: none; margin-top: 1.6px; color: var(--offer-muted); }
-.sm-offer__meta.is-urgent { background: #fdf1ee; color: #6d2318; }
-.sm-offer__meta.is-urgent svg { color: var(--offer-urgent); }
-.sm-offer__meta strong { color: inherit; }
-.sm-offer__days { display: block; font-weight: 600; color: var(--offer-urgent); margin-top: 2.4px; }
+.om__actions { display: grid; gap: .5rem; margin: .9rem 0 0; }
 
-/* Actions: one filled, one outline. */
-.sm-offer__actions {
-  display: grid;
-  gap: 9.6px;
-  margin-top: 22.4px;
-}
-/* The component owns its surfaces: a site stylesheet with a bare `a { color: … }`
-   was overriding the CTA text and produced 1.25:1 contrast on a green button. Every
-   interactive rule is scoped under .sm-offer with explicit colour for base, hover,
-   focus and visited, so no site can reach it. */
-.sm-offer .sm-offer__cta,
-.sm-offer .sm-offer__cta:link,
-.sm-offer .sm-offer__cta:visited {
+.om .om__cta,
+.om .om__cta:link,
+.om .om__cta:visited {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 52px;
-  padding: 14.4px 20px;
-  border: 1px solid var(--offer-action);
+  gap: .4rem;
+  min-height: 3rem;
+  padding: .75rem 1.1rem;
   border-radius: 10px;
-  background: var(--offer-action);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 16px;
+  border: 1px solid var(--sea-900, #0e2f3d);
+  background: var(--sea-900, #0e2f3d);
+  color: #fff;
+  font-size: .95rem;
   font-weight: 700;
-  line-height: 19.2px;
   text-decoration: none;
-  transition: background-color .15s ease, border-color .15s ease;
 }
-.sm-offer .sm-offer__cta:hover,
-.sm-offer .sm-offer__cta:focus {
-  background: var(--offer-action-hover);
-  border-color: var(--offer-action-hover);
-  color: #ffffff;
-}
-.sm-offer .sm-offer__cta:active { color: #ffffff; }
-.sm-offer .sm-offer__cta:focus-visible { outline: 3px solid #0b3d2d; outline-offset: 3px; }
-.sm-offer .sm-offer__cta svg { flex: none; }
+.om .om__cta:hover, .om .om__cta:focus { background: var(--sea-800, #16404f); border-color: var(--sea-800, #16404f); color: #fff; }
+.om .om__cta:active { color: #fff; }
+.om .om__cta:focus-visible { outline: 3px solid #08202b; outline-offset: 3px; }
+.om .om__cta svg { flex: none; }
 
-.sm-offer .sm-offer__secondary,
-.sm-offer .sm-offer__secondary:link,
-.sm-offer .sm-offer__secondary:visited {
+.om .om__secondary,
+.om .om__secondary:link,
+.om .om__secondary:visited {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
-  padding: 11.2px 20px;
-  border: 1px solid var(--offer-line);
+  min-height: 2.7rem;
+  padding: .6rem 1.1rem;
   border-radius: 10px;
-  background: var(--offer-paper);
-  color: var(--offer-ink);
-  font-family: inherit;
-  font-size: 14.88px;
+  border: 1px solid var(--sand-300, #c9d4da);
+  background: #fff;
+  color: var(--ink, #12242c);
+  font-size: .86rem;
   font-weight: 600;
-  line-height: 17.86px;
   text-decoration: none;
 }
-.sm-offer .sm-offer__secondary:hover,
-.sm-offer .sm-offer__secondary:focus {
-  background: #f1efe9;
-  border-color: #cfc9be;
-  color: var(--offer-ink);
-}
-.sm-offer .sm-offer__secondary:active { color: var(--offer-ink); }
-.sm-offer .sm-offer__secondary:focus-visible { outline: 3px solid #0b3d2d; outline-offset: 3px; }
+.om .om__secondary:hover, .om .om__secondary:focus { background: var(--sand-100, #f2f5f7); color: var(--ink, #12242c); }
+.om .om__secondary:active { color: var(--ink, #12242c); }
 
-.sm-offer__foot {
-  margin: 14.4px 0 0;
-  font-size: 12.48px;
-  line-height: 18.1px;
-  color: var(--offer-muted);
+/* Footer: the Conditions link alone, in the page's own language. No sentence
+   around it — the link is the whole footer by design. */
+.om__foot {
+  margin: .7rem 0 0;
+  font-size: .74rem;
+  line-height: 1.45;
+  color: var(--ink-mute, #54707c);
   text-align: center;
 }
-
-/* ---------------------------------------------------------------- mobile
-   Full-height sheet on a phone: the desktop dialog wastes the space it has and
-   pushes the CTA below the fold once the feature list wraps. */
-@media (max-width: 560px) {
-  /* A full-bleed sheet reads as *the page*, not as a modal — on a phone the visitor has
-     no cue that there is a website underneath, which is the thing being sold. At 90vw
-     with a real gutter the card is visibly a card, floating over the site.
-     Width is set in vw, not %: the flex parent has padding, so a percentage would be of
-     the padded box and land at 83%. */
-  .sm-offer {
-    padding: 16px;
-    align-items: flex-end;
-  }
-  .sm-offer .sm-offer__panel {
-    width: 90vw;
-    max-width: 90vw;
-    max-height: calc(100vh - 32px);
-    border-radius: 18px;
-    padding: 20px 18px 16px;
-    animation: sm-offer-up .3s cubic-bezier(.22, 1, .36, 1);
-  }
-  @keyframes sm-offer-up {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: none; }
-  }
-
-  /* Fewer things on a small screen. The four feature bullets are the first thing to go:
-     the price comparison above already carries the argument, and on a 640px-tall screen
-     they were pushing the CTA below the fold. */
-  .sm-offer .sm-offer__features { display: none; }
-
-  /* Compact scale so the whole card — including the terms line — fits without scrolling
-     on a 360x640 phone, which is close to the smallest device still in real use. */
-  .sm-offer .sm-offer__kicker { margin-bottom: 6px; font-size: 10.4px; line-height: 13.52px; }
-  .sm-offer .sm-offer__title { font-size: 22px; line-height: 25px; margin-bottom: 8px; padding-right: 28px; }
-  .sm-offer .sm-offer__prices { margin: 6px 0 12px; }
-  .sm-offer .sm-offer__price-row { flex-direction: column; align-items: flex-start; gap: 4px; padding: 9px 12px; }
-  .sm-offer .sm-offer__price-row--was .sm-offer__price-value { font-size: 15.2px; text-align: left; }
-  .sm-offer .sm-offer__price-row--now .sm-offer__price-value { font-size: 25.6px; text-align: left; }
-  .sm-offer .sm-offer__price-label { max-width: none; }
-  .sm-offer .sm-offer__when { margin-top: 12px; padding: 9px 11px; font-size: 13.6px; line-height: 19px; }
-  .sm-offer .sm-offer__actions { margin-top: 16px; gap: 8px; }
-  .sm-offer .sm-offer__cta { min-height: 48px; }
-  .sm-offer .sm-offer__foot { margin-top: 10px; font-size: 12px; line-height: 16.8px; }
-}
-
-/* ---------------------------------------------------------------- pill
-   After closing: small, low-contrast, bottom-left, out of the thumb's path. */
-/* `body >` is deliberate: a site stylesheet can define a generic `.sm-offer-pill`
-   or reset `position` on buttons, and the last-loaded rule wins. Anchoring the
-   selector keeps the pill fixed to the viewport instead of landing in normal flow
-   at the bottom of the document, where it is unclickable. */
-/* Spacing is declared per block. A site reset (`p:last-child { margin-bottom: 0 }`,
-   `ul { margin: 0 }`) otherwise collapsed the gaps and made the same panel a
-   different height on different sites. */
-.sm-offer .sm-offer__features { margin: 0 0 20px; }
-.sm-offer .sm-offer__foot { margin: 14.4px 0 0; }
-
-/* Terms link inside the footer: same size as the footer text, underlined so it reads as
-   a link without competing with the CTA. Explicit colours in every state, because a site
-   stylesheet's `a { color }` would otherwise repaint it. */
-.sm-offer .sm-offer__terms,
-.sm-offer .sm-offer__terms:link,
-.sm-offer .sm-offer__terms:visited {
+.om .om__terms,
+.om .om__terms:link,
+.om .om__terms:visited {
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;
   text-decoration-color: currentColor;
 }
-.sm-offer .sm-offer__terms:hover,
-.sm-offer .sm-offer__terms:focus {
-  color: var(--offer-ink-soft);
-}
-.sm-offer .sm-offer__terms:focus-visible {
-  outline: 3px solid #0b3d2d;
-  outline-offset: 2px;
-}
-.sm-offer .sm-offer__when { margin: 16px 0 0; }
-.sm-offer .sm-offer__actions { margin: 22.4px 0 0; }
-.sm-offer .sm-offer__prices { margin: 4px 0 16.8px; }
-.sm-offer .sm-offer__kicker { margin: 0 0 8.8px; }
-.sm-offer .sm-offer__title { margin: 0 0 9.6px; }
-.sm-offer .sm-offer__lead { margin: 0 0 17.6px; }
+.om .om__terms:hover, .om .om__terms:focus { color: var(--sea-700, #1f5668); }
 
-body > .sm-offer-pill {
-  position: fixed !important;
-  left: 16px;
-  bottom: 16px;
-  z-index: 190;
+/* ------------------------------------------------------------------ sticky bar
+   Shown after the card is closed: price, deadline, exit, CTA, expander. */
+.obar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 80;                 /* above header(50) and drawer(60), below cookie(90) */
+  /* A lighter teal than the hero it sits on, with a gold rule underneath: the
+     old near-black band read as part of the page instead of as a surface. */
+  background: var(--sea-700, #1f5668);
+  color: #f3f8fa;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  transform: translateY(-100%);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+  box-shadow: 0 10px 28px -18px rgba(8, 32, 43, .6);
+  border-bottom: 2px solid var(--gold-500, #c9944a);
+}
+.obar.is-shown { transform: none; }
+
+.obar__bar {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: .5rem clamp(1rem, 4vw, 2.5rem);
+  min-height: 3.4rem;
+}
+.obar__text { flex: 1 1 auto; min-width: 0; }
+.obar__line {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.4;
+  color: #f3f8fa;
+}
+.obar__line strong { color: #fff; font-weight: 700; }
+.obar__when { display: block; margin-top: .1rem; font-size: .8rem; color: #dceef4; }
+.obar__when b { color: #fff; font-weight: 700; }
+.obar__days { color: #ffd6c6; font-weight: 700; }
+
+.obar__actions { display: flex; align-items: center; gap: .45rem; flex: none; }
+
+.obar .obar__cta,
+.obar .obar__cta:link,
+.obar .obar__cta:visited {
   display: inline-flex;
   align-items: center;
-  gap: 7.2px;
-  max-width: calc(100vw - 32px);
-  padding: 9.6px 14.4px;
-  border: 1px solid #ddd8cf;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .96);
-  color: #16181d;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13.12px;
-  font-weight: 600;
-  line-height: 15.74px;
-  cursor: pointer;
-  box-shadow: 0 6px 20px -10px rgba(0, 0, 0, .35);
+  gap: .4rem;
+  padding: .55rem .95rem;
+  border-radius: 8px;
+  border: 1px solid var(--gold-500, #c9944a);
+  background: var(--gold-500, #c9944a);
+  color: #1b1204;
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
 }
-.sm-offer-pill:hover { background: #fff; }
-.sm-offer-pill:focus-visible { outline: 3px solid #0f6b4f; outline-offset: 2px; }
-.sm-offer-pill svg { flex: none; color: #0f6b4f; }
+.obar .obar__cta:hover, .obar .obar__cta:focus { background: #d9a65d; border-color: #d9a65d; color: #1b1204; }
+.obar .obar__cta:active { color: #1b1204; }
+.obar .obar__cta:focus-visible { outline: 3px solid #1b1204; outline-offset: 2px; }
+
+.obar .obar__more {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .5rem .7rem;
+  border: 1px solid rgba(243, 248, 250, .3);
+  border-radius: 8px;
+  background: transparent;
+  color: #f3f8fa;
+  font-family: inherit;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.obar .obar__more:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.obar .obar__more:focus-visible { outline: 2px solid #f3f8fa; outline-offset: 2px; }
+.obar .obar__more svg { transition: transform .2s ease; }
+.obar .obar__more[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.obar .obar__close {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.3rem; height: 2.3rem;
+  flex: none;
+  border: 0; border-radius: 8px;
+  background: transparent;
+  color: #cfe3e9;
+  cursor: pointer;
+}
+.obar .obar__close:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.obar .obar__close:focus-visible { outline: 2px solid #f3f8fa; outline-offset: 2px; }
+
+/* Expanded: the price comparison and the features, on paper under the bar.
+   No provenance paragraph and no commitment sentence — the footer is the
+   Conditions link and nothing else. */
+.obar__panel {
+  display: none;
+  background: #fff;
+  color: var(--ink, #12242c);
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  padding: 1.1rem clamp(1rem, 4vw, 2.5rem) 1.2rem;
+}
+.obar.is-open .obar__panel { display: block; }
+.obar__inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 2rem;
+  align-items: start;
+}
+.obar__prices { border: 1px solid var(--sand-200, #e2e8ec); border-radius: 10px; overflow: hidden; font-size: .86rem; }
+.obar__row { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; padding: .5rem .75rem; flex-wrap: wrap; }
+.obar__row + .obar__row { border-top: 1px solid var(--sand-200, #e2e8ec); }
+.obar__row span:first-child { font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-mute, #54707c); }
+.obar__row--was span:last-child { color: #8b959b; text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: #c0392b; }
+.obar__row--now { background: #eef5f7; }
+.obar__row--now span:first-child { color: var(--sea-700, #1f5668); }
+.obar__row--now span:last-child { font-size: 1rem; font-weight: 700; color: var(--sea-900, #0e2f3d); }
+.obar__features { margin: 0; padding: 0; list-style: none; display: grid; gap: .3rem; font-size: .88rem; color: var(--ink-soft, #3c525c); }
+.obar__features li { position: relative; padding-left: 1.35rem; line-height: 1.45; }
+.obar__features li::before { content: ""; position: absolute; left: 0; top: .45em; width: .5rem; height: .28rem; border-left: 2px solid var(--sea-500, #3d8296); border-bottom: 2px solid var(--sea-500, #3d8296); transform: rotate(-45deg); }
+.obar__foot { grid-column: 1 / -1; margin: .2rem 0 0; padding-top: .8rem; border-top: 1px dashed var(--sand-300, #c9d4da); font-size: .82rem; line-height: 1.5; color: var(--ink-mute, #54707c); text-align: center; }
+.obar .obar__terms,
+.obar .obar__terms:link,
+.obar .obar__terms:visited { color: var(--sea-700, #1f5668); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: currentColor; }
+.obar .obar__terms:hover, .obar .obar__terms:focus { color: var(--sea-900, #0e2f3d); }
+
+body.obar-on { padding-top: var(--offer-bar-h); }
+body.obar-on .header { top: var(--offer-bar-h); }
+/* The bar is fixed: lift open menus above it instead of letting them open behind. */
+body.obar-on .langs__menu { z-index: 85; }
+
+@media (max-width: 900px) {
+  .obar__inner { grid-template-columns: 1fr; }
+  .obar__row { flex-direction: column; align-items: flex-start; gap: .15rem; }
+}
+@media (max-width: 720px) {
+  .om__card { padding: 1.25rem 1.15rem 1rem; }
+  .om__title { font-size: 1.32rem; }
+  .obar__bar { flex-wrap: wrap; gap: .45rem .7rem; padding: .55rem 1rem; }
+  .obar__text { flex: 1 1 100%; }
+  .obar__line { font-size: .86rem; }
+  .obar__actions { flex: 1 1 100%; justify-content: space-between; }
+  .obar .obar__cta { flex: 1 1 auto; justify-content: center; }
+  /* Expanded on a phone must not push the site a full screen down: the panel
+     scrolls inside itself so the strip stays a strip. */
+  .obar__panel { max-height: 46vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+}
+@media (prefers-reduced-motion: reduce) { .obar { transition: none; } }

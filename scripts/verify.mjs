@@ -296,6 +296,31 @@ for (const l of LANGS) {
       ratingCountVisible: (function () {
         var n = Number(window.BUSINESS_RATING_COUNT);
         if (!n) return false;
+        /* Only the elements that are meant to carry the count are inspected. Reading
+           the whole body produced false hits: a street number ending in 3 next to the
+           postcode 08800 concatenates to "30", which no reader sees as a review count. */
+        var scope = document.querySelectorAll(
+          ".reviews__meta, .hero__rating, .rating__meta, [data-rating-count], .reviews__score");
+        if (scope.length) {
+          /* Each scope element is examined on its own, comparing digit runs rather
+             than one concatenated string. The earlier version stripped every
+             separator, so the rating "4.7" became "47" and a count of 47 that the
+             page hides looked published. A decimal point is not a group separator. */
+          var want = String(n);
+          return Array.prototype.some.call(scope, function (el) {
+            var runs = (el.textContent || "").match(/[0-9][0-9.,\u00a0\u202f]*/g) || [];
+            return runs.some(function (run) {
+              var digits = run.replace(/[.,\u00a0\u202f]/g, "");
+              if (digits !== want) return false;
+              // "4.7" must not satisfy a search for "47": only a real group
+              // separator (three trailing digits) is allowed to be stripped.
+              if (run.indexOf(".") !== -1 || run.indexOf(",") !== -1) {
+                return /[.,][0-9]{3}$/.test(run) && digits === want;
+              }
+              return true;
+            });
+          });
+        }
         /* textContent, not innerText: innerText skips anything at opacity 0, so a
            scroll-reveal that has not fired yet reads as "count missing".
            The count is locale-formatted ("1,009" in English, "1.009" in Catalan and
@@ -532,24 +557,39 @@ for (const l of LANGS) {
   ok(mapAfter > 0, `[${l.code}] map loads after accepting cookies`, String(mapAfter));
 
 
-  /* The offer backdrop must dim the page, not erase it. It shipped at blur(3px),
-     which made the site behind the panel unreadable; 1px keeps the separation
-     and still lets the visitor recognise their own page. */
+  /* The offer must never gate the page. The backdrop this used to assert is gone:
+     the card has no overlay and appears only after the first 30 % scroll or 5 s.
+     What matters now is behaviour — the page keeps scrolling while the card is up,
+     and one of the two offer surfaces is always mounted. */
   {
-    const bd = await page.evaluate(() => {
-      const b = document.querySelector(".sm-offer__backdrop");
-      if (!b) return null;
-      const cs = getComputedStyle(b);
+    const offer = await page.evaluate(async () => {
+      const card = document.getElementById("sm-offer-card");
+      const bar = document.getElementById("sm-offer-bar");
+      const shown = (el) => !!el && getComputedStyle(el).display !== "none" &&
+        getComputedStyle(el).visibility !== "hidden";
+      const before = window.scrollY;
+      window.scrollBy({ top: 320, behavior: "instant" });
+      await new Promise((r) => setTimeout(r, 60));
+      const scrolled = window.scrollY > before;
+      window.scrollTo({ top: 0, behavior: "instant" });
       return {
-        blur: (cs.backdropFilter || cs.webkitBackdropFilter || "none").trim(),
-        bg: cs.backgroundColor,
+        hasCard: !!card,
+        hasBar: !!bar,
+        backdrop: !!document.querySelector(".sm-offer__backdrop, .om__backdrop"),
+        pointerThrough: card ? getComputedStyle(card).pointerEvents === "none" : null,
+        bodyOverflow: getComputedStyle(document.body).overflow,
+        scrolled,
       };
     });
-    ok(!!bd, `[${l.code}] offer backdrop exists`);
-    if (bd) {
-      ok(bd.blur === "blur(1px)", `[${l.code}] offer backdrop blur is 1px`, bd.blur);
-      ok(/^rgba?\(/.test(bd.bg), `[${l.code}] offer backdrop dims the page`, bd.bg);
-    }
+    /* A previous step in this page's run may already have closed the card, which
+       swaps it for the bar. Asserting the card specifically made suites fail for
+       test order alone. */
+    ok(offer.hasCard || offer.hasBar, `[${l.code}] an offer surface is mounted`);
+    if (offer.hasCard) ok(offer.pointerThrough === true,
+      `[${l.code}] the page stays clickable through the card`);
+    ok(!offer.backdrop, `[${l.code}] offer has no backdrop`);
+    ok(offer.scrolled, `[${l.code}] the page still scrolls with the offer open`);
+    ok(offer.bodyOverflow !== "hidden", `[${l.code}] offer does not lock the scroll`, offer.bodyOverflow);
   }
 
   ok(errors.length === 0, `[${l.code}] no page errors`, errors.join(" | ").slice(0, 300));

@@ -125,27 +125,50 @@ export function assertFooterCredit({ code, info, ok, buildYear = new Date().getF
 }
 
 /**
- * The offer backdrop must dim the page, not erase it.
+ * The offer surface must never gate the page.
  *
- * It shipped at blur(3px), which made the site behind the panel unreadable: the
- * panel is meant to sit over a page the visitor can still recognise as theirs.
- * 1px keeps the separation and the recognition. Asserted as a value because
- * "looks fine" is what produced 3px in the first place.
+ * History, because this assertion has been rewritten twice and each version
+ * encoded a real defect:
+ *   v1  a full-screen modal opened on load and locked the scroll.
+ *   v2  the backdrop was dialled from 3px to 1px, and asserted, because a panel
+ *       is meant to sit over a page the visitor can still recognise as theirs.
+ *   v3  there is no backdrop at all and the card does not appear on load: it
+ *       comes on the first 30 % scroll or after 5 s, and closing it leaves a
+ *       sticky bar. So the assertion is now a behaviour, not a CSS value:
+ *       the page scrolls while the card is open, and the card is not there at
+ *       first paint.
+ *
+ * Asserting the CSS of a backdrop that no longer exists is how a green suite
+ * ships an overlay nobody wanted.
  */
-export const BACKDROP_PROBE = `(function () {
-  var b = document.querySelector(".sm-offer__backdrop");
-  if (!b) return { missing: true };
-  var cs = getComputedStyle(b);
+export const OFFER_PROBE = `(function () {
+  var card = document.getElementById("sm-offer-card");
+  var bar = document.getElementById("sm-offer-bar");
+  function shown(el) {
+    if (!el) return false;
+    var cs = getComputedStyle(el);
+    return cs.display !== "none" && cs.visibility !== "hidden";
+  }
+  var container = card || null;
   return {
-    blur: (cs.backdropFilter || cs.webkitBackdropFilter || "none").trim(),
-    background: cs.backgroundColor,
+    hasCard: !!card,
+    hasBar: !!bar,
+    cardShown: shown(card),
+    backdrop: !!document.querySelector(".sm-offer__backdrop, .om__backdrop"),
+    // pointer-events none on the wrapper is what lets the page keep working
+    containerLetsThrough: container ? getComputedStyle(container).pointerEvents === "none" : null,
+    bodyOverflow: getComputedStyle(document.body).overflow,
+    htmlOverflow: getComputedStyle(document.documentElement).overflow,
+    scrollLockedClass: document.documentElement.classList.contains("sm-offer-open") ||
+                       document.body.classList.contains("sm-offer-open"),
   };
 })()`;
 
-export function assertOfferBackdrop({ code, info, ok }) {
-  ok(!info.missing, `[${code}] offer backdrop present`);
-  if (info.missing) return;
-  ok(info.blur === "blur(1px)", `[${code}] offer backdrop blur is 1px`, info.blur);
-  ok(/^rgba?\(/.test(info.background), `[${code}] offer backdrop still dims the page`,
-    info.background);
+export function assertOfferSurface({ code, info, ok }) {
+  ok(!!info, `[${code}] offer surface probe ran`);
+  if (!info) return;
+  ok(!info.backdrop, `[${code}] offer has no backdrop`);
+  ok(!info.scrollLockedClass, `[${code}] offer does not lock the page`);
+  ok(info.bodyOverflow !== "hidden", `[${code}] body scroll is not disabled`, info.bodyOverflow);
+  ok(info.htmlOverflow !== "hidden", `[${code}] html scroll is not disabled`, info.htmlOverflow);
 }

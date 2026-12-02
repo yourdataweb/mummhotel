@@ -171,10 +171,13 @@ function jsonLd(t, lang) {
   if (biz.priceRange) d.priceRange = biz.priceRange;
   if (biz.website) d.sameAs = [biz.website];
   if (biz.acceptsReservations) d.acceptsReservations = "https://schema.org/True";
+  /* The review count is published only above 50, so it must not leak into the
+     structured data below that: the page would hide it while the JSON-LD stated it. */
   if (biz.rating) {
     d.aggregateRating = {
       "@type": "AggregateRating", ratingValue: biz.rating,
-      reviewCount: biz.ratingCount, bestRating: 5, worstRating: 1,
+      ...(biz.ratingCount > 50 ? { reviewCount: biz.ratingCount } : {}),
+      bestRating: 5, worstRating: 1,
     };
   }
   return JSON.stringify(d, null, 2);
@@ -354,7 +357,10 @@ function buildLocale(lang) {
         pill: OF.pill,
         foot: OF.foot,
         termsLabel: OF.termsLabel,
-        termsHref: OF.termsHref,
+        /* Base only: the panel appends "#<lang>" so the terms open at the
+           visitor's own language. */
+        termsHrefBase: (OF.termsHref || "").split("#")[0] ||
+          "https://websites.datarellie.com/conditions.html",
       },
       json: "",
     },

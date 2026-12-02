@@ -1,5 +1,5 @@
 /**
- * Offer panel — the conversion surface.
+ * Offer panel — the conversion surface for a site that is live but unbought.
  *
  * Source of truth: yourdataweb/site-components (offer-panel.css, offer-panel.js).
  * Vendored into every site by scripts/sync-shared.mjs and pinned by src/components.lock.
@@ -8,39 +8,69 @@
  * The site is live for a fixed period, then it comes down unless they buy. This panel is
  * where that fact is stated and where the decision is made.
  *
- * Read from the site's data file (src/data.json):
+ * Read from the site's data file (src/data.json), emitted into #sm-offer-config by the
+ * site's build:
  *   offerEnds   ISO date (YYYY-MM-DD) the site stops being offered. Drives the printed
- *               date, the day count and the red escalation — one value, three outputs.
- *   buyUrl      checkout link. When absent the primary action becomes the phone, because
- *               labelling a call "Me la quedo" would be a mislabel.
+ *               date, the day count and the urgency colouring — one value, three outputs.
+ *   buyUrl      optional checkout override. When absent the shared checkout is used,
+ *               with the site identified by client_reference_id.
  *   offerEmail  contact address for the secondary action.
  *
  * Copy lives in each locale's dictionary under `offer`, so translations ride with the
  * rest of the site and no extra request is needed to render the panel.
  *
  * Behaviour:
- *   - Opens on load. The panel is the point of the page while the site is unbought; a
- *     pill nobody notices converts nothing.
- *   - Closes on the X, the backdrop, or Escape. Closing leaves a pill that reopens it,
- *     so the decision is deferred rather than lost, and the site stays usable.
- *   - Opening and closing are remembered per tab (sessionStorage): closing it twice in
- *     the same session does not fight the visitor.
+ *   - Nothing on load. The site is the pitch; the card is an interruption, not a gate.
+ *   - The card appears on the first scroll past 30 %, or after 5 s — whichever is first.
+ *   - NO backdrop: the container ignores pointer events, so the page keeps scrolling
+ *     and stays clickable behind the card. The offer must never read as a paywall.
+ *   - Closing the card (X, Escape, or the CTA) reveals a sticky top bar: price,
+ *     deadline, exit, CTA and an expander. The bar is the state after the decision is
+ *     deferred, so the visitor keeps the website and keeps the offer in view.
+ *   - The bar's expander shows the same detail as the card, including the Conditions
+ *     link, which opens the terms page at the visitor's own language.
+ *   - Closing state is remembered per tab (sessionStorage).
  *   - With JavaScript off nothing renders and the site stays fully readable.
  */
 (function () {
   "use strict";
 
-  var KEY = "sm-offer-dismissed-v1";
+  var KEY = "sm-offer-closed-v3";
+  var SCROLL_AT = 0.30;
+  var SHOW_AFTER_MS = 5000;
 
-  /* Both actions are ours, not the business's: the visitor is buying from us. The
-     mailbox is fixed so no per-site data can redirect a purchase to the shop's own
-     phone. A real checkout URL overrides the first action once it exists. */
+  /* One checkout for the fleet; the site is named in client_reference_id so a
+     payment can be traced back to the business it was for. */
+  var CHECKOUT = "https://buy.stripe.com/9B628kbNpdbN4kE6SMcAo01";
+  /* Terms page carries one section per language; the link follows the page. */
+  var TERMS = "https://websites.datarellie.com/conditions.html";
   var SALES_MAIL = "mailto:static-websites@datarellie.com";
 
   function readConfig() {
     var el = document.getElementById("sm-offer-config");
     if (!el) return null;
     try { return JSON.parse(el.textContent); } catch (e) { return null; }
+  }
+
+  /* The page's own language, so the terms open where the visitor can read them. */
+  function pageLang() {
+    var l = (document.documentElement.getAttribute("lang") || "ca").toLowerCase().split("-")[0];
+    return /^(ca|es|en)$/.test(l) ? l : "ca";
+  }
+
+  /* Stripe rejects dots in client_reference_id, so the host becomes
+     afysvilanova_vilanovailageltru_info. Derived from the live host rather than
+     stored per site: a renamed subdomain cannot leave a stale reference behind. */
+  function clientReference() {
+    var host = String(location.hostname || "").replace(/^www\./, "");
+    if (host) return host.replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_+$/g, "").toLowerCase();
+    return "";
+  }
+
+  function checkoutHref(cfg) {
+    if (cfg.buyUrl) return cfg.buyUrl;
+    var ref = clientReference();
+    return CHECKOUT + (ref ? "?client_reference_id=" + encodeURIComponent(ref) : "");
   }
 
   function daysLeft(iso) {
@@ -51,190 +81,242 @@
     return d < 0 ? 0 : d;
   }
 
-  function dismissed() {
+  function closed() {
     try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; }
   }
   function remember() {
     try { sessionStorage.setItem(KEY, "1"); } catch (e) { /* private mode */ }
   }
 
-  function hasPhone(cfg) {
-    return !!(cfg.phoneE164 && String(cfg.phoneE164).replace(/[^0-9]/g, "").length >= 6);
-  }
-
-  /* The footer is plain text plus one optional link. Keeping the link here, rather than
-     trusting HTML out of the dictionary, means the copy stays translatable and no locale
-     file can inject markup. */
-  function footHtml(t) {
-    if (!t.foot) return "";
+  /* The footer is the Conditions link and nothing else. Assembled here rather than
+     trusted out of the dictionary, so no locale file can inject markup. */
+  function termsHtml(t, cls) {
     var label = t.termsLabel || "Condicions";
-    var href = t.termsHref || "https://static-websites.datarellie.com/conditions.html";
-    var marker = "{terms}";
-    var text = String(t.foot);
-    if (text.indexOf(marker) === -1) return text;
-    var parts = text.split(marker);
-    return parts[0] +
-      '<a class="sm-offer__terms" href="' + href + '" target="_blank" rel="noopener">' + label + "</a>" +
-      parts.slice(1).join(marker);
+    var href = (t.termsHrefBase || TERMS) + "#" + pageLang();
+    return '<a class="' + cls + '" href="' + href + '" target="_blank" rel="noopener">' + label + "</a>";
   }
 
-  function build(cfg, t) {
+  function featuresHtml(t) {
+    return (t.features || []).map(function (f) { return "<li>" + f + "</li>"; }).join("");
+  }
+
+  function priceRows(t, cls) {
+    return '<div class="' + cls + '">' +
+      '<div class="' + cls.replace(/s$/, "") + '__row ' + cls.replace(/s$/, "") + '__row--was" data-row="was">' +
+        "<span>" + t.priceWasLabel + "</span><span>" + t.priceWas + "</span>" +
+      "</div>" +
+      '<div class="' + cls.replace(/s$/, "") + '__row ' + cls.replace(/s$/, "") + '__row--now" data-row="now">' +
+        "<span>" + t.priceNowLabel + "</span><span>" + t.priceNow + "</span>" +
+      "</div>" +
+    "</div>";
+  }
+
+  /* ---- the card ---------------------------------------------------------- */
+  function buildCard(cfg, t) {
     var days = daysLeft(cfg.offerEnds);
-    /* The red state is an escalation, not a separate message: same sentence, warmer
-       colour, and only inside the last three weeks. */
-    var urgent = days !== null && days <= 21;
+    var href = checkoutHref(cfg);
 
-    /* Nothing to act on means nothing to show. A panel with no working action is a
-       dead end dressed as an offer. */
-    /* Both actions belong to us, so the panel renders for every site whatever contact
-       data the business happens to have. A missing phone number is not a reason to
-       withhold the offer. */
-    var primaryHref = cfg.buyUrl || SALES_MAIL;
-    var primaryLabel = t.cta;
-    var primaryAttrs = cfg.buyUrl ? ' target="_blank" rel="noopener"' : "";
-
-    /* Same mailbox, different intent: one is the decision, the other a conversation. */
-    var secondaryHref = cfg.offerEmail ? "mailto:" + cfg.offerEmail : SALES_MAIL;
-    var secondaryLabel = t.contact;
-    var secondaryAttrs = "";
-
-    var overlay = document.createElement("div");
-    overlay.className = "sm-offer";
-    overlay.setAttribute("role", "dialog");
-    overlay.setAttribute("aria-modal", "true");
-    overlay.setAttribute("aria-labelledby", "sm-offer-title");
-    overlay.setAttribute("aria-describedby", "sm-offer-lead");
-
-    var features = (t.features || []).map(function (f) {
-      return '<li class="sm-offer__feature">' + f + "</li>";
-    }).join("");
-
-    var when = "";
-    if (cfg.offerEnds) {
-      when =
-        '<div class="sm-offer__when' + (urgent ? " is-urgent" : "") + '">' +
-          '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>' +
-          "<div>" + t.until + " <strong>" + cfg.offerEndsLabel + "</strong>" +
-            (days !== null ? '<span class="sm-offer__days">' + t.days.replace("{n}", days) + "</span>" : "") +
-          "</div>" +
-        "</div>";
-    }
-
-    overlay.innerHTML =
-      '<div class="sm-offer__backdrop" data-offer-close></div>' +
-      '<div class="sm-offer__panel">' +
-        '<button class="sm-offer__close" type="button" data-offer-close aria-label="' + t.close + '">' +
+    var el = document.createElement("div");
+    el.className = "om";
+    el.id = "sm-offer-card";
+    el.setAttribute("role", "dialog");
+    /* Not modal: the page behind stays operable, so it is announced as a dialog
+       that does not trap anything. */
+    el.setAttribute("aria-modal", "false");
+    el.setAttribute("aria-labelledby", "sm-offer-title");
+    el.innerHTML =
+      '<div class="om__card">' +
+        '<button class="om__close" type="button" aria-label="' + t.close + '">' +
           '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>' +
         "</button>" +
-        '<p class="sm-offer__kicker">' + t.kicker + "</p>" +
-        '<h2 class="sm-offer__title" id="sm-offer-title">' + t.title + "</h2>" +
-        (t.lead ? '<p class="sm-offer__lead" id="sm-offer-lead">' + t.lead + "</p>" : "") +
+        '<p class="om__kicker">' + t.kicker + "</p>" +
+        '<h2 class="om__title" id="sm-offer-title">' + t.title + "</h2>" +
 
-        /* Price: two labelled rows, not a side-by-side. The reader must be able to say
-           "800–1800 to build it, 120 a year with them" without reading twice. */
-        '<div class="sm-offer__prices">' +
-          '<div class="sm-offer__price-row sm-offer__price-row--was">' +
-            '<span class="sm-offer__price-label">' + t.priceWasLabel + "</span>" +
-            '<span class="sm-offer__price-value">' + t.priceWas + "</span>" +
-          "</div>" +
-          '<div class="sm-offer__price-row sm-offer__price-row--now">' +
-            '<span class="sm-offer__price-label">' + t.priceNowLabel + "</span>" +
-            '<span class="sm-offer__price-value">' + t.priceNow + "<small>" + t.priceNowNote + "</small></span>" +
-          "</div>" +
-          '<div class="sm-offer__price-equiv">' + t.priceEquiv + "</div>" +
+        '<div class="om__prices">' +
+          '<div class="om__row om__row--was"><span>' + t.priceWasLabel + "</span><span>" + t.priceWas + "</span></div>" +
+          '<div class="om__row om__row--now"><span>' + t.priceNowLabel + "</span><span>" + t.priceNow +
+            (t.priceNowNote ? "<small>" + t.priceNowNote + "</small>" : "") + "</span></div>" +
         "</div>" +
+        (t.priceEquiv ? '<p class="om__equiv">' + t.priceEquiv + "</p>" : "") +
 
-        (features ? '<ul class="sm-offer__features">' + features + "</ul>" : "") +
-        when +
-        '<div class="sm-offer__actions">' +
-          '<a class="sm-offer__cta" href="' + primaryHref + '"' + primaryAttrs + ">" + primaryLabel +
+        (t.features && t.features.length
+          ? '<button class="om__more" type="button" aria-expanded="false" aria-controls="om-features">' +
+              "<span>" + (t.more || "Saber més") + "</span>" +
+              '<svg viewBox="0 0 8 5" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M.8.9 4 4.1 7.2.9"/></svg>' +
+            "</button>" +
+            '<ul class="om__features" id="om-features">' + featuresHtml(t) + "</ul>"
+          : "") +
+
+        (cfg.offerEnds
+          ? '<div class="om__when">' +
+              '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>' +
+              "<div>" + t.until + " <strong>" + cfg.offerEndsLabel + "</strong>" +
+                (days !== null ? '<span class="om__days">' + t.days.replace("{n}", days) + "</span>" : "") +
+              "</div>" +
+            "</div>"
+          : "") +
+
+        '<div class="om__actions">' +
+          '<a class="om__cta" href="' + href + '" target="_blank" rel="noopener">' + t.cta +
             '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5.5 5.5L20 6.5"/></svg>' +
           "</a>" +
-          (secondaryHref
-            ? '<a class="sm-offer__secondary" href="' + secondaryHref + '"' + secondaryAttrs + ">" + secondaryLabel + "</a>"
-            : "") +
+          '<a class="om__secondary" href="' + (cfg.offerEmail ? "mailto:" + cfg.offerEmail : SALES_MAIL) + '">' + t.contact + "</a>" +
         "</div>" +
-        '<p class="sm-offer__foot">' + footHtml(t) + "</p>" +
+        '<p class="om__foot">' + termsHtml(t, "om__terms") + "</p>" +
       "</div>";
+    return el;
+  }
 
-    return overlay;
+  /* ---- the sticky bar ---------------------------------------------------- */
+  function buildBar(cfg, t) {
+    var days = daysLeft(cfg.offerEnds);
+    var href = checkoutHref(cfg);
+
+    var el = document.createElement("section");
+    el.className = "obar";
+    el.id = "sm-offer-bar";
+    el.setAttribute("aria-label", t.barLabel || t.kicker);
+    el.innerHTML =
+      '<div class="obar__bar">' +
+        '<div class="obar__text">' +
+          '<p class="obar__line"><strong>' + t.priceNow + "</strong>" +
+            (t.priceNowNote ? " " + t.priceNowNote : "") +
+            (cfg.offerEnds
+              ? ' <span class="obar__when">· ' + t.until + " " + cfg.offerEndsLabel +
+                (days !== null ? ' · <span class="obar__days">' + t.days.replace("{n}", days) + "</span>" : "") +
+                (t.barExit ? ". " + t.barExit : "") + "</span>"
+              : "") +
+          "</p>" +
+        "</div>" +
+        '<div class="obar__actions">' +
+          '<a class="obar__cta" href="' + href + '" target="_blank" rel="noopener">' + t.cta + "</a>" +
+          '<button class="obar__more" type="button" aria-expanded="false" aria-controls="obar-panel">' +
+            "<span>" + (t.moreDetails || "Més detalls") + "</span>" +
+            '<svg viewBox="0 0 8 5" width="9" height="6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M.8.9 4 4.1 7.2.9"/></svg>' +
+          "</button>" +
+          '<button class="obar__close" type="button" aria-label="' + t.close + '">' +
+            '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>' +
+          "</button>" +
+        "</div>" +
+      "</div>" +
+      '<div class="obar__panel" id="obar-panel" hidden>' +
+        '<div class="obar__inner">' +
+          '<div class="obar__prices">' +
+            '<div class="obar__row obar__row--was"><span>' + t.priceWasLabel + "</span><span>" + t.priceWas + "</span></div>" +
+            '<div class="obar__row obar__row--now"><span>' + t.priceNowLabel + "</span><span>" + t.priceNow +
+              (t.priceNowNote ? " " + t.priceNowNote : "") + "</span></div>" +
+          "</div>" +
+          '<ul class="obar__features">' + featuresHtml(t) + "</ul>" +
+          '<p class="obar__foot">' + termsHtml(t, "obar__terms") + "</p>" +
+        "</div>" +
+      "</div>";
+    return el;
   }
 
   function init() {
     var cfg = readConfig();
     if (!cfg || !cfg.copy) return;
+    var t = cfg.copy;
 
-    var page = document.body;
-    var opener = null;
+    /* ---- sticky bar ---- */
+    var bar = buildBar(cfg, t);
+    document.body.appendChild(bar);
+    var barPanel = bar.querySelector(".obar__panel");
+    var barMore = bar.querySelector(".obar__more");
+    var barShown = false;
 
-    function open() {
-      if (document.getElementById("sm-offer-root")) return;
-      var overlay = build(cfg, cfg.copy);
-      if (!overlay) return;
-      overlay.id = "sm-offer-root";
-      page.appendChild(overlay);
-      page.classList.add("sm-offer-open");
-      document.documentElement.classList.add("sm-offer-open");
+    function applyHeight(h, delta) {
+      document.documentElement.style.setProperty("--offer-bar-h", h + "px");
+      if (delta && window.scrollY > 0) window.scrollBy({ top: delta, behavior: "instant" });
+    }
 
-      var focusables = overlay.querySelectorAll('a[href], button:not([disabled])');
-      var first = focusables[0];
-      var last = focusables[focusables.length - 1];
-      /* Focus the panel's close button, not the CTA: sending focus straight to the buy
-         button means a keyboard user can trigger a purchase by pressing Enter to dismiss
-         a dialog they have not read. */
-      var closeBtn = overlay.querySelector(".sm-offer__close");
-      if (closeBtn) closeBtn.focus({ preventScroll: true });
-
-      overlay.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") { close(); return; }
-        if (e.key !== "Tab" || !focusables.length) return;
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    function showBar() {
+      if (barShown) return;
+      barShown = true;
+      bar.classList.add("is-shown");
+      requestAnimationFrame(function () {
+        document.body.classList.add("obar-on");
+        applyHeight(bar.getBoundingClientRect().height, bar.getBoundingClientRect().height);
       });
     }
 
-    function close() {
-      var overlay = document.getElementById("sm-offer-root");
-      if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
-      page.classList.remove("sm-offer-open");
-      document.documentElement.classList.remove("sm-offer-open");
+    function hideBar() {
+      document.body.classList.remove("obar-on");
+      document.documentElement.style.setProperty("--offer-bar-h", "0px");
+      bar.remove();
+    }
+
+    barMore.addEventListener("click", function () {
+      var before = bar.getBoundingClientRect().height;
+      var open = bar.classList.toggle("is-open");
+      barPanel.hidden = !open;
+      barMore.setAttribute("aria-expanded", open ? "true" : "false");
+      var after = bar.getBoundingClientRect().height;
+      applyHeight(after, after - before);
+    });
+    bar.querySelector(".obar__close").addEventListener("click", function () {
       remember();
-      showPill();
-      if (opener && opener.focus) opener.focus({ preventScroll: true });
-    }
-
-    function showPill() {
-      if (document.getElementById("sm-offer-pill")) return;
-      var pill = document.createElement("button");
-      pill.id = "sm-offer-pill";
-      pill.className = "sm-offer-pill";
-      pill.type = "button";
-      pill.innerHTML =
-        '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/></svg>' +
-        "<span>" + (cfg.copy.pill || "Què passa amb aquesta web?") + "</span>";
-      pill.addEventListener("click", function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        opener = pill;
-        if (pill.parentNode) pill.parentNode.removeChild(pill);
-        open();
-      }, true);
-      page.appendChild(pill);
-    }
-
-    page.addEventListener("click", function (e) {
-      if (e.target.closest("[data-offer-close]")) close();
+      hideBar();
+    });
+    window.addEventListener("resize", function () {
+      if (!barShown) return;
+      var prev = parseFloat(document.documentElement.style.getPropertyValue("--offer-bar-h")) || 0;
+      var next = bar.getBoundingClientRect().height;
+      applyHeight(next, next - prev);
     });
 
-    /* Open on load, but let the page paint first: a dialog that covers a blank screen
-       reads as an interstitial, and interstitials get closed on reflex. One frame is
-       enough; any longer and it feels like a pop-up. */
-    if (dismissed()) {
-      showPill();
-    } else {
-      if (document.readyState === "complete") open();
-      else window.addEventListener("load", function () { window.setTimeout(open, 60); }, { once: true });
+    /* Already closed in this session: the bar is the state, no card. */
+    if (closed()) { showBar(); return; }
+
+    /* ---- the card ---- */
+    var card = buildCard(cfg, t);
+    document.body.appendChild(card);
+    card.style.display = "none";
+
+    var more = card.querySelector(".om__more");
+    var feats = card.querySelector(".om__features");
+    if (more && feats) {
+      more.addEventListener("click", function () {
+        var open = feats.classList.toggle("is-open");
+        more.setAttribute("aria-expanded", open ? "true" : "false");
+      });
     }
+
+    var timer = null;
+    var revealed = false;
+
+    function reveal() {
+      if (revealed) return;
+      revealed = true;
+      card.style.display = "";
+      window.removeEventListener("scroll", onScroll, { passive: true });
+      if (timer) { clearTimeout(timer); timer = null; }
+    }
+
+    function onScroll() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max <= 0) return;
+      if (window.scrollY / max >= SCROLL_AT) reveal();
+    }
+
+    function closeCard() {
+      remember();
+      card.remove();
+      showBar();
+    }
+
+    card.querySelector(".om__close").addEventListener("click", closeCard);
+    /* The purchase is the decision: opening checkout also ends the card's turn. */
+    card.querySelector(".om__cta").addEventListener("click", function () {
+      remember();
+      window.setTimeout(closeCard, 0);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.getElementById("sm-offer-card")) closeCard();
+    });
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    timer = window.setTimeout(reveal, SHOW_AFTER_MS);
   }
 
   if (document.readyState === "loading") {
