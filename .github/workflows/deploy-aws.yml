@@ -128,15 +128,18 @@ jobs:
             echo "::error::$missing expected file(s) missing from s3://$S3_BUCKET/$S3_PREFIX/"
             exit 1
           fi
-      # The geoleads brief requires every published site to be registered in the
-      # "websites" table. The item carries exactly the four attributes named there;
-      # the key types are read from the live table so a string or number key both work.
       # Every published site is registered in the "websites" table: one record per
-      # site carrying domain, subdomain, website_id, url and creationtime. The table
-      # is keyed on domain + subdomain. website_id mirrors url for now. A record that
-      # already exists keeps its original creationtime (the URL fields are updated);
-      # only a first insert stamps creationtime. No DescribeTable: the step needs
-      # dynamodb:PutItem and, for an existing record, dynamodb:UpdateItem.
+      # site carrying domain, subdomain, name, url, website_id, address, latitude,
+      # longitude and creationtime. The address and coordinates are read from the
+      # site's own data so the row cannot drift from the page.
+      #
+      # update-item, never put-item: the table is shared with processes that attach
+      # their own attributes (e.g. paid) to these rows, and put-item writes the whole
+      # item, so a routine redeploy from CI would delete them. update-item touches
+      # only the attributes named in SET. The key is domain + subdomain, so it also
+      # performs the first insert, and creationtime goes through if_not_exists so a
+      # redeploy can never rewrite it. No DescribeTable: the role holds UpdateItem on
+      # the table, not DescribeTable.
       - name: Record the site in the websites table
         env:
           TABLE: websites
@@ -152,15 +155,47 @@ jobs:
           domain = os.environ["SITE_DOMAIN"]
           url = f"https://{code}.{domain}/"
 
-          # The display name for the landing page. Read from the site's own data
-          # rather than a workflow env line: business names contain commas, quotes
-          # and ampersands, which would have to be escaped per site in YAML.
-          try:
-              with open("src/data.json", encoding="utf-8") as fh:
-                  name = (json.load(fh).get("name") or "").strip()
-          except Exception:
-              name = ""
-          name = name or code
+          # Business facts come from the site's own data, never from a workflow env
+          # line: names and addresses carry commas, quotes and ampersands. Newer
+          # sites keep them in src/data.json; a few older ones nest them under
+          # src/place.json.
+          facts = {}
+          for path, nested in (("src/data.json", False), ("src/place.json", True)):
+              try:
+                  with open(path, encoding="utf-8") as fh:
+                      data = json.load(fh)
+              except (OSError, ValueError):
+                  continue
+              facts = (data.get("place") or {}) if nested else (data or {})
+              if facts:
+                  break
+
+          def text(*keys):
+              for key in keys:
+                  value = facts.get(key)
+                  if isinstance(value, str) and value.strip():
+                      return value.strip()
+              return ""
+
+          name = text("name") or code
+
+          # The same address the page prints: street, postcode + town, province.
+          street = text("street")
+          postal = text("postalCode", "postal_code")
+          town = text("city", "locality")
+          region = text("region")
+          locality = " ".join(part for part in (postal, town) if part)
+          address = ", ".join(part for part in (street, locality, region) if part) \
+              or text("formattedAddress")
+
+          def coordinate(key):
+              try:
+                  return float(facts[key])
+              except (KeyError, TypeError, ValueError):
+                  return None
+
+          latitude = coordinate("latitude")
+          longitude = coordinate("longitude")
 
           def run(*args):
               return subprocess.run(["aws", *args, "--output", "json"],
@@ -177,17 +212,34 @@ jobs:
               return {"S": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
           def touch(created):
+              names = {"#u": "url", "#w": "website_id", "#n": "name",
+                       "#c": "creationtime"}
+              values = {":u": {"S": url}, ":w": {"S": url},
+                        ":n": {"S": name}, ":c": created}
+              sets = ["#u = :u", "#w = :w", "#n = :n",
+                      "#c = if_not_exists(#c, :c)"]
+              # Only write facts the site actually carries: a null coordinate would
+              # make the whole update fail, and an empty address would overwrite a
+              # usable one.
+              if address:
+                  names["#a"] = "address"
+                  values[":a"] = {"S": address}
+                  sets.append("#a = :a")
+              for key, value, attr in (("latitude", latitude, "#lat"),
+                                       ("longitude", longitude, "#lng")):
+                  if value is None:
+                      continue
+                  names[attr] = key
+                  # Coordinates are numbers so they can be used as a geo point.
+                  values[":" + attr[1:]] = {"N": repr(value)}
+                  sets.append(attr + " = :" + attr[1:])
               return run("dynamodb", "update-item",
                          "--table-name", table,
                          "--key", tmpfile({"domain": {"S": domain},
                                            "subdomain": {"S": code}}),
-                         "--update-expression",
-                         "SET #u = :u, #w = :w, #n = :n, #c = if_not_exists(#c, :c)",
-                         "--expression-attribute-names",
-                         '{"#u":"url","#w":"website_id","#n":"name","#c":"creationtime"}',
-                         "--expression-attribute-values",
-                         tmpfile({":u": {"S": url}, ":w": {"S": url},
-                                  ":n": {"S": name}, ":c": created}),
+                         "--update-expression", "SET " + ", ".join(sets),
+                         "--expression-attribute-names", json.dumps(names),
+                         "--expression-attribute-values", tmpfile(values),
                          "--return-values", "UPDATED_NEW")
 
           done = touch(stamp("S"))
@@ -203,7 +255,8 @@ jobs:
               changed = json.loads(done.stdout or "{}").get("Attributes", {})
           except ValueError:
               changed = {}
-          print("updated " + code + " in " + table + " [url, website_id, name, creationtime]: "
+          print("updated " + code + " in " + table + " [url, website_id, name, "
+                "address, latitude, longitude, creationtime]: "
                 + json.dumps(changed, sort_keys=True))
           print("attributes written by other processes were left untouched")
           PY
