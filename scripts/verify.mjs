@@ -45,6 +45,32 @@ const ok = (cond, label, extra = "") => {
   if (cond) passes.push(label); else fails.push(label + (extra ? ` — ${extra}` : ""));
 };
 
+/* The offer panel asks the live registry whether this site has been bought
+   before it renders, and a bought site shows neither card nor bar. Left alone,
+   this suite would depend on the network and on the real paid flag: it would
+   pass or fail with a sale. Every page therefore answers that one request from a
+   stub that says "not paid", which is the state these assertions describe. The
+   paid path has its own suite in scripts/verify-paid.mjs, where the answer is the
+   variable under test. */
+const UNPAID = JSON.stringify({ websites: [{
+  url: SITE_URL + "/", domain: SITE_DOMAIN, subdomain: biz.slug, name: biz.name || "",
+}] });
+async function stubOfferRegistry(page) {
+  await page.setRequestInterception(true);
+  page.on("request", (req) => {
+    const u = new URL(req.url());
+    if (u.hostname === "websites.datarellie.com" && u.pathname === "/websites") {
+      req.respond({
+        status: 200,
+        headers: { "content-type": "application/json", "access-control-allow-origin": "*" },
+        body: UNPAID,
+      }).catch(() => {});
+      return;
+    }
+    req.continue().catch(() => {});
+  });
+}
+
 const browser = await puppeteer.launch({ args: ["--no-sandbox", "--font-render-hinting=none"] });
 
 for (const l of LANGS) {
@@ -59,6 +85,7 @@ for (const l of LANGS) {
      destination instead of the page it asked for. The router itself is verified
      separately, with the stub switched off. */
   await page.evaluateOnNewDocument(stubBrowserLanguage, [`${l.code}-XX`, l.code]);
+  await stubOfferRegistry(page);
   const errors = [];
   page.on("pageerror", (e) => errors.push(String(e)));
   page.on("console", (m) => { if (m.type() === "error") errors.push("console: " + m.text()); });

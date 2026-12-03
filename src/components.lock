@@ -1,5 +1,5 @@
 {
-  "version": "3.8.1",
+  "version": "3.9.0",
   "files": {
     "assets/css/components.css": {
       "sha256": "7b0a54313249ff81e6ca38c9ba722174226622a83d6c5bee25eee9c30de09d93",
@@ -34,8 +34,8 @@
       "bytes": 14957
     },
     "assets/js/offer-panel.js": {
-      "sha256": "f75d1254826baa3c96310dff925d15a65f259d44b0d818ae1fc6bf83b1c486d1",
-      "bytes": 14871
+      "sha256": "a043c10159f21471414152250af138e88c3dbee47db26e5fbb2eb0351bf51236",
+      "bytes": 17947
     },
     "src/language-router.html": {
       "sha256": "061cb6d771479919bed3d0c40f15cb5c0c295d0a0f5d0f3d69ccb907297dcee0",

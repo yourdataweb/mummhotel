@@ -31,6 +31,11 @@
  *     link, which opens the terms page at the visitor's own language.
  *   - Closing state is remembered per tab (sessionStorage).
  *   - With JavaScript off nothing renders and the site stays fully readable.
+ *
+ * Paid sites show neither surface. Before anything is built, the live host is
+ * asked whether the site has been bought; a site with `paid: true` gets no card
+ * and no bar at all. The lookup is advisory: if it fails, is slow, or says
+ * anything but `true`, the site behaves exactly as an unbought one.
  */
 (function () {
   "use strict";
@@ -45,6 +50,13 @@
   /* Terms page carries one section per language; the link follows the page. */
   var TERMS = "https://websites.datarellie.com/conditions.html";
   var SALES_MAIL = "mailto:static-websites@datarellie.com";
+
+  /* The registry answers ownership; the panel is only for a site still unbought.
+     Both values come from the live host, so a renamed subdomain cannot ask about
+     a different site. Only the first two labels of the host identify the site
+     (afysvilanova.vilanovailageltru.info). */
+  var REGISTRY = "https://websites.datarellie.com/websites";
+  var LOOKUP_MS = 3000;
 
   function readConfig() {
     var el = document.getElementById("sm-offer-config");
@@ -65,6 +77,59 @@
     var host = String(location.hostname || "").replace(/^www\./, "");
     if (host) return host.replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_+$/g, "").toLowerCase();
     return "";
+  }
+
+  /* "afysvilanova" out of "afysvilanova.vilanovailageltru.info". */
+  function siteSubdomain() {
+    var host = String(location.hostname || "").replace(/^www\./, "");
+    var parts = host.split(".");
+    return parts.length > 2 ? parts[0] : "";
+  }
+
+  /* "vilanovailageltru.info": the wildcard parent, not the site itself. */
+  function siteDomain() {
+    var host = String(location.hostname || "").replace(/^www\./, "");
+    var parts = host.split(".");
+    return parts.length > 2 ? parts.slice(1).join(".") : "";
+  }
+
+  /* Resolves true only when the registry says this very site was bought. Every
+     other outcome — no answer, network error, malformed body, a different site,
+     `paid` absent or false — resolves false, so an unbought site keeps its offer
+     and a registry outage can never hide the offer from a visitor. */
+  function paidPromise() {
+    var sub = siteSubdomain();
+    var dom = siteDomain();
+    if (!sub || !dom) return Promise.resolve(false);
+
+    var url = REGISTRY +
+      "?domain=" + encodeURIComponent(dom) +
+      "&subdomain=" + encodeURIComponent(sub);
+
+    var request;
+    try {
+      var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      request = fetch(url, { mode: "cors", credentials: "omit", cache: "no-store",
+        signal: ctrl ? ctrl.signal : undefined });
+      setTimeout(function () { if (ctrl) ctrl.abort(); }, LOOKUP_MS);
+    } catch (e) {
+      return Promise.resolve(false);
+    }
+
+    return request.then(function (res) {
+      if (!res || !res.ok) return false;
+      return res.json();
+    }).then(function (body) {
+      var list = body && body.websites;
+      if (!Array.isArray(list)) return false;
+      /* Match the record itself rather than trusting order: the query is ours, but
+         the answer is the server's. */
+      return list.some(function (w) {
+        return w && w.paid === true &&
+          String(w.subdomain || "").toLowerCase() === sub.toLowerCase() &&
+          String(w.domain || "").toLowerCase() === dom.toLowerCase();
+      });
+    }).then(null, function () { return false; });
   }
 
   function checkoutHref(cfg) {
@@ -223,6 +288,15 @@
     if (!cfg || !cfg.copy) return;
     var t = cfg.copy;
 
+    paidPromise().then(function (paid) {
+      /* Bought: the site is theirs already, so neither the card nor the bar has
+         anything to say. Nothing is appended and no timer is armed. */
+      if (paid) return;
+      mount(cfg, t);
+    });
+  }
+
+  function mount(cfg, t) {
     /* ---- sticky bar ---- */
     var bar = buildBar(cfg, t);
     document.body.appendChild(bar);
