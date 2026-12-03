@@ -152,64 +152,58 @@ jobs:
           domain = os.environ["SITE_DOMAIN"]
           url = f"https://{code}.{domain}/"
 
+          # The display name for the landing page. Read from the site's own data
+          # rather than a workflow env line: business names contain commas, quotes
+          # and ampersands, which would have to be escaped per site in YAML.
+          try:
+              with open("src/data.json", encoding="utf-8") as fh:
+                  name = (json.load(fh).get("name") or "").strip()
+          except Exception:
+              name = ""
+          name = name or code
+
           def run(*args):
               return subprocess.run(["aws", *args, "--output", "json"],
                                     capture_output=True, text=True)
 
-          def put(item, condition=False):
+          def tmpfile(obj):
               with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as fh:
-                  json.dump(item, fh)
-                  path = fh.name
-              args = ["dynamodb", "put-item", "--table-name", table,
-                      "--item", f"file://{path}"]
-              if condition:
-                  args += ["--condition-expression", "attribute_not_exists(#d)",
-                           "--expression-attribute-names", '{"#d":"domain"}']
-              return run(*args)
+                  json.dump(obj, fh)
+                  return f"file://{fh.name}"
 
           def stamp(kind):
               if kind == "N":
                   return {"N": str(int(time.time()))}
               return {"S": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
-          item = {
-              "domain": {"S": domain},
-              "subdomain": {"S": code},
-              "website_id": {"S": url},
-              "url": {"S": url},
-              "creationtime": stamp("S"),
-          }
+          def touch(created):
+              return run("dynamodb", "update-item",
+                         "--table-name", table,
+                         "--key", tmpfile({"domain": {"S": domain},
+                                           "subdomain": {"S": code}}),
+                         "--update-expression",
+                         "SET #u = :u, #w = :w, #n = :n, #c = if_not_exists(#c, :c)",
+                         "--expression-attribute-names",
+                         '{"#u":"url","#w":"website_id","#n":"name","#c":"creationtime"}',
+                         "--expression-attribute-values",
+                         tmpfile({":u": {"S": url}, ":w": {"S": url},
+                                  ":n": {"S": name}, ":c": created}),
+                         "--return-values", "UPDATED_NEW")
 
-          def upsert(item):
-              # Insert, or update the URL fields of an existing record.
-              done = put(item, condition=True)
-              if done.returncode == 0:
-                  return done, "created"
-              if "ConditionalCheckFailed" in done.stderr:
-                  key = json.dumps({"domain": item["domain"],
-                                     "subdomain": item["subdomain"]})
-                  again = run("dynamodb", "update-item", "--table-name", table,
-                              "--key", key,
-                              "--update-expression", "SET #u = :u, #w = :w",
-                              "--expression-attribute-names",
-                              '{"#u":"url","#w":"website_id"}',
-                              "--expression-attribute-values",
-                              json.dumps({":u": item["url"],
-                                           ":w": item["website_id"]}))
-                  return again, "updated (creationtime kept)"
-              return done, "failed"
-
-          done, outcome = upsert(item)
+          done = touch(stamp("S"))
           if done.returncode != 0 and "ValidationException" in done.stderr                   and "creationtime" in done.stderr:
               # The table declares creationtime as a number: retry as epoch seconds.
-              item["creationtime"] = stamp("N")
-              done, outcome = upsert(item)
+              done = touch(stamp("N"))
 
           if done.returncode != 0:
-              sys.exit("could not write the " + table + " record: " + done.stderr.strip())
+              sys.exit("could not update the " + table + " record: "
+                       + done.stderr.strip())
 
-          shown = {k: v for k, v in item.items()
-                    if k != "creationtime" or outcome == "created"}
-          print("registered " + code + " in " + table + " [" + outcome + "]: "
-                + json.dumps(shown, sort_keys=True))
+          try:
+              changed = json.loads(done.stdout or "{}").get("Attributes", {})
+          except ValueError:
+              changed = {}
+          print("updated " + code + " in " + table + " [url, website_id, name, creationtime]: "
+                + json.dumps(changed, sort_keys=True))
+          print("attributes written by other processes were left untouched")
           PY
