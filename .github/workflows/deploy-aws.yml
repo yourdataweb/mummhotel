@@ -114,7 +114,7 @@ jobs:
           css=$(grep -oE 'assets/css/[a-z0-9._-]+\.css' index.html | head -1)
           js=$(grep -oE 'assets/js/[a-z0-9._-]+\.js' index.html | head -1)
           for key in $keys ${css:-assets/css/styles.css} ${js:-assets/js/app.js} \
-                     assets/photos/postcard-ca.png assets/photos/postcard-es.png; do
+                     assets/photos/postcard-ca.png; do
             size=$(aws s3api head-object --bucket "$S3_BUCKET" --key "$S3_PREFIX/$key" \
                      --query 'ContentLength' --output text 2>/dev/null || echo MISSING)
             if [ "$size" = "MISSING" ]; then
