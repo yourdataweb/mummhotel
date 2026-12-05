@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{meta.title}}</title>
 <meta name="description" content="{{meta.description}}">
-<meta name="author" content="{{business.name}}">
-<meta name="theme-color" content="#1b3a4b">
+<meta name="theme-color" content="#0b2229">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="{{site.url}}/{{meta.canonicalPath}}">
 
-<meta property="og:type" content="hotel">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="{{business.name}}">
 <meta property="og:title" content="{{meta.title}}">
 <meta property="og:description" content="{{meta.description}}">
@@ -21,6 +20,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{t.meta.ogAlt}}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{meta.title}}">
+<meta name="twitter:description" content="{{meta.description}}">
+<meta name="twitter:image" content="{{site.url}}/assets/img/og-image.jpg">
 
 {{#each alternates}}
 <link rel="alternate" hreflang="{{this.hreflang}}" href="{{@root.site.url}}/{{this.path}}">
@@ -37,26 +39,53 @@
 <link rel="stylesheet" href="{{meta.assetBase}}assets/css/styles.css">
 <link rel="stylesheet" href="{{meta.assetBase}}assets/css/offer-panel.css">
 
-
 <script>
+  /* Google Analytics 4 with consent mode. Goes in <head> of every generated page,
+     before any other script. Nothing is fetched from Google until the visitor
+     accepts, and storage stays denied by default even if the tag loads elsewhere. */
   (function () {
-    var ID = 'G-71LT2Q093H'; var KEY = 'cookie-consent-v1'; var accepted = false;
+    var ID = 'G-71LT2Q093H';
+    var KEY = 'cookie-consent-v1';
+    var accepted = false;
     try { accepted = localStorage.getItem(KEY) === 'accepted'; } catch (e) {}
+
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     gtag('js', new Date());
-    gtag('consent', 'default', { ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied' });
+
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+
     function load() {
-      if (window.__gaLoaded) return; window.__gaLoaded = true;
-      var s = document.createElement('script'); s.async = true;
+      if (window.__gaLoaded) return;
+      window.__gaLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-      document.head.appendChild(s); gtag('config', ID);
+      document.head.appendChild(s);
+      gtag('config', ID, { cookie_domain: 'none' });
     }
-    function grant() { load(); gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}); }
-    window.__analyticsConsent = function (ok) {
-      try { localStorage.setItem(KEY, ok ? 'accepted' : 'essential'); } catch (e) {}
-      if (ok) grant();
+
+    function grant() {
+      load();
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted'
+      });
+    }
+
+    /* The cookie banner calls this from BOTH buttons; nothing touches Google before it runs. */
+    window.__analyticsConsent = function (isAccepted) {
+      try { localStorage.setItem(KEY, isAccepted ? 'accepted' : 'essential'); } catch (e) {}
+      if (isAccepted) grant();
     };
+
     if (accepted) grant();
   })();
 </script>
@@ -67,22 +96,27 @@
 <body>
 <a class="skip-link" href="#main">{{t.nav.skip}}</a>
 
-<header class="bar">
-  <div class="wrap bar__in">
-    <a class="logo" href="{{meta.assetBase}}">
-      <span class="logo__name">{{business.shortName}}</span>
-      <span class="logo__sub">{{t.brand.sub}}</span>
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="brand" href="{{meta.assetBase}}" aria-label="{{business.name}} — {{business.city}}">
+      <svg class="brand__mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#191814"/><path d="M11 16h18l-1.6 14H12.6L11 16Z" fill="none" stroke="#cbbfa9" stroke-width="2"/><path d="M15.5 16v-2.5a4.5 4.5 0 0 1 9 0V16" fill="none" stroke="#c08a3e" stroke-width="2"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">{{business.name}}</span>
+        <span class="brand__sub">{{t.brand.sub}}</span>
+      </span>
     </a>
-    <nav class="bar__nav"  id="site-nav" data-open="false" aria-label="{{t.nav.label}}">
-      <a href="#rooms">{{t.nav.rooms}}</a>
-      <a href="#hotel">{{t.nav.hotel}}</a>
-      <a href="#reviews">{{t.nav.reviews}}</a>
-      <a href="#book">{{t.nav.book}}</a>
+    <nav class="nav" id="site-nav" data-open="false" aria-label="{{t.nav.label}}">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#hotel">{{t.nav.s1}}</a></li>
+        <li><a class="nav__link" href="#habitacions">{{t.nav.s2}}</a></li>
+        <li><a class="nav__link" href="#serveis">{{t.nav.s3}}</a></li>
+        {{#if t.aside}}
+        <li><a class="nav__link" href="#reserva">{{t.nav.s4}}</a></li>
+        {{/if}}
+        <li><a class="nav__link" href="#opinions">{{t.nav.s5}}</a></li>
+      </ul>
     </nav>
-    <div class="bar__tools">
-      <!-- Language switch: closed it shows the current language's flag;
-           opening it lists the others. Markup owned by the shared
-           component (site-components/components.css). -->
+    <div class="header__tools">
       <details class="langs" data-langs>
         <summary class="langs__toggle">
           <span class="langs__flag" aria-hidden="true">{{{langsCurrent.flag}}}</span>
@@ -100,7 +134,7 @@
           {{/each}}
         </nav>
       </details>
-      <button class="navbtn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{{t.a11y.menuToggle}}">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{{t.a11y.menuToggle}}">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
@@ -109,151 +143,329 @@
 
 <main id="main">
 
-  <!-- Full-bleed photo hero: for a hotel the view *is* the product, so the photo
-       runs edge to edge and the booking action sits on top of it. -->
-  <section class="stage" aria-labelledby="stage-title">
+  <section class="hero " aria-labelledby="hero-title">
     {{#if heroPhoto}}
-    <img class="stage__img" src="{{meta.assetBase}}{{heroPhoto.src}}" alt="{{t.hero.photoAlt}}" width="1600" height="1200" fetchpriority="high" decoding="async">
+    <figure class="hero__photo">
+      <img src="{{meta.assetBase}}{{heroPhoto.src}}" alt="{{t.hero.photoAlt}}" width="1600" height="1000" fetchpriority="high" decoding="async">
+      {{#if heroPhoto.credit}}
+      <figcaption class="hero__credit" data-photo-credit>
+        {{t.hero.photoCredit}}:
+        {{#if heroPhoto.creditUrl}}<a href="{{heroPhoto.creditUrl}}" target="_blank" rel="noopener nofollow">{{heroPhoto.credit}}</a>{{else}}{{heroPhoto.credit}}{{/if}}
+      </figcaption>
+      {{/if}}
+    </figure>
     {{/if}}
-    <div class="stage__veil"></div>
-    <div class="wrap stage__body">
-      <p class="stage__kicker">{{t.hero.kicker}}</p>
-      <h1 id="stage-title" class="stage__title">{{t.hero.title}}</h1>
-      <p class="stage__lede">{{t.hero.lede}}</p>
-      <div class="stage__cta">
-        <a class="btn btn--gold" href="tel:{{business.phoneE164}}">{{t.hero.book}}</a>
-        <a class="btn btn--ghost" href="#rooms">{{t.hero.seeRooms}}</a>
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow hero__eyebrow">{{t.hero.eyebrow}}</p>
+        <h1 class="hero__title" id="hero-title">{{t.hero.title}}</h1>
+        <p class="hero__subtitle">{{t.hero.subtitle}}</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="tel:{{business.phoneE164}}">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2.1Z"/></svg>
+            {{t.hero.ctaPrimary}}
+          </a>
+          <a class="btn btn--light" href="{{links.directions}}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3Z"/><path d="M9 7v13M15 4v13"/></svg>
+            {{t.hero.ctaSecondary}}
+          </a>
+        </div>
+        <ul class="hero__facts">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3"/><path d="M7 11v10"/><path d="M17 3c-1.4 1.6-2 3.4-2 5.5S16 12 17 13v8"/></svg>
+            <span>{{t.hero.fact1}}</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="m9.5 16 1.8 1.8 3.4-3.6"/></svg>
+            <span>{{t.hero.fact2}}</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M4 21h16"/><path d="M12 21V9"/><path d="M12 9 6 15h12L12 9Z"/></svg>
+            <span>{{t.hero.fact3}}</span>
+          </li>
+        </ul>
       </div>
     </div>
-    {{#if heroPhoto.credit}}
-    <p class="stage__credit" data-photo-credit>{{t.hero.credit}} {{#if heroPhoto.creditUrl}}<a href="{{heroPhoto.creditUrl}}" target="_blank" rel="noopener nofollow">{{heroPhoto.credit}}</a>{{else}}{{heroPhoto.credit}}{{/if}}</p>
-    {{/if}}
   </section>
 
-  <!-- The essentials, as a band under the hero. Rating shown WITHOUT a star badge
-       because the score is below 4; the count is shown because it exceeds 50. -->
-  <section class="facts" aria-label="{{t.facts.label}}">
-    <div class="wrap facts__grid">
-      <div class="facts__cell">
-        <span class="facts__k">{{t.facts.where}}</span>
-        <span class="facts__v">{{business.addressShort}}</span>
-      </div>
-      <div class="facts__cell">
-        <span class="facts__k">{{t.facts.phone}}</span>
-        <span class="facts__v"><a href="tel:{{business.phoneE164}}">{{business.phoneNational}}</a></span>
-      </div>
-      <div class="facts__cell">
-        <span class="facts__k">{{t.facts.rating}}</span>
-        <span class="facts__v">{{business.ratingFormatted}}/5 · {{business.ratingCount}} {{t.facts.reviews}}</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section rooms" id="rooms" aria-labelledby="rooms-title">
+  <section class="section mumm__about" id="hotel" aria-labelledby="hotel-title">
     <div class="wrap">
-      <div class="head reveal">
-        <p class="eyebrow">{{t.rooms.eyebrow}}</p>
-        <h2 id="rooms-title">{{t.rooms.title}}</h2>
-        <p class="lead">{{t.rooms.lead}}</p>
-      </div>
-      <div class="roomlist">
-        {{#each rooms}}
-        <article class="room reveal">
-          <h3>{{this.name}}</h3>
-          <p>{{this.text}}</p>
-          <ul class="room__amen">
-            {{#each this.amenities}}<li>{{this}}</li>{{/each}}
-          </ul>
-        </article>
-        {{/each}}
+      <div class="mumm__aboutGrid">
+        <div class="mumm__aboutCopy reveal">
+          <p class="eyebrow">{{t.about.eyebrow}}</p>
+          <h2 class="h2" id="hotel-title">{{t.about.title}}</h2>
+          <p class="lead">{{t.about.lead}}</p>
+          <p>{{t.about.body1}}</p>
+          <p>{{t.about.body2}}</p>
+        </div>
+        <div class="mumm__aboutCard reveal">
+          <figure class="mumm__aboutMedia">
+            <img src="{{meta.assetBase}}assets/img/about-illustration.svg" alt="{{t.about.illustrationAlt}}" width="800" height="600" loading="lazy" decoding="async">
+          </figure>
+          <dl class="mumm__aboutFacts">
+            <div class="mumm-fact">
+              <dt class="mumm-fact__label">{{t.about.fact1Label}}</dt>
+              <dd class="mumm-fact__value">{{t.about.fact1Value}}</dd>
+            </div>
+            <div class="mumm-fact">
+              <dt class="mumm-fact__label">{{t.about.fact2Label}}</dt>
+              <dd class="mumm-fact__value">{{t.about.fact2Value}}</dd>
+            </div>
+            <div class="mumm-fact">
+              <dt class="mumm-fact__label">{{t.about.fact3Label}}</dt>
+              <dd class="mumm-fact__value">{{t.about.fact3Value}}</dd>
+            </div>
+            <div class="mumm-fact">
+              <dt class="mumm-fact__label">{{t.about.fact4Label}}</dt>
+              <dd class="mumm-fact__value">{{t.about.fact4Value}}</dd>
+            </div>
+          </dl>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section hotelnote" id="hotel" aria-labelledby="hotel-title">
-    <div class="wrap hotel">
-      <div class="hotel__text reveal">
-        <p class="eyebrow">{{t.hotel.eyebrow}}</p>
-        <h2 id="hotel-title">{{t.hotel.title}}</h2>
-        <p class="lead">{{t.hotel.lead}}</p>
-        <p>{{t.hotel.body}}</p>
+  <section class="section section--soft mumm__offers" id="habitacions" aria-labelledby="habitacions-title">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">{{t.features.eyebrow}}</p>
+        <h2 class="h2" id="habitacions-title">{{t.features.title}}</h2>
+        <p class="lead">{{t.features.lead}}</p>
       </div>
-      <ul class="hotel__points reveal">
-        {{#each hotelPoints}}
-        <li>{{this}}</li>
+      <ul class="mumm-grid">
+        {{#each featureCards}}
+        <li class="card mumm-card reveal">
+          <span class="card__icon" aria-hidden="true">{{{this.icon}}}</span>
+          <h3>{{this.title}}</h3>
+          <p>{{this.text}}</p>
+        </li>
         {{/each}}
       </ul>
     </div>
   </section>
 
-  <section class="section guestvoices" id="reviews" aria-labelledby="reviews-title">
+  <section class="section" id="serveis" aria-labelledby="serveis-title">
     <div class="wrap">
-      <div class="head reveal">
-        <p class="eyebrow">{{t.reviews.eyebrow}}</p>
-        <h2 id="reviews-title">{{t.reviews.title}}</h2>
-        <p class="lead">{{t.reviews.lead}}</p>
+      <div class="mumm__stepsHead reveal">
+        <p class="eyebrow">{{t.menu.eyebrow}}</p>
+        <h2 class="h2" id="serveis-title">{{t.menu.title}}</h2>
+        <p class="lead">{{t.menu.lead}}</p>
+      </div>
+      <ol class="mumm-steps">
+        {{#each dishes}}
+        <li class="mumm-step reveal">
+          <h3 class="mumm-step__title">{{this.title}}</h3>
+          <p class="mumm-step__text">{{this.text}}</p>
+        </li>
+        {{/each}}
+      </ol>
+      <p class="mumm__stepsNote">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        {{t.menu.note}}
+      </p>
+    </div>
+  </section>
+
+  {{#if t.aside}}
+  <section class="section section--deep mumm__aside" id="reserva" aria-labelledby="reserva-title">
+    <div class="wrap">
+      <div class="mumm__asideGrid">
+        <div class="reveal">
+          <p class="eyebrow">{{t.aside.eyebrow}}</p>
+          <h2 class="h2" id="reserva-title">{{t.aside.title}}</h2>
+          <p class="mumm__asideText">{{t.aside.text}}</p>
+          <p class="mumm__asideNote">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.3 5.6.7-4.2 3.9 1.1 5.6L12 15.9 7.1 18.5l1.1-5.6L4 9l5.6-.7L12 3Z"/></svg>
+            {{t.aside.note}}
+          </p>
+        </div>
+        <ul class="mumm-chips reveal">
+          <li class="mumm-chip">{{t.aside.chip1}}</li>
+          <li class="mumm-chip">{{t.aside.chip2}}</li>
+          <li class="mumm-chip">{{t.aside.chip3}}</li>
+          <li class="mumm-chip">{{t.aside.chip4}}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  {{/if}}
+
+  <section class="section" id="opinions" aria-labelledby="opinions-title">
+    <div class="wrap">
+      <div class="reviews__head reveal">
+        <div>
+          <p class="eyebrow">{{t.reviews.eyebrow}}</p>
+          <h2 class="h2" id="opinions-title">{{t.reviews.title}}</h2>
+          <p class="lead">{{t.reviews.lead}}</p>
+        </div>
+        <div class="reviews__score">
+          <span class="reviews__star" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6Z"/></svg>
+          </span>
+          <div>
+            <span class="reviews__value">{{business.ratingFormatted}}</span>
+            <span class="reviews__meta">{{business.ratingCount}} {{t.reviews.reviewsWord}} {{t.reviews.onGoogle}}</span>
+          </div>
+        </div>
       </div>
       <div class="quotes">
         {{#each quotes}}
         <figure class="quote reveal">
+          <div class="quote__stars" aria-label="{{this.ratingLabel}}">
+            {{#each this.stars}}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6Z"/></svg>{{/each}}
+          </div>
           <blockquote><p>{{this.text}}</p></blockquote>
-          <figcaption>{{this.author}} · {{this.meta}}</figcaption>
+          <figcaption>
+            <span class="quote__avatar" aria-hidden="true">{{this.initial}}</span>
+            <span>
+              <strong>{{this.author}}</strong>
+              {{this.meta}}
+            </span>
+          </figcaption>
         </figure>
         {{/each}}
       </div>
-      <a class="morelink" href="{{links.reviews}}" target="_blank" rel="noopener">{{t.reviews.readAll}}
+      <a class="reviews__all" href="{{links.reviews}}" target="_blank" rel="noopener">
+        {{t.reviews.readAll}}
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </a>
     </div>
   </section>
 
-  <section class="section section--deep booking" id="book" aria-labelledby="book-title">
-    <div class="wrap book">
-      <div class="reveal">
-        <p class="eyebrow">{{t.book.eyebrow}}</p>
-        <h2 id="book-title">{{t.book.title}}</h2>
-        <p class="lead">{{t.book.lead}}</p>
-        <dl class="booklist">
-          <div><dt>{{t.book.address}}</dt><dd>{{business.street}}<br>{{business.postalCode}} {{business.city}}</dd></div>
-          <div><dt>{{t.book.phone}}</dt><dd><a href="tel:{{business.phoneE164}}">{{business.phoneNational}}</a></dd></div>
-          <div><dt>{{t.book.plus}}</dt><dd>{{business.plusCode}}</dd></div>
-        </dl>
-        <div class="book__cta">
-          <a class="btn btn--gold" href="tel:{{business.phoneE164}}">{{t.book.call}}</a>
-          <a class="btn btn--ghost" href="{{links.directions}}" target="_blank" rel="noopener">{{t.book.directions}}</a>
+  <section class="section section--soft" id="contacte" aria-labelledby="contacte-title">
+    <div class="wrap">
+      <div class="contact__grid">
+        <div class="reveal">
+          <p class="eyebrow">{{t.contact.eyebrow}}</p>
+          <h2 class="h2" id="contacte-title">{{t.contact.title}}</h2>
+          <p class="lead">{{t.contact.lead}}</p>
+
+          <a class="contact__phone" href="tel:{{business.phoneE164}}">
+            <span class="contact__phoneIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2.1Z"/></svg>
+            </span>
+            <span>
+              <span class="contact__phoneNum">{{business.phoneNational}}</span>
+              <span class="contact__phoneNote">{{t.contact.phoneNote}}</span>
+            </span>
+          </a>
+
+          {{#if business.phoneIsMobile}}
+          <a class="contact__wa" href="{{business.whatsappLink}}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a12 12 0 0 1-5.9-5.2c-.4-.7-.7-1.5-.5-2.2.1-.5.6-1.1 1-1.3.3-.2.7-.1.9.3l.7 1.5c.1.3.1.5-.1.7l-.5.6c-.1.2-.2.4 0 .7.5.9 1.4 1.8 2.4 2.3.3.2.5.1.7-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.3.2.4.5.2.9Z"/></svg>
+            {{t.contact.whatsappCta}}
+          </a>
+          {{/if}}
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <div class="contact-item__label">{{t.contact.addressLabel}}</div>
+                <div class="contact-item__value">
+                  <a href="{{links.directions}}" target="_blank" rel="noopener">{{business.street}}<br>{{business.postalCode}} {{business.city}}</a>
+                </div>
+                <div class="contact-item__meta">{{business.region}}, {{business.countryName}}</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" fill="none"/><path d="M4 9h16M9 4v16"/></svg>
+              </span>
+              <div>
+                <div class="contact-item__label">{{t.contact.plusCodeLabel}}</div>
+                <div class="contact-item__value">{{business.plusCode}}</div>
+                <div class="contact-item__meta">
+                  <a href="{{links.place}}" target="_blank" rel="noopener">{{t.contact.listingLabel}}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact__actions">
+            <a class="btn btn--primary" href="tel:{{business.phoneE164}}">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2.1Z"/></svg>
+              {{t.contact.ctaCall}}
+            </a>
+            <a class="btn btn--ghost" href="{{links.directions}}" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3Z"/><path d="M9 7v13M15 4v13"/></svg>
+              {{t.contact.ctaDirections}}
+            </a>
+          </div>
         </div>
-      </div>
-      <div class="mapshell" id="map-shell" data-map-loaded="false">
-        <div class="mapgate">
-          <p>{{t.book.mapNote}}</p>
-          <button class="btn btn--gold" type="button" data-map-load>{{t.book.mapLoad}}</button>
+
+        <div class="map-shell" id="map-shell" data-map-loaded="false">
+          <div class="map-placeholder">
+            <div class="map-placeholder__inner">
+              <span class="map-placeholder__pin" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <p>{{t.contact.mapNote}}</p>
+              <button class="btn btn--primary" type="button" data-map-load>{{t.contact.mapLoad}}</button>
+            </div>
+          </div>
+          <template id="map-template">
+            <iframe title="{{t.contact.mapTitle}}" src="{{links.mapEmbed}}" width="600" height="480" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </template>
         </div>
-        <template id="map-template">
-          <iframe title="{{t.book.mapTitle}}" src="{{links.mapEmbed}}" width="600" height="480" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </template>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="foot">
-  <div class="wrap foot__in">
-    <p class="foot__name">{{business.name}}</p>
-    <p class="foot__meta">{{business.street}} · {{business.postalCode}} {{business.city}}</p>
-    <p class="foot__meta"><a href="tel:{{business.phoneE164}}">{{business.phoneNational}}</a></p>
-  </div>
-  <div class="wrap foot__legal">
-    <p>{{t.foot.legal}}</p>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="{{meta.assetBase}}">
+          <svg class="brand__mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#191814"/><path d="M11 16h18l-1.6 14H12.6L11 16Z" fill="none" stroke="#cbbfa9" stroke-width="2"/><path d="M15.5 16v-2.5a4.5 4.5 0 0 1 9 0V16" fill="none" stroke="#c08a3e" stroke-width="2"/></svg>
+          <span class="brand__text"><span class="brand__name">{{business.name}}</span></span>
+        </a>
+        <p>{{t.footer.tagline}}</p>
+      </div>
+      <div>
+        <h2>{{t.footer.navTitle}}</h2>
+        <ul>
+          <li><a href="#hotel">{{t.nav.s1}}</a></li>
+          <li><a href="#habitacions">{{t.nav.s2}}</a></li>
+          <li><a href="#serveis">{{t.nav.s3}}</a></li>
+          <li><a href="#opinions">{{t.nav.s4}}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{{t.footer.contactTitle}}</h2>
+        <ul>
+          <li><a href="tel:{{business.phoneE164}}">{{business.phoneNational}}</a></li>
+          <li><a href="{{links.directions}}" target="_blank" rel="noopener">{{business.street}}</a></li>
+          <li>{{business.postalCode}} {{business.city}}</li>
+          <li><a href="{{links.place}}" target="_blank" rel="noopener">{{t.footer.siteLink}}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{{t.footer.legalTitle}}</h2>
+        <ul>
+          <li><a href="#contacte">{{t.nav.contact}}</a></li>
+          <li><a href="#" data-cookie-open>{{t.cookies.policy}}</a></li>
+          <li><a href="{{links.place}}" target="_blank" rel="noopener">{{t.contact.listingLabel}}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p>{{t.footer.legal}}</p>
+    </div>
     <p class="sm-credit">© <span class="sm-credit__year">{{year}}</span> Data Rellie S.L. <a href="https://www.vilanovailageltru.info/" target="_blank" rel="noopener">https://www.vilanovailageltru.info/</a></p>
   </div>
 </footer>
 
-<div class="cookies" id="cookiebar" role="region" aria-label="{{t.cookies.policy}}" data-visible="false">
+<div class="cookiebar" id="cookiebar" role="region" aria-label="{{t.cookies.policy}}" data-visible="false">
   <p>{{t.cookies.text}}</p>
-  <div class="cookies__a">
-    <button class="btn btn--ghost btn--sm" type="button" data-cookie="essential">{{t.cookies.reject}}</button>
-    <button class="btn btn--gold btn--sm" type="button" data-cookie="accept">{{t.cookies.accept}}</button>
+  <div class="cookiebar__actions">
+    <button class="btn cookiebar__reject" type="button" data-cookie="essential">{{t.cookies.reject}}</button>
+    <button class="btn cookiebar__accept" type="button" data-cookie="accept">{{t.cookies.accept}}</button>
   </div>
 </div>
 

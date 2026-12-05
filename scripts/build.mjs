@@ -306,7 +306,8 @@ function buildLocale(lang) {
   const alternates = LANGS.map((l) => ({ hreflang: l.hreflang || l.code, path: l.dir }));
   alternates.push({ hreflang: "x-default", path: "" });
 
-  const roomKeys = Object.keys(t.rooms?.items || {});
+  const featureKeys = Object.keys(t.features?.items || {});
+  const dishKeys = Object.keys(t.menu?.items || {});
   const quoteKeys = Object.keys(t.reviews?.items || {});
 
   const OF = t.offer || (dicts[DEFAULT] && dicts[DEFAULT].offer) || {};
@@ -370,9 +371,6 @@ function buildLocale(lang) {
     business: {
       ...biz,
       cityShort: biz.city,
-      shortName: biz.shortName || biz.name,
-      addressShort: [biz.street, `${biz.postalCode || ""} ${biz.city || ""}`.trim()]
-        .filter(Boolean).join(", "),
       countryName: t.countryName || biz.country,
       websiteHost: (biz.website || "").replace(/^https?:\/\//, "").replace(/\/$/, ""),
       ratingFormatted: biz.rating ? Number(biz.rating).toFixed(1) : "",
@@ -390,15 +388,19 @@ function buildLocale(lang) {
     links: { ...links, mapEmbed: links.mapEmbed(lang) },
     heroPhoto,
     t, langs, langsCurrent, alternates, year: YEAR, jsonLd: jsonLd(t, lang),
-    rooms: roomKeys.map((k) => ({
-      name: t.rooms.items[k].name,
-      text: t.rooms.items[k].text,
-      amenities: t.rooms.items[k].amenities || [],
+    featureCards: featureKeys.map((k) => ({
+      icon: iconFor(k), title: t.features.items[k].title, text: t.features.items[k].text,
     })),
-    hotelPoints: Object.values(t.hotel.points || {}),
-    quotes: (biz.reviews || []).slice(0, 3).map((q) => ({
-      text: q.text, author: q.author, meta: q.relative || "",
-    })),
+    dishes: dishKeys.map((k) => ({ title: t.menu.items[k].title, text: t.menu.items[k].text })),
+    quotes: quoteKeys.map((k) => {
+      const q = t.reviews.items[k];
+      return {
+        text: q.text, author: q.author, meta: q.meta || "",
+        initial: (q.author || "?").trim().charAt(0).toUpperCase(),
+        stars: Array.from({ length: q.stars || 5 }, (_, s) => ({ s })),
+        ratingLabel: (t.reviews.starsLabel || "{n}/5").replace("{n}", q.stars || 5),
+      };
+    }),
   };
 
   if (model.offer) {

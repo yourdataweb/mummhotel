@@ -1,126 +1,138 @@
 {
-  "locale": "es",
-  "htmlLang": "es",
+  "lang": "es",
+  "locale": "es_ES",
   "ogLocale": "es_ES",
   "pathPrefix": "../",
   "countryName": "España",
-  "brand": {
-    "sub": "Hotel frente a la playa · Vilanova"
+  "nav": {
+    "s1": "Habitaciones",
+    "s2": "El hotel",
+    "s3": "Opiniones",
+    "s4": "Reservar",
+    "s5": "Opiniones",
+    "contact": "Contacto",
+    "skip": "Ir al contenido principal",
+    "label": "Navegación principal"
+  },
+  "hero": {
+    "eyebrow": "Passeig Marítim, 88 · Vilanova i la Geltrú",
+    "title": "Un hotel a pie de playa, sin complicaciones",
+    "subtitle": "Habitaciones sencillas y luminosas frente al mar, con balcón, nevera y baño. A un paso de la playa y de la Rambla de la Pau, para disfrutar de Vilanova caminando.",
+    "ctaPrimary": "Llamar para reservar",
+    "ctaSecondary": "Ver habitaciones",
+    "fact1": "",
+    "fact2": "",
+    "fact3": "",
+    "viewOnGoogle": "",
+    "photoAlt": "foto del hotel frente a la playa",
+    "photoCredit": "Mumm"
+  },
+  "about": {
+    "eyebrow": "El hotel",
+    "title": "Pequeño, frente al mar y bien situado",
+    "lead": "Mumm es un hotel pequeño en el Passeig Marítim, con la playa al otro lado del paseo y la Rambla de la Pau a cinco minutos andando.",
+    "body1": "No es un hotel de instalaciones infinitas: es una casa de huéspedes grande, con habitaciones exteriores y un trato cercano. Lo que más se valora en las opiniones es el equipo y la ubicación; si buscas piscina y spa, este no es el sitio.",
+    "body2": "",
+    "fact1Label": "",
+    "fact1Value": "",
+    "fact2Label": "",
+    "fact2Value": "",
+    "fact3Label": "",
+    "fact3Value": "",
+    "fact4Label": "",
+    "fact4Value": "",
+    "illustrationAlt": "Ilustración de una habitación con cama y vistas al mar"
+  },
+  "features": {
+    "eyebrow": "Habitaciones",
+    "title": "Habitaciones frente al mar",
+    "lead": "Habitaciones exteriores, con balcón y baño propio. Sencillas, limpias y con lo necesario para una estancia corta en la costa.",
+    "items": {
+      "r1": {
+        "title": "Habitación doble con balcón",
+        "text": "Exterior, con cama de matrimonio o dos individuales, balcón y vistas al mar o al paseo."
+      },
+      "r2": {
+        "title": "Habitación doble estándar",
+        "text": "Habitación exterior sin balcón, con el mismo equipamiento básico y buena luz."
+      },
+      "r3": {
+        "title": "Habitación familiar",
+        "text": "Espacio para tres o cuatro personas, práctica para escapadas cortas en familia."
+      }
+    }
+  },
+  "menu": {
+    "eyebrow": "El hotel",
+    "title": "Pequeño, frente al mar y bien situado",
+    "lead": "Mumm es un hotel pequeño en el Passeig Marítim, con la playa al otro lado del paseo y la Rambla de la Pau a cinco minutos andando.",
+    "note": "",
+    "items": {}
+  },
+  "reviews": {
+    "eyebrow": "Opiniones",
+    "title": "Qué dicen los huéspedes",
+    "lead": "Extractos de opiniones publicadas en Google por personas alojadas. La valoración media es de 3,7 sobre 5 con 477 opiniones, y hay tanto muy buenas como críticas: ambas están en Google.",
+    "starsLabel": "{n} de 5 estrellas",
+    "reviewsWord": "opiniones",
+    "onGoogle": "en Google",
+    "readAll": "Leer todas las opiniones",
+    "items": {
+      "r1": {
+        "text": "Lovely. Very helpful, friendly staff. Nice, clean room with fridge, bathtub, balcony and coffee + biscuit, those small perks. At a good price. I feel luxury compared to the price I paid. They do care about the customer experience. They gave me a bigger room than I needed just to be nice.",
+        "author": "Linda Stark",
+        "meta": "a year ago",
+        "stars": 5
+      },
+      "r2": {
+        "text": "I had a wonderful experience at this hotel, it's close to the beach and the 'rambla de la pau'.\nI stayed in a big bedroom, with great balcony and comfortable bathroom.",
+        "author": "Wendy Mosquera",
+        "meta": "11 months ago",
+        "stars": 5
+      }
+    }
+  },
+  "contact": {
+    "addressLabel": "Dirección",
+    "phoneNote": "Llamada directa.",
+    "plusCodeLabel": "Plus Code",
+    "listingLabel": "Ficha en Google",
+    "mapNote": "El mapa solo se carga si aceptas las cookies de terceros.",
+    "mapLoad": "Cargar el mapa",
+    "mapTitle": "Mapa con la ubicación del hotel Mumm en Vilanova i la Geltrú",
+    "ctaCall": "Llamar para reservar",
+    "ctaDirections": "Cómo llegar",
+    "whatsappCta": "Escribir por WhatsApp",
+    "eyebrow": "Contacto",
+    "title": "Llama y te decimos qué hay libre",
+    "lead": "Las reservas se hacen por teléfono. Llámanos y te confirmamos disponibilidad, precio y hora de llegada."
+  },
+  "footer": {
+    "navTitle": "Secciones",
+    "contactTitle": "Contacto",
+    "legalTitle": "Información",
+    "siteLink": "Ficha en Google",
+    "tagline": "Hotel en el Passeig Marítim, 88, Vilanova i la Geltrú, frente a la playa. Habitaciones con balcón, aire acondicionado y desayuno, a pocos minutos de la Rambla. Reservas: 934 99 59 27.",
+    "legal": "Este sitio solo usa cookies analíticas, y solo si las aceptas. No hay publicidad ni perfiles de visitantes."
   },
   "meta": {
     "title": "Mumm · Hotel frente a la playa de Vilanova i la Geltrú",
     "description": "Hotel en el Passeig Marítim, 88, Vilanova i la Geltrú, frente a la playa. Habitaciones con balcón, aire acondicionado y desayuno, a pocos minutos de la Rambla. Reservas: 934 99 59 27.",
     "ogAlt": "Mumm, hotel frente a la playa de Vilanova i la Geltrú"
   },
-  "nav": {
-    "rooms": "Habitaciones",
-    "hotel": "El hotel",
-    "reviews": "Opiniones",
-    "book": "Reservar",
-    "skip": "Ir al contenido principal",
-    "label": "Navegación principal"
-  },
-  "hero": {
-    "kicker": "Passeig Marítim, 88 · Vilanova i la Geltrú",
-    "title": "Un hotel a pie de playa, sin complicaciones",
-    "lede": "Habitaciones sencillas y luminosas frente al mar, con balcón, nevera y baño. A un paso de la playa y de la Rambla de la Pau, para disfrutar de Vilanova caminando.",
-    "book": "Llamar para reservar",
-    "seeRooms": "Ver habitaciones",
-    "photoAlt": "foto del hotel frente a la playa",
-    "credit": "Foto:",
-    "photoCredit": "Mumm"
-  },
-  "facts": {
-    "label": "Lo esencial",
-    "where": "Ubicación",
-    "phone": "Reservas",
-    "rating": "Valoración",
-    "reviews": "opiniones"
-  },
-  "rooms": {
-    "eyebrow": "Habitaciones",
-    "title": "Habitaciones frente al mar",
-    "lead": "Habitaciones exteriores, con balcón y baño propio. Sencillas, limpias y con lo necesario para una estancia corta en la costa.",
-    "items": {
-      "r1": {
-        "name": "Habitación doble con balcón",
-        "text": "Exterior, con cama de matrimonio o dos individuales, balcón y vistas al mar o al paseo.",
-        "amenities": [
-          "Balcón",
-          "Aire acondicionado",
-          "Nevera",
-          "Baño con bañera"
-        ]
-      },
-      "r2": {
-        "name": "Habitación doble estándar",
-        "text": "Habitación exterior sin balcón, con el mismo equipamiento básico y buena luz.",
-        "amenities": [
-          "Aire acondicionado",
-          "Nevera",
-          "Baño propio",
-          "Escritorio"
-        ]
-      },
-      "r3": {
-        "name": "Habitación familiar",
-        "text": "Espacio para tres o cuatro personas, práctica para escapadas cortas en familia.",
-        "amenities": [
-          "Aire acondicionado",
-          "Nevera",
-          "Baño propio",
-          "Cama supletoria"
-        ]
-      }
-    }
-  },
-  "hotel": {
-    "eyebrow": "El hotel",
-    "title": "Pequeño, frente al mar y bien situado",
-    "lead": "Mumm es un hotel pequeño en el Passeig Marítim, con la playa al otro lado del paseo y la Rambla de la Pau a cinco minutos andando.",
-    "body": "No es un hotel de instalaciones infinitas: es una casa de huéspedes grande, con habitaciones exteriores y un trato cercano. Lo que más se valora en las opiniones es el equipo y la ubicación; si buscas piscina y spa, este no es el sitio.",
-    "points": {
-      "a": "Playa al otro lado del paseo",
-      "b": "Habitaciones exteriores con balcón",
-      "c": "Nevera y aire acondicionado en todas",
-      "d": "La Rambla de la Pau, a cinco minutos andando",
-      "e": "Reservas y atención por teléfono"
-    }
-  },
-  "reviews": {
-    "eyebrow": "Opiniones",
-    "title": "Qué dicen los huéspedes",
-    "lead": "Extractos de opiniones publicadas en Google por personas alojadas. La valoración media es de 3,7 sobre 5 con 477 opiniones, y hay tanto muy buenas como críticas: ambas están en Google.",
-    "readAll": "Leer todas las opiniones"
-  },
-  "book": {
-    "eyebrow": "Reservar",
-    "title": "Llama y te decimos qué hay libre",
-    "lead": "Las reservas se hacen por teléfono. Llámanos y te confirmamos disponibilidad, precio y hora de llegada.",
-    "address": "Dirección",
-    "phone": "Teléfono",
-    "plus": "Plus Code",
-    "call": "Llamar para reservar",
-    "directions": "Cómo llegar",
-    "mapTitle": "Mapa con la ubicación del hotel Mumm en Vilanova i la Geltrú",
-    "mapNote": "El mapa solo se carga si aceptas las cookies de terceros.",
-    "mapLoad": "Cargar el mapa"
-  },
-  "foot": {
-    "legal": "Esta página es una ficha informativa del hotel. Para reservas, disponibilidad y condiciones, contacta directamente con el establecimiento. Las opiniones mostradas son extractos de reseñas públicas de Google."
-  },
+  "brand_sub": "Hotel frente a la playa · Vilanova",
   "cookies": {
-    "text": "Usamos cookies técnicas para recordar tu elección. Si aceptas, además medimos las visitas con Google Analytics y cargamos el mapa de Google.",
+    "policy": "Cookies",
     "accept": "Aceptar",
-    "reject": "Solo lo esencial",
-    "policy": "Más información"
+    "reject": "Solo esenciales",
+    "text": "Usamos cookies analíticas para saber cómo se consulta el sitio. Puedes aceptarlas o quedarte solo con las esenciales."
   },
   "a11y": {
-    "langSwitch": "Cambiar de idioma",
-    "menuToggle": "Abrir menú de navegación"
+    "langSwitch": "Cambio de idioma",
+    "menuToggle": "Abre el menú"
   },
   "offer": {
-    "kicker": "La hemos hecho a medida para tu negocio",
+    "kicker": "La hemos hecho para tu negocio",
     "title": "Solo tienes que decidir si la quieres.",
     "lead": "",
     "priceWasLabel": "Hacerla desde cero",
@@ -128,12 +140,12 @@
     "priceNowLabel": "Con nosotros",
     "priceNow": "120 €",
     "priceNowNote": "al año + IVA",
-    "priceEquiv": "",
+    "priceEquiv": "Son 10 € al mes, todo incluido.",
     "features": [
-      "Subdominio y hosting incluido",
-      "En catalán, castellano e inglés",
-      "Diseñado para móvil, tableta y ordenador",
-      "Con una selección de las mejores reseñas de tus clientes en Google"
+      "Tres idiomas: catalán, castellano e inglés",
+      "Preparada para Google y para los asistentes de IA",
+      "Tus opiniones reales de Google, ya incluidas",
+      "Hecha para el móvil, la tableta y el ordenador"
     ],
     "until": "En línea hasta el",
     "days": "Quedan {n} días",
@@ -144,9 +156,11 @@
     "call": "Llámanos",
     "close": "Cerrar",
     "pill": "¿Qué pasa con esta web?",
-    "foot": "{terms}",
+    "foot": "Pago seguro. {terms}. Si no la quieres, la retiramos al acabar el periodo sin coste.",
     "termsLabel": "Condiciones",
-    "termsHref": "https://websites.datarellie.com/conditions.html",
-    "barLead": "Tu web por"
+    "termsHref": "https://static-websites.datarellie.com/conditions.html"
+  },
+  "brand": {
+    "sub": "Hotel frente a la playa · Vilanova"
   }
 }

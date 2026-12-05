@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mumm · Hotel davant la platja de Vilanova i la Geltrú</title>
 <meta name="description" content="Hotel al Passeig Marítim, 88, Vilanova i la Geltrú, davant de la platja. Habitacions amb balcó, aire condicionat i esmorzar, a pocs minuts de la Rambla. Reserves: 934 99 59 27.">
-<meta name="author" content="Mumm | Hotel davant la platja de Vilanova i la Geltrú">
-<meta name="theme-color" content="#1b3a4b">
+<meta name="theme-color" content="#0b2229">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://mummhotel.vilanovailageltru.info/">
 
-<meta property="og:type" content="hotel">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="Mumm | Hotel davant la platja de Vilanova i la Geltrú">
 <meta property="og:title" content="Mumm · Hotel davant la platja de Vilanova i la Geltrú">
 <meta property="og:description" content="Hotel al Passeig Marítim, 88, Vilanova i la Geltrú, davant de la platja. Habitacions amb balcó, aire condicionat i esmorzar, a pocs minuts de la Rambla. Reserves: 934 99 59 27.">
@@ -21,6 +20,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mumm, hotel davant la platja de Vilanova i la Geltrú">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mumm · Hotel davant la platja de Vilanova i la Geltrú">
+<meta name="twitter:description" content="Hotel al Passeig Marítim, 88, Vilanova i la Geltrú, davant de la platja. Habitacions amb balcó, aire condicionat i esmorzar, a pocs minuts de la Rambla. Reserves: 934 99 59 27.">
+<meta name="twitter:image" content="https://mummhotel.vilanovailageltru.info/assets/img/og-image.jpg">
 
 
 <link rel="alternate" hreflang="ca-ES" href="https://mummhotel.vilanovailageltru.info/">
@@ -43,26 +45,53 @@
 <link rel="stylesheet" href="./assets/css/styles.css">
 <link rel="stylesheet" href="./assets/css/offer-panel.css">
 
-
 <script>
+  /* Google Analytics 4 with consent mode. Goes in <head> of every generated page,
+     before any other script. Nothing is fetched from Google until the visitor
+     accepts, and storage stays denied by default even if the tag loads elsewhere. */
   (function () {
-    var ID = 'G-71LT2Q093H'; var KEY = 'cookie-consent-v1'; var accepted = false;
+    var ID = 'G-71LT2Q093H';
+    var KEY = 'cookie-consent-v1';
+    var accepted = false;
     try { accepted = localStorage.getItem(KEY) === 'accepted'; } catch (e) {}
+
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     gtag('js', new Date());
-    gtag('consent', 'default', { ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied' });
+
+    gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+
     function load() {
-      if (window.__gaLoaded) return; window.__gaLoaded = true;
-      var s = document.createElement('script'); s.async = true;
+      if (window.__gaLoaded) return;
+      window.__gaLoaded = true;
+      var s = document.createElement('script');
+      s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-      document.head.appendChild(s); gtag('config', ID);
+      document.head.appendChild(s);
+      gtag('config', ID, { cookie_domain: 'none' });
     }
-    function grant() { load(); gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}); }
-    window.__analyticsConsent = function (ok) {
-      try { localStorage.setItem(KEY, ok ? 'accepted' : 'essential'); } catch (e) {}
-      if (ok) grant();
+
+    function grant() {
+      load();
+      gtag('consent', 'update', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted'
+      });
+    }
+
+    /* The cookie banner calls this from BOTH buttons; nothing touches Google before it runs. */
+    window.__analyticsConsent = function (isAccepted) {
+      try { localStorage.setItem(KEY, isAccepted ? 'accepted' : 'essential'); } catch (e) {}
+      if (isAccepted) grant();
     };
+
     if (accepted) grant();
   })();
 </script>
@@ -196,30 +225,33 @@
 <body>
 <a class="skip-link" href="#main">Ves al contingut principal</a>
 
-<header class="bar">
-  <div class="wrap bar__in">
-    <a class="logo" href="./">
-      <span class="logo__name">Mumm</span>
-      <span class="logo__sub">Hotel davant la platja · Vilanova</span>
+<header class="header">
+  <div class="wrap header__inner">
+    <a class="brand" href="./" aria-label="Mumm | Hotel davant la platja de Vilanova i la Geltrú — Vilanova i la Geltrú">
+      <svg class="brand__mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#191814"/><path d="M11 16h18l-1.6 14H12.6L11 16Z" fill="none" stroke="#cbbfa9" stroke-width="2"/><path d="M15.5 16v-2.5a4.5 4.5 0 0 1 9 0V16" fill="none" stroke="#c08a3e" stroke-width="2"/></svg>
+      <span class="brand__text">
+        <span class="brand__name">Mumm | Hotel davant la platja de Vilanova i la Geltrú</span>
+        <span class="brand__sub">Hotel davant la platja · Vilanova</span>
+      </span>
     </a>
-    <nav class="bar__nav"  id="site-nav" data-open="false" aria-label="Navegació principal">
-      <a href="#rooms">Habitacions</a>
-      <a href="#hotel">L&#39;hotel</a>
-      <a href="#reviews">Opinions</a>
-      <a href="#book">Reservar</a>
+    <nav class="nav" id="site-nav" data-open="false" aria-label="Navegació principal">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#hotel">Habitacions</a></li>
+        <li><a class="nav__link" href="#habitacions">L&#39;hotel</a></li>
+        <li><a class="nav__link" href="#serveis">Opinions</a></li>
+        
+        <li><a class="nav__link" href="#opinions">Opinions</a></li>
+      </ul>
     </nav>
-    <div class="bar__tools">
-      <!-- Language switch: closed it shows the current language's flag;
-           opening it lists the others. Markup owned by the shared
-           component (site-components/components.css). -->
+    <div class="header__tools">
       <details class="langs" data-langs>
         <summary class="langs__toggle">
           <span class="langs__flag" aria-hidden="true"><svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#fcdd09"/><g fill="#da121a"><rect y="1.7778" width="24" height="1.7778"/><rect y="5.3334" width="24" height="1.7778"/><rect y="8.889" width="24" height="1.7778"/><rect y="12.4446" width="24" height="1.7778"/></g></svg></span>
           <span class="langs__code">ca</span>
           <svg class="langs__chevron" viewBox="0 0 8 5" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M.8.9 4 4.1 7.2.9"/></svg>
-          <span class="sr-only">Canviar d&#39;idioma</span>
+          <span class="sr-only">Canvi d&#39;idioma</span>
         </summary>
-        <nav class="langs__menu" aria-label="Canviar d&#39;idioma">
+        <nav class="langs__menu" aria-label="Canvi d&#39;idioma">
           
           <a class="langs__link" href="./" hreflang="ca" lang="ca" aria-current="true">
             <span class="langs__flag" aria-hidden="true"><svg viewBox="0 0 24 16"><rect width="24" height="16" fill="#fcdd09"/><g fill="#da121a"><rect y="1.7778" width="24" height="1.7778"/><rect y="5.3334" width="24" height="1.7778"/><rect y="8.889" width="24" height="1.7778"/><rect y="12.4446" width="24" height="1.7778"/></g></svg></span>
@@ -241,7 +273,7 @@
           
         </nav>
       </details>
-      <button class="navbtn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Obre el menú de navegació">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Obre el menú">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
@@ -250,187 +282,330 @@
 
 <main id="main">
 
-  <!-- Full-bleed photo hero: for a hotel the view *is* the product, so the photo
-       runs edge to edge and the booking action sits on top of it. -->
-  <section class="stage" aria-labelledby="stage-title">
+  <section class="hero " aria-labelledby="hero-title">
     
-    <img class="stage__img" src="./assets/img/hero-photo.jpg" alt="foto de l&#39;hotel davant la platja" width="1600" height="1200" fetchpriority="high" decoding="async">
+    <figure class="hero__photo">
+      <img src="./assets/img/hero-photo.jpg" alt="foto de l&#39;hotel davant la platja" width="1600" height="1000" fetchpriority="high" decoding="async">
+      
+      <figcaption class="hero__credit" data-photo-credit>
+        Mumm:
+        <a href="https://maps.google.com/maps/contrib/114542589134723283759" target="_blank" rel="noopener nofollow">BYPILLOW Mumm | Hotel en la playa de Vilanova i la Geltrú</a>
+      </figcaption>
+      
+    </figure>
     
-    <div class="stage__veil"></div>
-    <div class="wrap stage__body">
-      <p class="stage__kicker">Passeig Marítim, 88 · Vilanova i la Geltrú</p>
-      <h1 id="stage-title" class="stage__title">Un hotel a peu de platja, sense complicacions</h1>
-      <p class="stage__lede">Habitacions senzilles i lluminoses davant del mar, amb balcó, nevera i bany. A un pas de la platja i de la Rambla de la Pau, per gaudir de Vilanova caminant.</p>
-      <div class="stage__cta">
-        <a class="btn btn--gold" href="tel:+34934995927">Trucar per reservar</a>
-        <a class="btn btn--ghost" href="#rooms">Veure habitacions</a>
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow hero__eyebrow">Passeig Marítim, 88 · Vilanova i la Geltrú</p>
+        <h1 class="hero__title" id="hero-title">Un hotel a peu de platja, sense complicacions</h1>
+        <p class="hero__subtitle">Habitacions senzilles i lluminoses davant del mar, amb balcó, nevera i bany. A un pas de la platja i de la Rambla de la Pau, per gaudir de Vilanova caminant.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="tel:+34934995927">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2.1Z"/></svg>
+            Trucar per reservar
+          </a>
+          <a class="btn btn--light" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.2166186,1.7327333" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3Z"/><path d="M9 7v13M15 4v13"/></svg>
+            Veure habitacions
+          </a>
+        </div>
+        <ul class="hero__facts">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3"/><path d="M7 11v10"/><path d="M17 3c-1.4 1.6-2 3.4-2 5.5S16 12 17 13v8"/></svg>
+            <span></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="m9.5 16 1.8 1.8 3.4-3.6"/></svg>
+            <span></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M4 21h16"/><path d="M12 21V9"/><path d="M12 9 6 15h12L12 9Z"/></svg>
+            <span></span>
+          </li>
+        </ul>
       </div>
     </div>
-    
-    <p class="stage__credit" data-photo-credit>Foto: <a href="https://maps.google.com/maps/contrib/114542589134723283759" target="_blank" rel="noopener nofollow">BYPILLOW Mumm | Hotel en la playa de Vilanova i la Geltrú</a></p>
-    
   </section>
 
-  <!-- The essentials, as a band under the hero. Rating shown WITHOUT a star badge
-       because the score is below 4; the count is shown because it exceeds 50. -->
-  <section class="facts" aria-label="L&#39;essencial">
-    <div class="wrap facts__grid">
-      <div class="facts__cell">
-        <span class="facts__k">Ubicació</span>
-        <span class="facts__v">Passeig Marítim, 88, 08800 Vilanova i la Geltrú</span>
-      </div>
-      <div class="facts__cell">
-        <span class="facts__k">Reserves</span>
-        <span class="facts__v"><a href="tel:+34934995927">934 99 59 27</a></span>
-      </div>
-      <div class="facts__cell">
-        <span class="facts__k">Valoració</span>
-        <span class="facts__v">3.7/5 · 477 opinions</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section rooms" id="rooms" aria-labelledby="rooms-title">
+  <section class="section mumm__about" id="hotel" aria-labelledby="hotel-title">
     <div class="wrap">
-      <div class="head reveal">
+      <div class="mumm__aboutGrid">
+        <div class="mumm__aboutCopy reveal">
+          <p class="eyebrow">L&#39;hotel</p>
+          <h2 class="h2" id="hotel-title">Petit, davant del mar i ben situat</h2>
+          <p class="lead">El Mumm és un hotel petit al Passeig Marítim, amb la platja a l&#39;altra banda del passeig i la Rambla de la Pau a cinc minuts a peu.</p>
+          <p>No és un hotel d&#39;instal·lacions infinites: és una casa d&#39;hostes gran, amb habitacions exteriors i un tracte proper. El que més es valora a les opinions és l&#39;equip i la ubicació; si busques piscina i spa, aquest no és el lloc.</p>
+          <p></p>
+        </div>
+        <div class="mumm__aboutCard reveal">
+          <figure class="mumm__aboutMedia">
+            <img src="./assets/img/about-illustration.svg" alt="Il·lustració d&#39;una habitació amb llit i vistes al mar" width="800" height="600" loading="lazy" decoding="async">
+          </figure>
+          <dl class="mumm__aboutFacts">
+            <div class="mumm-fact">
+              <dt class="mumm-fact__label"></dt>
+              <dd class="mumm-fact__value"></dd>
+            </div>
+            <div class="mumm-fact">
+              <dt class="mumm-fact__label"></dt>
+              <dd class="mumm-fact__value"></dd>
+            </div>
+            <div class="mumm-fact">
+              <dt class="mumm-fact__label"></dt>
+              <dd class="mumm-fact__value"></dd>
+            </div>
+            <div class="mumm-fact">
+              <dt class="mumm-fact__label"></dt>
+              <dd class="mumm-fact__value"></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft mumm__offers" id="habitacions" aria-labelledby="habitacions-title">
+    <div class="wrap">
+      <div class="reveal">
         <p class="eyebrow">Habitacions</p>
-        <h2 id="rooms-title">Habitacions davant del mar</h2>
+        <h2 class="h2" id="habitacions-title">Habitacions davant del mar</h2>
         <p class="lead">Habitacions exteriors, amb balcó i bany propi. Senzilles, netes i amb el que cal per a una estada curta a la costa.</p>
       </div>
-      <div class="roomlist">
+      <ul class="mumm-grid">
         
-        <article class="room reveal">
+        <li class="card mumm-card reveal">
+          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3"/><path d="M7 11v10"/><path d="M17 3c-1.4 1.6-2 3.4-2 5.5S16 12 17 13v8"/></svg></span>
           <h3>Habitació doble amb balcó</h3>
           <p>Exterior, amb llit de matrimoni o dos individuals, balcó i vistes al mar o al passeig.</p>
-          <ul class="room__amen">
-            <li>Balcó</li><li>Aire condicionat</li><li>Nevera</li><li>Bany amb banyera</li>
-          </ul>
-        </article>
+        </li>
         
-        <article class="room reveal">
+        <li class="card mumm-card reveal">
+          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="m9.5 16 1.8 1.8 3.4-3.6"/></svg></span>
           <h3>Habitació doble estàndard</h3>
           <p>Habitació exterior sense balcó, amb el mateix equipament bàsic i bona llum.</p>
-          <ul class="room__amen">
-            <li>Aire condicionat</li><li>Nevera</li><li>Bany propi</li><li>Escriptori</li>
-          </ul>
-        </article>
+        </li>
         
-        <article class="room reveal">
+        <li class="card mumm-card reveal">
+          <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M4 21h16"/><path d="M12 21V9"/><path d="M12 9 6 15h12L12 9Z"/></svg></span>
           <h3>Habitació familiar</h3>
           <p>Espai per a tres o quatre persones, pràctica per a escapades curtes en família.</p>
-          <ul class="room__amen">
-            <li>Aire condicionat</li><li>Nevera</li><li>Bany propi</li><li>Llits supletori</li>
-          </ul>
-        </article>
-        
-      </div>
-    </div>
-  </section>
-
-  <section class="section hotelnote" id="hotel" aria-labelledby="hotel-title">
-    <div class="wrap hotel">
-      <div class="hotel__text reveal">
-        <p class="eyebrow">L&#39;hotel</p>
-        <h2 id="hotel-title">Petit, davant del mar i ben situat</h2>
-        <p class="lead">El Mumm és un hotel petit al Passeig Marítim, amb la platja a l&#39;altra banda del passeig i la Rambla de la Pau a cinc minuts a peu.</p>
-        <p>No és un hotel d&#39;instal·lacions infinites: és una casa d&#39;hostes gran, amb habitacions exteriors i un tracte proper. El que més es valora a les opinions és l&#39;equip i la ubicació; si busques piscina i spa, aquest no és el lloc.</p>
-      </div>
-      <ul class="hotel__points reveal">
-        
-        <li>Platja a l&#39;altra banda del passeig</li>
-        
-        <li>Habitacions exteriors amb balcó</li>
-        
-        <li>Nevera i aire condicionat a totes</li>
-        
-        <li>La Rambla de la Pau, a cinc minuts a peu</li>
-        
-        <li>Reserves i atenció per telèfon</li>
+        </li>
         
       </ul>
     </div>
   </section>
 
-  <section class="section guestvoices" id="reviews" aria-labelledby="reviews-title">
+  <section class="section" id="serveis" aria-labelledby="serveis-title">
     <div class="wrap">
-      <div class="head reveal">
-        <p class="eyebrow">Opinions</p>
-        <h2 id="reviews-title">Què diuen els hostes</h2>
-        <p class="lead">Extractes d&#39;opinions publicades a Google per persones que s&#39;hi han allotjat. La valoració mitjana és de 3,7 sobre 5 amb 477 opinions, i n&#39;hi ha de molt bones i de crítiques: les dues coses són a Google.</p>
+      <div class="mumm__stepsHead reveal">
+        <p class="eyebrow">L&#39;hotel</p>
+        <h2 class="h2" id="serveis-title">Petit, davant del mar i ben situat</h2>
+        <p class="lead">El Mumm és un hotel petit al Passeig Marítim, amb la platja a l&#39;altra banda del passeig i la Rambla de la Pau a cinc minuts a peu.</p>
+      </div>
+      <ol class="mumm-steps">
+        
+      </ol>
+      <p class="mumm__stepsNote">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+        
+      </p>
+    </div>
+  </section>
+
+  
+
+  <section class="section" id="opinions" aria-labelledby="opinions-title">
+    <div class="wrap">
+      <div class="reviews__head reveal">
+        <div>
+          <p class="eyebrow">Opinions</p>
+          <h2 class="h2" id="opinions-title">Què diuen els hostes</h2>
+          <p class="lead">Extractes d&#39;opinions publicades a Google per persones que s&#39;hi han allotjat. La valoració mitjana és de 3,7 sobre 5 amb 477 opinions, i n&#39;hi ha de molt bones i de crítiques: les dues coses són a Google.</p>
+        </div>
+        <div class="reviews__score">
+          <span class="reviews__star" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6Z"/></svg>
+          </span>
+          <div>
+            <span class="reviews__value">3.7</span>
+            <span class="reviews__meta">477 opinions a Google</span>
+          </div>
+        </div>
       </div>
       <div class="quotes">
         
         <figure class="quote reveal">
+          <div class="quote__stars" aria-label="5 de 5 estrelles">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6Z"/></svg>
+          </div>
           <blockquote><p>Lovely. Very helpful, friendly staff. Nice, clean room with fridge, bathtub, balcony and coffee + biscuit, those small perks. At a good price. I feel luxury compared to the price I paid. They do care about the customer experience. They gave me a bigger room than I needed just to be nice.</p></blockquote>
-          <figcaption>Linda Stark · a year ago</figcaption>
+          <figcaption>
+            <span class="quote__avatar" aria-hidden="true">L</span>
+            <span>
+              <strong>Linda Stark</strong>
+              a year ago
+            </span>
+          </figcaption>
         </figure>
         
         <figure class="quote reveal">
+          <div class="quote__stars" aria-label="5 de 5 estrelles">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.4l-5.8 3.1 1.1-6.45-4.7-4.6 6.5-.95L12 2.6Z"/></svg>
+          </div>
           <blockquote><p>I had a wonderful experience at this hotel, it&#39;s close to the beach and the &#39;rambla de la pau&#39;.
 I stayed in a big bedroom, with great balcony and comfortable bathroom.</p></blockquote>
-          <figcaption>Wendy Mosquera · 11 months ago</figcaption>
+          <figcaption>
+            <span class="quote__avatar" aria-hidden="true">W</span>
+            <span>
+              <strong>Wendy Mosquera</strong>
+              11 months ago
+            </span>
+          </figcaption>
         </figure>
         
       </div>
-      <a class="morelink" href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x12a386e85e09b84b:0xaad643c1b4a3d53b!9m1!1b1?g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA" target="_blank" rel="noopener">Llegeix totes les opinions
+      <a class="reviews__all" href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x12a386e85e09b84b:0xaad643c1b4a3d53b!9m1!1b1?g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA" target="_blank" rel="noopener">
+        Llegeix totes les opinions
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </a>
     </div>
   </section>
 
-  <section class="section section--deep booking" id="book" aria-labelledby="book-title">
-    <div class="wrap book">
-      <div class="reveal">
-        <p class="eyebrow">Reservar</p>
-        <h2 id="book-title">Truca i et diem què hi ha lliure</h2>
-        <p class="lead">Les reserves es fan per telèfon. Truca&#39;ns i et confirmem disponibilitat, preu i hora d&#39;arribada.</p>
-        <dl class="booklist">
-          <div><dt>Adreça</dt><dd>Passeig Marítim, 88<br>08800 Vilanova i la Geltrú</dd></div>
-          <div><dt>Telèfon</dt><dd><a href="tel:+34934995927">934 99 59 27</a></dd></div>
-          <div><dt>Plus Code</dt><dd>6P8M+J3 Vilanova i la Geltrú, Spain</dd></div>
-        </dl>
-        <div class="book__cta">
-          <a class="btn btn--gold" href="tel:+34934995927">Trucar per reservar</a>
-          <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.2166186,1.7327333" target="_blank" rel="noopener">Com arribar-hi</a>
+  <section class="section section--soft" id="contacte" aria-labelledby="contacte-title">
+    <div class="wrap">
+      <div class="contact__grid">
+        <div class="reveal">
+          <p class="eyebrow">Contacte</p>
+          <h2 class="h2" id="contacte-title">Truca i et diem què hi ha lliure</h2>
+          <p class="lead">Les reserves es fan per telèfon. Truca&#39;ns i et confirmem disponibilitat, preu i hora d&#39;arribada.</p>
+
+          <a class="contact__phone" href="tel:+34934995927">
+            <span class="contact__phoneIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2.1Z"/></svg>
+            </span>
+            <span>
+              <span class="contact__phoneNum">934 99 59 27</span>
+              <span class="contact__phoneNote">Trucada directa.</span>
+            </span>
+          </a>
+
+          
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div>
+                <div class="contact-item__label">Adreça</div>
+                <div class="contact-item__value">
+                  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=41.2166186,1.7327333" target="_blank" rel="noopener">Passeig Marítim, 88<br>08800 Vilanova i la Geltrú</a>
+                </div>
+                <div class="contact-item__meta">Barcelona, Espanya</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" fill="none"/><path d="M4 9h16M9 4v16"/></svg>
+              </span>
+              <div>
+                <div class="contact-item__label">Plus Code</div>
+                <div class="contact-item__value">6P8M+J3 Vilanova i la Geltrú, Spain</div>
+                <div class="contact-item__meta">
+                  <a href="https://maps.google.com/?cid=12310101130702214459&amp;g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA" target="_blank" rel="noopener">Fitxa a Google</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact__actions">
+            <a class="btn btn--primary" href="tel:+34934995927">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2.1Z"/></svg>
+              Trucar per reservar
+            </a>
+            <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=41.2166186,1.7327333" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20 3 17V4l6 3 6-3 6 3v13l-6-3-6 3Z"/><path d="M9 7v13M15 4v13"/></svg>
+              Com arribar-hi
+            </a>
+          </div>
         </div>
-      </div>
-      <div class="mapshell" id="map-shell" data-map-loaded="false">
-        <div class="mapgate">
-          <p>El mapa només es carrega si acceptes les galetes de tercers.</p>
-          <button class="btn btn--gold" type="button" data-map-load>Carrega el mapa</button>
+
+        <div class="map-shell" id="map-shell" data-map-loaded="false">
+          <div class="map-placeholder">
+            <div class="map-placeholder__inner">
+              <span class="map-placeholder__pin" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <p>El mapa només es carrega si acceptes les galetes de tercers.</p>
+              <button class="btn btn--primary" type="button" data-map-load>Carrega el mapa</button>
+            </div>
+          </div>
+          <template id="map-template">
+            <iframe title="Mapa amb la ubicació de l&#39;hotel Mumm a Vilanova i la Geltrú" src="https://www.google.com/maps?q=41.2166186,1.7327333&amp;hl=ca&amp;z=16&amp;output=embed" width="600" height="480" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </template>
         </div>
-        <template id="map-template">
-          <iframe title="Mapa amb la ubicació de l&#39;hotel Mumm a Vilanova i la Geltrú" src="https://www.google.com/maps?q=41.2166186,1.7327333&amp;hl=ca&amp;z=16&amp;output=embed" width="600" height="480" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </template>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="foot">
-  <div class="wrap foot__in">
-    <p class="foot__name">Mumm | Hotel davant la platja de Vilanova i la Geltrú</p>
-    <p class="foot__meta">Passeig Marítim, 88 · 08800 Vilanova i la Geltrú</p>
-    <p class="foot__meta"><a href="tel:+34934995927">934 99 59 27</a></p>
-  </div>
-  <div class="wrap foot__legal">
-    <p>Aquesta pàgina és una fitxa informativa de l&#39;hotel. Per a reserves, disponibilitat i condicions, contacta directament amb l&#39;establiment. Les opinions mostrades són extractes de ressenyes públiques de Google.</p>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="./">
+          <svg class="brand__mark" viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#191814"/><path d="M11 16h18l-1.6 14H12.6L11 16Z" fill="none" stroke="#cbbfa9" stroke-width="2"/><path d="M15.5 16v-2.5a4.5 4.5 0 0 1 9 0V16" fill="none" stroke="#c08a3e" stroke-width="2"/></svg>
+          <span class="brand__text"><span class="brand__name">Mumm | Hotel davant la platja de Vilanova i la Geltrú</span></span>
+        </a>
+        <p>Hotel al Passeig Marítim, 88, Vilanova i la Geltrú, davant de la platja. Habitacions amb balcó, aire condicionat i esmorzar, a pocs minuts de la Rambla. Reserves: 934 99 59 27.</p>
+      </div>
+      <div>
+        <h2>Seccions</h2>
+        <ul>
+          <li><a href="#hotel">Habitacions</a></li>
+          <li><a href="#habitacions">L&#39;hotel</a></li>
+          <li><a href="#serveis">Opinions</a></li>
+          <li><a href="#opinions">Reservar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contacte</h2>
+        <ul>
+          <li><a href="tel:+34934995927">934 99 59 27</a></li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=41.2166186,1.7327333" target="_blank" rel="noopener">Passeig Marítim, 88</a></li>
+          <li>08800 Vilanova i la Geltrú</li>
+          <li><a href="https://maps.google.com/?cid=12310101130702214459&amp;g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA" target="_blank" rel="noopener">Fitxa a Google</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Informació</h2>
+        <ul>
+          <li><a href="#contacte">Contacte</a></li>
+          <li><a href="#" data-cookie-open>Galetes</a></li>
+          <li><a href="https://maps.google.com/?cid=12310101130702214459&amp;g_mp=Cilnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaE5lYXJieRACGAQgAA" target="_blank" rel="noopener">Fitxa a Google</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p>Aquest lloc només fa servir galetes analítiques, i només si les accepta. No hi ha publicitat ni perfils de visitants.</p>
+    </div>
     <p class="sm-credit">© <span class="sm-credit__year">2026</span> Data Rellie S.L. <a href="https://www.vilanovailageltru.info/" target="_blank" rel="noopener">https://www.vilanovailageltru.info/</a></p>
   </div>
 </footer>
 
-<div class="cookies" id="cookiebar" role="region" aria-label="Més informació" data-visible="false">
-  <p>Fem servir galetes tècniques per recordar la teva elecció. Si acceptes, també mesurem les visites amb Google Analytics i carreguem el mapa de Google.</p>
-  <div class="cookies__a">
-    <button class="btn btn--ghost btn--sm" type="button" data-cookie="essential">Només essencials</button>
-    <button class="btn btn--gold btn--sm" type="button" data-cookie="accept">Accepta</button>
+<div class="cookiebar" id="cookiebar" role="region" aria-label="Galetes" data-visible="false">
+  <p>Fem servir galetes analítiques per saber com es consulta el lloc. Pot acceptar-les o quedar-se només amb les essencials.</p>
+  <div class="cookiebar__actions">
+    <button class="btn cookiebar__reject" type="button" data-cookie="essential">Només essencials</button>
+    <button class="btn cookiebar__accept" type="button" data-cookie="accept">Acceptar</button>
   </div>
 </div>
 
 <script src="./assets/js/components.js" defer></script>
 <script src="./assets/js/main.js" defer></script>
-<script type="application/json" id="sm-offer-config">{"offerEnds":"2026-12-19","offerEndsLabel":"19 de desembre del 2026","buyUrl":"","offerEmail":"","phoneE164":"+34934995927","copy":{"kicker":"L'hem fet a mida per al teu negoci","title":"Només has de decidir si la vols.","lead":"","priceWasLabel":"Fer-la des de zero","priceWas":"800 – 1.800 € + manteniment","priceNowLabel":"Amb nosaltres","priceNow":"120 €","priceNowNote":"l'any + IVA","priceEquiv":"","features":["Subdomini i hosting inclòs","En català, castellà i anglès","Dissenyat per a mòbil, tauleta i ordinador","Amb una selecció de les millors resenyes dels teus clients a Google"],"until":"En línia fins al","days":"Queden {n} dies","cta":"Me la quedo","ctaPhone":"Truca i queda-te-la","ctaMail":"Escriu-nos i queda-te-la","contact":"Parla amb algú de l'equip","call":"Truca'ns","close":"Tanca","pill":"Què passa amb aquesta web?","foot":"{terms}","termsLabel":"Condicions","barLead":"La teva web per","termsHrefBase":"https://websites.datarellie.com/conditions.html"}}</script>
+<script type="application/json" id="sm-offer-config">{"offerEnds":"2026-12-19","offerEndsLabel":"19 de desembre del 2026","buyUrl":"","offerEmail":"","phoneE164":"+34934995927","copy":{"kicker":"L'hem feta per al teu negoci","title":"Només has de decidir si la vols.","lead":"","priceWasLabel":"Fer-la des de zero","priceWas":"800 – 1.800 € + manteniment","priceNowLabel":"Amb nosaltres","priceNow":"120 €","priceNowNote":"l'any + IVA","priceEquiv":"Són 10 € al mes, tot inclòs.","features":["Tres idiomes: català, castellà i anglès","Preparada per a Google i per als assistents d'IA","Les teves opinions reals de Google, ja incloses","Feta per al mòbil, la tauleta i l'ordinador"],"until":"En línia fins al","days":"Queden {n} dies","cta":"Me la quedo","ctaPhone":"Truca i queda-te-la","ctaMail":"Escriu-nos i queda-te-la","contact":"Parla amb algú de l'equip","call":"Truca'ns","close":"Tanca","pill":"Què passa amb aquesta web?","foot":"Pagament segur. {terms}. Si no la vols, la retirem quan acabi el període sense cap cost.","termsLabel":"Condicions","termsHrefBase":"https://static-websites.datarellie.com/conditions.html"}}</script>
 <script src="./assets/js/offer-panel.js" defer></script>
 <script src="./assets/js/header-tools.js" defer></script>
 </body>

@@ -1,152 +1,166 @@
 {
-  "locale": "en",
-  "htmlLang": "en",
+  "lang": "en",
+  "locale": "en_GB",
   "ogLocale": "en_GB",
   "pathPrefix": "../",
   "countryName": "Spain",
-  "brand": {
-    "sub": "Seafront hotel · Vilanova"
+  "nav": {
+    "s1": "Rooms",
+    "s2": "The hotel",
+    "s3": "Reviews",
+    "s4": "Book",
+    "s5": "Reviews",
+    "contact": "Contact",
+    "skip": "Skip to main content",
+    "label": "Main navigation"
+  },
+  "hero": {
+    "eyebrow": "Passeig Marítim, 88 · Vilanova i la Geltrú",
+    "title": "A hotel right on the beach, without the fuss",
+    "subtitle": "Simple, bright rooms facing the sea, with a balcony, fridge and bathroom. A step from the beach and from the Rambla de la Pau, so you can enjoy Vilanova on foot.",
+    "ctaPrimary": "Call to book",
+    "ctaSecondary": "See the rooms",
+    "fact1": "",
+    "fact2": "",
+    "fact3": "",
+    "viewOnGoogle": "",
+    "photoAlt": "photo of the seafront hotel",
+    "photoCredit": "Mumm"
+  },
+  "about": {
+    "eyebrow": "The hotel",
+    "title": "Small, seafront and well placed",
+    "lead": "Mumm is a small hotel on the Passeig Marítim, with the beach across the promenade and the Rambla de la Pau five minutes on foot.",
+    "body1": "It is not a hotel of endless facilities: it is a large guesthouse with outside-facing rooms and personal service. What the reviews praise most is the team and the location; if you are after a pool and a spa, this is not the place.",
+    "body2": "",
+    "fact1Label": "",
+    "fact1Value": "",
+    "fact2Label": "",
+    "fact2Value": "",
+    "fact3Label": "",
+    "fact3Value": "",
+    "fact4Label": "",
+    "fact4Value": "",
+    "illustrationAlt": "Illustration of a room with a bed and a sea view"
+  },
+  "features": {
+    "eyebrow": "Rooms",
+    "title": "Rooms facing the sea",
+    "lead": "Outside-facing rooms with a balcony and private bathroom. Simple, clean, and equipped for a short stay on the coast.",
+    "items": {
+      "r1": {
+        "title": "Double room with balcony",
+        "text": "Outside-facing, with a double or twin beds, a balcony and sea or promenade views."
+      },
+      "r2": {
+        "title": "Standard double room",
+        "text": "Outside-facing room without a balcony, same basic equipment and good light."
+      },
+      "r3": {
+        "title": "Family room",
+        "text": "Space for three or four people, practical for short family breaks."
+      }
+    }
+  },
+  "menu": {
+    "eyebrow": "The hotel",
+    "title": "Small, seafront and well placed",
+    "lead": "Mumm is a small hotel on the Passeig Marítim, with the beach across the promenade and the Rambla de la Pau five minutes on foot.",
+    "note": "",
+    "items": {}
+  },
+  "reviews": {
+    "eyebrow": "Reviews",
+    "title": "What guests say",
+    "lead": "Extracts from reviews published on Google by people who have stayed. The average is 3.7 out of 5 across 477 reviews, with both very good and critical ones — all of them are on Google.",
+    "starsLabel": "{n} out of 5 stars",
+    "reviewsWord": "reviews",
+    "onGoogle": "on Google",
+    "readAll": "Read all reviews",
+    "items": {
+      "r1": {
+        "text": "Lovely. Very helpful, friendly staff. Nice, clean room with fridge, bathtub, balcony and coffee + biscuit, those small perks. At a good price. I feel luxury compared to the price I paid. They do care about the customer experience. They gave me a bigger room than I needed just to be nice.",
+        "author": "Linda Stark",
+        "meta": "a year ago",
+        "stars": 5
+      },
+      "r2": {
+        "text": "I had a wonderful experience at this hotel, it's close to the beach and the 'rambla de la pau'.\nI stayed in a big bedroom, with great balcony and comfortable bathroom.",
+        "author": "Wendy Mosquera",
+        "meta": "11 months ago",
+        "stars": 5
+      }
+    }
+  },
+  "contact": {
+    "addressLabel": "Address",
+    "phoneNote": "Direct line.",
+    "plusCodeLabel": "Plus Code",
+    "listingLabel": "Google listing",
+    "mapNote": "The map only loads if you accept third-party cookies.",
+    "mapLoad": "Load the map",
+    "mapTitle": "Map showing the location of the Mumm hotel in Vilanova i la Geltrú",
+    "ctaCall": "Call to book",
+    "ctaDirections": "Get directions",
+    "whatsappCta": "Message on WhatsApp",
+    "eyebrow": "Contact",
+    "title": "Call and we will tell you what is free",
+    "lead": "Bookings are taken by phone. Call us and we will confirm availability, price and arrival time."
+  },
+  "footer": {
+    "navTitle": "Sections",
+    "contactTitle": "Contact",
+    "legalTitle": "Information",
+    "siteLink": "Google listing",
+    "tagline": "Hotel on Passeig Marítim, 88, Vilanova i la Geltrú, facing the beach. Rooms with balcony, air conditioning and breakfast, minutes from the Rambla. Bookings: 934 99 59 27.",
+    "legal": "This site only uses analytics cookies, and only if you accept them. No advertising, no visitor profiles."
   },
   "meta": {
     "title": "Mumm · Seafront hotel in Vilanova i la Geltrú",
     "description": "Hotel on Passeig Marítim, 88, Vilanova i la Geltrú, facing the beach. Rooms with balcony, air conditioning and breakfast, minutes from the Rambla. Bookings: 934 99 59 27.",
     "ogAlt": "Mumm, seafront hotel in Vilanova i la Geltrú"
   },
-  "nav": {
-    "rooms": "Rooms",
-    "hotel": "The hotel",
-    "reviews": "Reviews",
-    "book": "Book",
-    "skip": "Skip to main content",
-    "label": "Main navigation"
-  },
-  "hero": {
-    "kicker": "Passeig Marítim, 88 · Vilanova i la Geltrú",
-    "title": "A hotel right on the beach, without the fuss",
-    "lede": "Simple, bright rooms facing the sea, with a balcony, fridge and bathroom. A step from the beach and from the Rambla de la Pau, so you can enjoy Vilanova on foot.",
-    "book": "Call to book",
-    "seeRooms": "See the rooms",
-    "photoAlt": "photo of the seafront hotel",
-    "credit": "Photo:",
-    "photoCredit": "Mumm"
-  },
-  "facts": {
-    "label": "The essentials",
-    "where": "Location",
-    "phone": "Bookings",
-    "rating": "Rating",
-    "reviews": "reviews"
-  },
-  "rooms": {
-    "eyebrow": "Rooms",
-    "title": "Rooms facing the sea",
-    "lead": "Outside-facing rooms with a balcony and private bathroom. Simple, clean, and equipped for a short stay on the coast.",
-    "items": {
-      "r1": {
-        "name": "Double room with balcony",
-        "text": "Outside-facing, with a double or twin beds, a balcony and sea or promenade views.",
-        "amenities": [
-          "Balcony",
-          "Air conditioning",
-          "Fridge",
-          "Bath with tub"
-        ]
-      },
-      "r2": {
-        "name": "Standard double room",
-        "text": "Outside-facing room without a balcony, same basic equipment and good light.",
-        "amenities": [
-          "Air conditioning",
-          "Fridge",
-          "Private bathroom",
-          "Desk"
-        ]
-      },
-      "r3": {
-        "name": "Family room",
-        "text": "Space for three or four people, practical for short family breaks.",
-        "amenities": [
-          "Air conditioning",
-          "Fridge",
-          "Private bathroom",
-          "Extra bed"
-        ]
-      }
-    }
-  },
-  "hotel": {
-    "eyebrow": "The hotel",
-    "title": "Small, seafront and well placed",
-    "lead": "Mumm is a small hotel on the Passeig Marítim, with the beach across the promenade and the Rambla de la Pau five minutes on foot.",
-    "body": "It is not a hotel of endless facilities: it is a large guesthouse with outside-facing rooms and personal service. What the reviews praise most is the team and the location; if you are after a pool and a spa, this is not the place.",
-    "points": {
-      "a": "The beach across the promenade",
-      "b": "Outside-facing rooms with a balcony",
-      "c": "Fridge and air conditioning in every room",
-      "d": "The Rambla de la Pau, five minutes on foot",
-      "e": "Bookings and enquiries by phone"
-    }
-  },
-  "reviews": {
-    "eyebrow": "Reviews",
-    "title": "What guests say",
-    "lead": "Extracts from reviews published on Google by people who have stayed. The average is 3.7 out of 5 across 477 reviews, with both very good and critical ones — all of them are on Google.",
-    "readAll": "Read all reviews"
-  },
-  "book": {
-    "eyebrow": "Book",
-    "title": "Call and we will tell you what is free",
-    "lead": "Bookings are taken by phone. Call us and we will confirm availability, price and arrival time.",
-    "address": "Address",
-    "phone": "Phone",
-    "plus": "Plus Code",
-    "call": "Call to book",
-    "directions": "Get directions",
-    "mapTitle": "Map showing the location of the Mumm hotel in Vilanova i la Geltrú",
-    "mapNote": "The map only loads if you accept third-party cookies.",
-    "mapLoad": "Load the map"
-  },
-  "foot": {
-    "legal": "This page is an information sheet for the hotel. For bookings, availability and terms, please contact the property directly. The reviews shown are extracts from public Google reviews."
-  },
+  "brand_sub": "Seafront hotel · Vilanova",
   "cookies": {
-    "text": "We use technical cookies to remember your choice. If you accept, we also measure visits with Google Analytics and load the Google map.",
+    "policy": "Cookies",
     "accept": "Accept",
     "reject": "Essentials only",
-    "policy": "More information"
+    "text": "We use analytics cookies to see how the site is used. You can accept them or keep only the essential ones."
   },
   "a11y": {
-    "langSwitch": "Change language",
-    "menuToggle": "Open navigation menu"
+    "langSwitch": "Language switch",
+    "menuToggle": "Open the menu"
   },
   "offer": {
-    "kicker": "Made to measure for your business",
+    "kicker": "We built it for your business",
     "title": "You only have to decide whether you want it.",
     "lead": "",
-    "priceWasLabel": "Built from scratch",
+    "priceWasLabel": "Building it from scratch",
     "priceWas": "€800 – 1,800 + maintenance",
     "priceNowLabel": "With us",
     "priceNow": "€120",
     "priceNowNote": "a year + VAT",
-    "priceEquiv": "",
+    "priceEquiv": "That is €10 a month, all included.",
     "features": [
-      "Subdomain and hosting included",
-      "In Catalan, Spanish and English",
-      "Designed for mobile, tablet and desktop",
-      "With a selection of your customers' best Google reviews"
+      "Three languages: Catalan, Spanish and English",
+      "Ready for Google and for AI assistants",
+      "Your real Google reviews, already in place",
+      "Built for phone, tablet and desktop"
     ],
     "until": "Online until",
     "days": "{n} days left",
-    "cta": "I'll keep it",
-    "ctaPhone": "Call and claim it",
-    "ctaMail": "Write and claim it",
+    "cta": "I'll take it",
+    "ctaPhone": "Call and keep it",
+    "ctaMail": "Write and keep it",
     "contact": "Talk to someone on the team",
     "call": "Call us",
     "close": "Close",
-    "pill": "What happens to this site?",
-    "foot": "{terms}",
+    "pill": "What is this website?",
+    "foot": "Secure payment. {terms}. If you do not want it, we take it down when the period ends at no cost.",
     "termsLabel": "Terms",
-    "termsHref": "https://websites.datarellie.com/conditions.html",
-    "barLead": "Your website for"
+    "termsHref": "https://static-websites.datarellie.com/conditions.html"
+  },
+  "brand": {
+    "sub": "Seafront hotel · Vilanova"
   }
 }
