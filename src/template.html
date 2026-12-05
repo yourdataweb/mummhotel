@@ -170,19 +170,28 @@
             {{t.hero.ctaSecondary}}
           </a>
         </div>
+        <!-- Each fact is optional: a business with no third fact used to print the
+             icon with an empty label beside it. The row exists only when its text
+             does, so a missing fact leaves no orphan glyph and no empty cell. -->
         <ul class="hero__facts">
+          {{#if t.hero.fact1}}
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v8a3 3 0 0 0 6 0V3"/><path d="M7 11v10"/><path d="M17 3c-1.4 1.6-2 3.4-2 5.5S16 12 17 13v8"/></svg>
             <span>{{t.hero.fact1}}</span>
           </li>
+          {{/if}}
+          {{#if t.hero.fact2}}
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/><path d="m9.5 16 1.8 1.8 3.4-3.6"/></svg>
             <span>{{t.hero.fact2}}</span>
           </li>
+          {{/if}}
+          {{#if t.hero.fact3}}
           <li>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="M4 21h16"/><path d="M12 21V9"/><path d="M12 9 6 15h12L12 9Z"/></svg>
             <span>{{t.hero.fact3}}</span>
           </li>
+          {{/if}}
         </ul>
       </div>
     </div>

@@ -59,14 +59,16 @@
   "redirects": {
     "ca": "/"
   },
-  "manifestTheme": "#1b3a4b",
-  "manifestBackground": "#f8f6f2",
-  "accent": "#1b3a4b",
-  "deep": "#102635",
+  "manifestTheme": "#0b2229",
+  "manifestBackground": "#f8fbfc",
+  "accent": "#16323d",
+  "deep": "#0b2229",
   "gold": "#c2a05a",
-  "light": "#9dbcc9",
+  "light": "#a9c4cd",
   "shortName": "Mumm",
   "offerEnds": "2026-12-19",
   "buyUrl": "",
-  "offerEmail": ""
+  "offerEmail": "",
+  "codeNameReadable": "mumm-hotel-davant-la-platja-de-vilanova-i-la-geltru",
+  "paper": "#f8fbfc"
 }

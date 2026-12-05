@@ -18,7 +18,7 @@ concurrency:
 env:
   AWS_REGION: eu-south-2 # bucket dr-static-websites lives in Spain
   S3_BUCKET: dr-static-websites
-  S3_PREFIX: vilanovailageltru.info/mummhotel # replace with the site's code name
+  S3_PREFIX: vilanovailageltru.info/mumm-hotel-davant-la-platja-de-vilanova-i-la-geltru # replace with the site's code name
 
 jobs:
   deploy:

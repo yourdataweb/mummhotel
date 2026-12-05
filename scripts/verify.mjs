@@ -19,7 +19,7 @@ const biz = JSON.parse(readFileSync(join(ROOT, "src/data.json"), "utf8"));
 const LANGS = JSON.parse(readFileSync(join(ROOT, "src/locales.json"), "utf8"));
 const DEFAULT = (LANGS.find((l) => l.default) || LANGS[0]).code;
 const SITE_DOMAIN = biz.siteDomain || "vilanovailageltru.info";
-const SITE_URL = (biz.siteUrl || `https://${biz.slug}.${SITE_DOMAIN}`).replace(/\/?$/, "");
+const SITE_URL = (biz.siteUrl || `https://${biz.codeNameReadable || biz.slug}.${SITE_DOMAIN}`).replace(/\/?$/, "");
 const TEL = biz.phoneE164;
 
 const MIME = {
@@ -53,7 +53,7 @@ const ok = (cond, label, extra = "") => {
    paid path has its own suite in scripts/verify-paid.mjs, where the answer is the
    variable under test. */
 const UNPAID = JSON.stringify({ websites: [{
-  url: SITE_URL + "/", domain: SITE_DOMAIN, subdomain: biz.slug, name: biz.name || "",
+  url: SITE_URL + "/", domain: SITE_DOMAIN, subdomain: biz.codeNameReadable || biz.slug, name: biz.name || "",
 }] });
 async function stubOfferRegistry(page) {
   await page.setRequestInterception(true);

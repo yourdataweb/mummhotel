@@ -114,7 +114,7 @@ const LANGS = JSON.parse(read("src/locales.json"));
    the publishing domain, so a new site cannot inherit a stale host. Override with
    `siteUrl` in src/data.json only when testing against a different domain. */
 const SITE_DOMAIN = biz.siteDomain || "vilanovailageltru.info";
-const CODE_NAME = biz.slug;
+const CODE_NAME = biz.codeNameReadable || biz.slug;
 const SITE_URL = (biz.siteUrl || `https://${CODE_NAME}.${SITE_DOMAIN}`).replace(/\/?$/, "");
 const DEFAULT = (LANGS.find((l) => l.default) || LANGS[0]).code;
 const dicts = Object.fromEntries(LANGS.map((l) => [l.code, JSON.parse(read(`src/i18n/${l.code}.json`))]));

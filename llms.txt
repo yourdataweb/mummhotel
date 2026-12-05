@@ -32,11 +32,11 @@ Habitacions exteriors, amb balcó i bany propi. Senzilles, netes i amb el que ca
 
 ## Languages
 
-- [Català](https://mummhotel.vilanovailageltru.info/) — default
-- [Español](https://mummhotel.vilanovailageltru.info/es/)
-- [English](https://mummhotel.vilanovailageltru.info/en/)
+- [Català](https://mumm-hotel-davant-la-platja-de-vilanova-i-la-geltru.vilanovailageltru.info/) — default
+- [Español](https://mumm-hotel-davant-la-platja-de-vilanova-i-la-geltru.vilanovailageltru.info/es/)
+- [English](https://mumm-hotel-davant-la-platja-de-vilanova-i-la-geltru.vilanovailageltru.info/en/)
 
 ## Canonical
 
-- Home: https://mummhotel.vilanovailageltru.info
-- Sitemap: https://mummhotel.vilanovailageltru.info/sitemap.xml
+- Home: https://mumm-hotel-davant-la-platja-de-vilanova-i-la-geltru.vilanovailageltru.info
+- Sitemap: https://mumm-hotel-davant-la-platja-de-vilanova-i-la-geltru.vilanovailageltru.info/sitemap.xml

@@ -24,7 +24,7 @@ const BRAND = biz.name;
 /* Same derivation as build.mjs: the printed URL and the QR must match what the site
    advertises, so both come from the code name and domain. */
 const SITE_DOMAIN = biz.siteDomain || "vilanovailageltru.info";
-const SITE_URL = (biz.siteUrl || `https://${biz.slug}.${SITE_DOMAIN}`).replace(/\/?$/, "/");
+const SITE_URL = (biz.siteUrl || `https://${biz.codeNameReadable || biz.slug}.${SITE_DOMAIN}`).replace(/\/?$/, "/");
 const LINE = "Ja tens pàgina web:";
 /* Palette comes from data.json so the card matches the site; the literals are only a
    fallback. A per-site edit here would defeat the point of a shared script. */

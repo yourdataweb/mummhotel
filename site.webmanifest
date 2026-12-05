@@ -3,8 +3,8 @@
   "short_name": "Mumm | Hotel davant la platja de Vilanova i la Geltrú",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f8f6f2",
-  "theme_color": "#1b3a4b",
+  "background_color": "#f8fbfc",
+  "theme_color": "#0b2229",
   "icons": [
     {
       "src": "assets/img/icon-192.png",

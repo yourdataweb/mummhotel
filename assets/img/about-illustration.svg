@@ -3,16 +3,16 @@
 
   <defs>
     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#7a7a7a"/>
-      <stop offset="1" stop-color="undefined"/>
+      <stop offset="0" stop-color="#fafcfd"/>
+      <stop offset="1" stop-color="#f8fbfc"/>
     </linearGradient>
     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#94b1bd"/>
-      <stop offset="1" stop-color="#748b95"/>
+      <stop offset="0" stop-color="#9fb8c1"/>
+      <stop offset="1" stop-color="#7d9198"/>
     </linearGradient>
     <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#dae6ea"/>
-      <stop offset="1" stop-color="#b6cdd7"/>
+      <stop offset="0" stop-color="#dee9ec"/>
+      <stop offset="1" stop-color="#bfd3da"/>
     </linearGradient>
     <linearGradient id="counter" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#9f834a"/>
@@ -28,34 +28,34 @@
 
   <!-- floor -->
   <rect y="452" width="800" height="148" fill="url(#floor)"/>
-  <path d="M0 452h800" stroke="#2d404d" stroke-width="2"/>
+  <path d="M0 452h800" stroke="#283d43" stroke-width="2"/>
 
   <!-- window with daylight -->
-  <rect x="66" y="86" width="272" height="238" rx="10" fill="url(#win)" stroke="#7a939d" stroke-width="9"/>
-  <path d="M202 86v238M66 205h272" stroke="#7a939d" stroke-width="7"/>
+  <rect x="66" y="86" width="272" height="238" rx="10" fill="url(#win)" stroke="#8499a0" stroke-width="9"/>
+  <path d="M202 86v238M66 205h272" stroke="#8499a0" stroke-width="7"/>
   <path d="M66 324 338 86v238Z" fill="url(#beam)"/>
 
   <!-- picture on the wall -->
-  <rect x="566" y="104" width="150" height="106" rx="6" fill="#303030" stroke="#7a939d" stroke-width="6"/>
+  <rect x="566" y="104" width="150" height="106" rx="6" fill="#e9eced" stroke="#8499a0" stroke-width="6"/>
   <path d="M590 190l34-44 26 32 20-24 26 36Z" fill="#e2d1b0"/>
   <circle cx="676" cy="132" r="10" fill="#c2a05a"/>
 
   <!-- sea view window -->
-  <rect x="66" y="86" width="272" height="238" rx="10" fill="url(#win)" stroke="#7a939d" stroke-width="9"/>
-  <path d="M66 250c46-22 92 14 138-6s88 10 134-8v88H66Z" fill="#6e848d" opacity=".7"/>
-  <path d="M202 86v238M66 205h272" stroke="#7a939d" stroke-width="7"/>
+  <rect x="66" y="86" width="272" height="238" rx="10" fill="url(#win)" stroke="#8499a0" stroke-width="9"/>
+  <path d="M66 250c46-22 92 14 138-6s88 10 134-8v88H66Z" fill="#768990" opacity=".7"/>
+  <path d="M202 86v238M66 205h272" stroke="#8499a0" stroke-width="7"/>
   <!-- bed -->
   <g>
-    <rect x="386" y="330" width="300" height="30" rx="10" fill="undefined" stroke="#2d404d" stroke-width="4"/>
+    <rect x="386" y="330" width="300" height="30" rx="10" fill="#f8fbfc" stroke="#283d43" stroke-width="4"/>
     <rect x="400" y="360" width="272" height="46" rx="6" fill="#e2d1b0"/>
     <rect x="386" y="406" width="300" height="14" fill="#9f834a"/>
     <rect x="386" y="420" width="300" height="30" rx="4" fill="#6d5a32"/>
-    <path d="M386 300h64a18 18 0 0 1 18 18v12h-82Z" fill="undefined" stroke="#2d404d" stroke-width="3"/>
-    <rect x="470" y="286" width="216" height="44" rx="8" fill="#d7c092" stroke="#2d404d" stroke-width="3"/>
+    <path d="M386 300h64a18 18 0 0 1 18 18v12h-82Z" fill="#f8fbfc" stroke="#283d43" stroke-width="3"/>
+    <rect x="470" y="286" width="216" height="44" rx="8" fill="#d7c092" stroke="#283d43" stroke-width="3"/>
   </g>
   <!-- lamp -->
   <g>
-    <path d="M726 452V352" stroke="#2d404d" stroke-width="6"/>
+    <path d="M726 452V352" stroke="#283d43" stroke-width="6"/>
     <path d="M700 352h52l-8-28h-36Z" fill="#c2a05a"/>
   </g>
 </svg>
